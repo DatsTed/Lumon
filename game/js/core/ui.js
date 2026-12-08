@@ -1,9 +1,9 @@
 /* ================= UI ================= */
 let dlgResolve=null;const TSPD=()=>[20,32,20,6][OPT.txt]||20;
 const fmt=t=>t.replace(/\{P\}/g,S.name).replace(/\{S\}/g,S.party[0]?nm(S.party[0]):'');
-function say(name,text,o={}){text=fmt(text);if(window.PHONE)phoneSpeak(name);return new Promise(res=>{const d=$('dlg');d.style.display='block';$('dnm').textContent=name;$('dnm').style.display=name?'block':'none';$('dch').innerHTML='';$('dmore').style.display='none';
- const tx=$('dtx');tx.textContent='';let i=0,typing=true,at=null;const iv=setInterval(()=>{i++;tx.textContent=text.slice(0,i);if(!voiceBlip(name,text,i)&&i%3===0)blip();if(i>=text.length){clearInterval(iv);typing=false;$('dmore').style.display='block';if(o.auto)at=setTimeout(()=>dlgResolve&&dlgResolve(true),o.auto*[1,1.4,1,.55][OPT.txt])}},TSPD()*(o.fast?.6:1));
- dlgResolve=(force)=>{if(typing&&!force){clearInterval(iv);typing=false;tx.textContent=text;$('dmore').style.display='block';if(o.auto)at=setTimeout(()=>dlgResolve&&dlgResolve(true),o.auto*[1,1.4,1,.55][OPT.txt]);return false}clearInterval(iv);clearTimeout(at);dlgResolve=null;d.style.display='none';res();return true}})}
+function say(name,text,o={}){text=fmt(text);const vk=VIT();if(B&&OPT.bauto&&!B.noAuto&&!o.auto)o=Object.assign({},o,{auto:1300,fast:true});if(window.PHONE)phoneSpeak(name);return new Promise(res=>{const d=$('dlg');d.style.display='block';$('dnm').textContent=name;$('dnm').style.display=name?'block':'none';$('dch').innerHTML='';$('dmore').style.display='none';
+ const tx=$('dtx');tx.textContent='';let i=0,typing=true,at=null;const iv=setInterval(()=>{i++;tx.textContent=text.slice(0,i);if(!voiceBlip(name,text,i)&&i%3===0)blip();if(i>=text.length){clearInterval(iv);typing=false;$('dmore').style.display='block';if(o.auto)at=setTimeout(()=>dlgResolve&&dlgResolve(true),o.auto*[1,1.4,1,.55][OPT.txt]/vk)}},TSPD()*(o.fast?.6:1)/vk);
+ dlgResolve=(force)=>{if(typing&&!force){clearInterval(iv);typing=false;tx.textContent=text;$('dmore').style.display='block';if(o.auto)at=setTimeout(()=>dlgResolve&&dlgResolve(true),o.auto*[1,1.4,1,.55][OPT.txt]/vk);return false}clearInterval(iv);clearTimeout(at);dlgResolve=null;d.style.display='none';res();return true}})}
 const msg=t=>say('',t,{auto:900,fast:true});
 function advance(){if(dlgResolve)dlgResolve()}
 $('dlg').addEventListener('pointerdown',e=>{e.stopPropagation();advance()});

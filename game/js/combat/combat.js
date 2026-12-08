@@ -1,6 +1,6 @@
 /* ================= BATTLE ================= */
 let B=null;
-function tween(ms,fn){const t0=performance.now();return new Promise(r=>{(function f(){const k=Math.min(1,(performance.now()-t0)/ms);try{fn(k)}catch(e){console.error('tween',e);r();return}if(k<1)requestAnimationFrame(f);else r()})()})}
+function tween(ms,fn){ms/=VIT();const t0=performance.now();return new Promise(r=>{(function f(){const k=Math.min(1,(performance.now()-t0)/ms);try{fn(k)}catch(e){console.error('tween',e);r();return}if(k<1)requestAnimationFrame(f);else r()})()})}
 const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
 function stg(s){return s>=0?(2+s)/2:2/(2-s)}
 function foeM(){return B.foes[B.fi]}

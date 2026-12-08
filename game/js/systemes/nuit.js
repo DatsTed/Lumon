@@ -32,12 +32,18 @@ function nightSetup(){for(const id in MAPS){const m=MAPS[id];if(m.room||id==='ar
 const INDOOR_IDS=new Set(['lab']),isIndoor=m=>!!m&&(m.room||INDOOR_IDS.has(m.id));
 const INLIGHT=new THREE.PointLight('#ffd9a0',0,16,1.6);INLIGHT.castShadow=false;scene.add(INLIGHT);
 // applique (ou retire) l'éclairage intérieur ; appelé par nightApply (toutes les 4 s) et à chaque changement de carte
-function indoorLight(){const m=cur,on=isIndoor(m)&&!B;if(on){INLIGHT.position.set(m.ox+(m.W-1)/2,3.4,m.oz+(m.H-1)/2);INLIGHT.intensity=1.15;HEMIL.intensity=Math.max(HEMIL.intensity,.78);HEMIL.color.set('#fff0dc');sun.intensity=Math.max(sun.intensity,.5);sun.color.set('#ffe6c8')}else INLIGHT.intensity=0}
+function indoorLight(){const m=cur,on=isIndoor(m)&&!B,nw=on&&!!m.nw;if(on){INLIGHT.position.set(m.ox+(m.W-1)/2,3.4,m.oz+(m.H-1)/2);INLIGHT.color.set(nw?'#e6eaff':'#ffd9a0');INLIGHT.intensity=nw?.7:1.15;HEMIL.intensity=nw?.6:Math.max(HEMIL.intensity,.78);HEMIL.color.set(nw?'#eef0ff':'#fff0dc');sun.intensity=nw?.4:Math.max(sun.intensity,.5);sun.color.set(nw?'#f2f4ff':'#ffe6c8')}else INLIGHT.intensity=0}
 {const na=nightApply;nightApply=function(n){na(n);indoorLight()}}
 {const gm=gotoMap;gotoMap=function(...a){const r=gm.apply(this,a);try{updateEnv()}catch(e){}return r}}
 // appliques murales (toujours allumées) le long du mur du fond, avec un halo
-function wallLamps(m){const g=m.group,lab=m.id==='lab',n=Math.max(2,Math.round(m.W/4)),z=lab?m.oz-.4:m.oz+.47,y=lab?2.6:2.05;
- const xs=lab?[m.ox+2.9,m.ox+5.1]:Array.from({length:n},(_,k)=>m.ox+(m.W-1)*(k+.5)/n);
- for(const x of xs){box(g,.1,.32,.12,x,y-.23,z,'#3a2c22',{ol:false,cast:false});box(g,.26,.2,.18,x,y,z+.08,'#fff2c8',{emi:'#ffcf7a',ol:false,cast:false});
-  const sm=new THREE.SpriteMaterial({map:glowTex(),color:'#ffcf80',transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending}),sp=new THREE.Sprite(sm);sp.position.set(x,y,z+.25);sp.scale.set(1.3,1.3,1);g.add(sp)}}
+function wallLamps(m){const g=m.group,lab=m.id==='lab',nw=!!m.nw,n=Math.max(2,Math.round(m.W/4)),z=lab?m.oz-.4:m.oz+.47,y=lab?2.6:2.05;
+ const xs0=lab?[m.ox+2.9,m.ox+5.1]:Array.from({length:n},(_,k)=>m.ox+(m.W-1)*(k+.5)/n);
+ // panneaux, logos et affiches du mur du fond : les appliques se posent à côté, jamais devant
+ const busy=[];g.traverse(o=>{if(!o.isMesh||!o.geometry||o.geometry.type!=='PlaneGeometry'||o.parent!==g)return;if(Math.abs(o.position.z-z)>.35||Math.abs(o.rotation.y)>.1||Math.abs(o.rotation.x)>.1)return;
+  const p=o.geometry.parameters,hw=p.width*o.scale.x/2,hh=p.height*o.scale.y/2;if(o.position.y+hh<y-.4||o.position.y-hh>y+.4)return;busy.push([o.position.x-hw-.32,o.position.x+hw+.32])});
+ // grands meubles collés au mur du fond (étagères, armoires) : pas d'applique devant non plus
+ g.children.forEach(o=>{if(!o.isMesh||!o.geometry||o.geometry.type!=='BoxGeometry')return;const p=o.geometry.parameters,w=p.width*o.scale.x,h=p.height*o.scale.y;if(w>m.W*.6||h<.5||Math.abs(o.position.z-z)>.8)return;if(o.position.y+h/2<y-.35)return;busy.push([o.position.x-w/2-.25,o.position.x+w/2+.25])});
+ const xs=[];if(lab)xs.push(...xs0);else for(const x of xs0){let best=null;for(let d=0;d<=m.W&&best==null;d+=.25)for(const c of[x-d,x+d]){if(c<m.ox+.9||c>m.ox+m.W-1.9)continue;if(!busy.some(([a,b])=>c>a&&c<b)&&xs.every(q=>Math.abs(q-c)>1.4)){best=c;break}}if(best!=null)xs.push(best)}
+ for(const x of xs){if(nw){box(g,.56,.06,.07,x,y+.1,z+.04,'#ffffff',{emi:'#dfe4ff',ol:false,cast:false})}else{box(g,.1,.32,.12,x,y-.23,z,'#3a2c22',{ol:false,cast:false});box(g,.26,.2,.18,x,y,z+.08,'#fff2c8',{emi:'#ffcf7a',ol:false,cast:false})}
+  const sm=new THREE.SpriteMaterial({map:glowTex(),color:nw?'#dfe6ff':'#ffcf80',transparent:true,opacity:nw?.35:.75,depthWrite:false,blending:THREE.AdditiveBlending}),sp=new THREE.Sprite(sm);sp.position.set(x,y+(nw?.1:0),z+.25);sp.scale.set(nw?1:1.3,nw?.6:1.3,1);g.add(sp)}}
 {const ns=nightSetup;nightSetup=function(){ns();for(const id in MAPS){const m=MAPS[id];if(isIndoor(m))wallLamps(m)}}}

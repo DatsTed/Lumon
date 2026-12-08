@@ -49,10 +49,13 @@ function nwShopMenu(k){const c=NWSHOP[k];return async()=>{const N=c.boss?c.cash+
   if(i<0)break;const x=ks[i];S.money-=pr(x);give(x);sfx(1568,.05,'square',.08)}
  await say(N,k==='jf'&&F().hired?"À plus, collègue ! Et ramène pas Laïka derrière le comptoir.":"Merci et bonne route ! Garde ton ticket, hein.")}}
 function nwRoom(k,exitFn){const c=NWSHOP[k],X=c.ox,m=room('nw_'+k,11,8,X,'N','#0e0e12',exitFn),g=m.group;m.nw=k;m.song='lift';
- box(g,9.8,.05,.05,X+5,2.55,.44,'#ffffff',{emi:'#ffffff',cast:false});plane(g,2.6,.8,X+5.6,2.0,.46,nwLogo());
+ box(g,9.8,.035,.04,X+5,2.62,.44,'#c8c8d0',{emi:'#6a6a74',cast:false});plane(g,2.6,.8,X+5.6,2.0,.46,nwLogo());
+ // tapis Night White à l'entrée (noir, liseré blanc, logo) et paillasson noir à la porte
+ box(g,2.36,.03,.86,X+5,.115,5.6,'#f2f2f6',{cast:false,ol:false});{const tp0=plane(g,2.26,.76,X+5,.134,5.6,nwLogo());tp0.rotation.x=-PI/2}
+ box(g,.98,.05,.76,X+5,.15,7,'#111116',{cast:false,ol:false});
  plane(g,1.3,.72,X+3.2,2.2,.46,labelTex('SPÉCULOOS −20 %','#0e0e12','#ffffff',512,256,58));plane(g,1.2,.68,X+8.1,2.0,.46,labelTex('OUVERT 24/7','#0e0e12','#ffffff',512,256,64));
  const pal={chips:['#e8402a','#ffd23a','#3a8ae8','#2fbf5a','#ff8a2c'],choco:['#5a2e16','#7a4a22','#d8232a','#f6c80f','#c07a3a'],pet:['#8a5a32','#3a7ae8','#c9ccd4','#2f6f5a','#e8402a']};
- const shelf=(x0,x1,z,p,lab,back)=>{const w=x1-x0+1,cx=X+(x0+x1)/2;box(g,w-.05,back?1.25:1.05,back?.55:.75,cx,back?.7:.62,z+(back?.1:0),'#f2f2f6',{ol:.03});box(g,w-.02,.1,back?.6:.8,cx,.12,z+(back?.1:0),'#16161a',{cast:false});
+ const shelf=(x0,x1,z,p,lab,back)=>{const w=x1-x0+1,cx=X+(x0+x1)/2;box(g,w-.05,back?1.25:1.05,back?.55:.75,cx,back?.7:.62,z+(back?.1:0),'#1e1e24',{ol:.03});box(g,w-.02,.1,back?.6:.8,cx,.12,z+(back?.1:0),'#e8e8ee',{cast:false});
   const lv=2;for(let r=0;r<lv;r++)for(let i=0;i<w*4;i++){const xx=X+x0-.38+i*.24,yy=.36+r*.48,col=p[(i*3+r*7)%p.length];
    if(p===pal.pet&&i%3===0)tp(g,CYL,col,xx,yy+.04,z+(back?.34:.3),.08,.18,.08,{th:.012});else tp(g,BOXG,col,xx,yy+.06,z+(back?.34:.3),.17,p===pal.chips?.26:.18,.08,{th:.012,r:[0,0,p===pal.chips?(i%2?.06:-.06):0]});
    if(!back){tp(g,BOXG,p[(i+r)%p.length],xx,yy+.06,z-.3,.17,.2,.08,{th:.012})}}

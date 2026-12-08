@@ -189,6 +189,32 @@ def fin(g, out):
     g.js('()=>{credits()}'); g.p.clock.run_for(3000); snap(g, out + '/fin_generique.png', 500)
 
 
+def v21(g, out):
+    """v2.1 : Night White (lampes, sol, tapis), autres intérieurs, combat auto, sac par poches, menu en tuiles, options, Labo ADN."""
+    for nom, carte, x, z in (('nw_brux', 'MAPS.nw_brux', 5, 6), ('nw_town', 'MAPS.nw_town', 5, 6), ('nw_rayons', 'MAPS.nw_brux', 5, 3), ('centre', 'CENTREB', 4, 4), ('boutique', 'MAPS.shop', 4, 5), ('chambre', 'MAPS.chambre', 4, 5)):
+        g.js('()=>{S.clock=22*60;const m=%s;if(m)runScript(async()=>{await goMap(m,%d,%d,"up")})}' % (carte, x, z))
+        g.p.clock.run_for(1500); g.js('()=>updateEnv()'); snap(g, out + '/v21_%s.png' % nom, 800)
+    g.js('()=>{runScript(async()=>{await goMap(TOWN,10,12,"up")})}'); g.p.clock.run_for(1500)
+    g.js('()=>{window.__auto=false;runScript(openMenu)}'); g.p.clock.run_for(900); snap(g, out + '/v21_menu.png', 300)
+    g.js('()=>document.getElementById("pBack").click()'); g.p.clock.run_for(500)
+    g.js('()=>{runScript(optionsMenu)}'); g.p.clock.run_for(900); snap(g, out + '/v21_options.png', 300)
+    g.js('()=>document.getElementById("pBack").click()'); g.p.clock.run_for(500)
+    g.js('()=>{for(const k of ["chicorin","charbonnet","witloof","terrillon"]){S.dex.seen[k]=1;S.dex.caught[k]=1}const m=fuse(mkMon("chicorin",20),mkMon("charbonnet",20));S.dex.seen[m.sp]=1;window.__fx=m.sp}')
+    g.js('()=>{adnPanel("Arbre de Chicorin",adnTreeHTML("chicorin"))}'); g.p.clock.run_for(900); snap(g, out + '/v21_arbre.png', 300)
+    g.js('()=>document.getElementById("pBack").click()'); g.p.clock.run_for(400)
+    g.js('()=>{adnPanel("Simulateur de fusion",adnFusionHTML("witloof","terrillon"))}'); g.p.clock.run_for(900); snap(g, out + '/v21_simulateur.png', 300)
+    g.js('()=>document.getElementById("pBack").click()'); g.p.clock.run_for(400)
+    g.js('()=>{S.bag.lumisphere=3;S.bag.sirop=2;S.bag.biere=1;OPT.bauto=0;S.party[0].lv=30;calc(S.party[0]);S.party[0].hp=S.party[0].mhp;delete S.dex.caught.pigeolet;runScript(async()=>{await battle({wild:mkMon("pigeolet",4)})})}')
+    for _ in range(40):
+        g.p.clock.run_for(500)
+        if g.js('()=>!!document.getElementById("a2")'): break
+        g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+    snap(g, out + '/v21_combat.png', 300)
+    g.js('()=>document.getElementById("a2").click()'); g.p.clock.run_for(800); snap(g, out + '/v21_sac.png', 300)
+    g.js('()=>{document.getElementById("pBack").click();OPT.bauto=1;OPT.bspd=2}'); g.p.clock.run_for(600)
+    g.js('()=>{const b=document.getElementById("abAuto");b.click()}'); g.p.clock.run_for(300); snap(g, out + '/v21_auto.png', 200)
+
+
 if __name__ == '__main__':
     sc = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('TEMP', '.')
     os.makedirs(out, exist_ok=True)

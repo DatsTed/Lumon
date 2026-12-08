@@ -22,7 +22,7 @@ function groundTex(kind){if(TEXC[kind])return TEXC[kind];const c=document.create
  else if(kind==='tile'){x.fillStyle='#d0d0d8';x.fillRect(0,0,128,128);x.fillStyle='#f4f4f8';x.fillRect(3,3,58,58);x.fillRect(67,67,58,58);x.fillStyle='#e4e4ec';x.fillRect(67,3,58,58);x.fillRect(3,67,58,58)}
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return TEXC[kind]=t}
 const GTEX={'S':'snow','N':'tile','#':'gravel','=':'gravel','c':'cobble','D':'dirt','W':'wood','K':'tile'};
-const GCOL={'S':['#f6f9ff','#f1f5fc'],'N':['#eeeef2','#e2e2e8'],'#':['#d8c494','#cfba88'],'c':['#d6ccb8','#c9bfab'],'D':['#8f7d68','#86745f'],'W':['#c89a6a','#bf905f'],'K':['#3d3756','#2c2842'],'T':['#6fb850','#6fb850'],'g':['#5fae45','#5fae45']};
+const GCOL={'S':['#f6f9ff','#f1f5fc'],'N':['#bdbdc6','#1d1d23'],'#':['#d8c494','#cfba88'],'c':['#d6ccb8','#c9bfab'],'D':['#8f7d68','#86745f'],'W':['#c89a6a','#bf905f'],'K':['#3d3756','#2c2842'],'T':['#6fb850','#6fb850'],'g':['#5fae45','#5fae45']};
 function terrain(m,T){const H=T.length,W=T[0].length,g=m.group,ox=m.ox,oz=m.oz;m.T=T;
  const groups={};const dm=new THREE.Object3D(),col=new THREE.Color();const trees=[],flowers=[],grass=[],water=[],deco=[];
  for(let z=0;z<H;z++)for(let x=0;x<W;x++){const t=T[z][x];let y=0;

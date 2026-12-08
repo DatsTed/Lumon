@@ -96,3 +96,11 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 16 | Écran titre, succès | Une apostrophe mal échappée (« l'aventure », « d'Ardenval ») cassait le chargement du jeu. | **Corrigé** avant publication (vu par l'audit). |
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
+
+## v2.1 (confort) — 2026-12-08
+
+- **Appliques murales devant les enseignes** (toutes les pièces) : elles étaient réparties à intervalles réguliers sur le mur du fond, sans tenir compte des panneaux. Au Night White, une applique cachait le logo, une autre « SPÉCULOOS −20 % ». Corrigé dans `wallLamps` (nuit.js) : les appliques évitent les panneaux, logos, affiches et grands meubles collés au mur. Vérifié en vrai rendu 3D (Night White, Maison des Lumons, Boutique Lumi).
+- **Night White trop blanc** : sol, rayons et bandeau lumineux presque blancs, éclairage chaud. Passé en noir et blanc sobre (damier, rayons noirs à liseré blanc, néons froids, lumière plus douce) avec un tapis au logo à l'entrée.
+- **Capture sans expérience** : capturer un Lumon ne rapportait rien. Il rapporte maintenant autant que si on l'avait battu.
+- **Sac de combat en vrac** : Lumisphères, soins et boosts mélangés. Rangé par poches.
+- Le combat automatique n'existait pas. Le test du chapitre 4 a montré qu'un sac ouvert sur « Soins » gênait la capture ; le sac s'ouvre donc sur les Lumisphères face à un Lumon sauvage.

@@ -20,7 +20,7 @@ const VOIX_F=/Françoise|Doudoune|Prof|Luciole|Ginette|Rose|Infirmière|Josiane|
 function voixDe(name){const v=voixDe0(name);return v&&name&&!(S&&name===S.name)&&VOIX_F.test(name)?Object.assign({},v,{p:v.p*1.22,f:(v.f||1)*1.1}):v}
 function voixDe0(name){if(!name)return null;if(S&&name===S.name)return S.gender?{p:400,w:'triangle',f:1.2}:{p:250,w:'triangle',f:1};
  for(const k in VOIX)if(name.includes(k))return VOIX[k];let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))%997;return{p:200+h%220,w:['triangle','square','sine'][h%3],f:.85+(h%5)*.1}}
-function voiceBlip(name,text,i){if(!AC||!OPT.sfx||!OPT.vx)return false;const v=voixDe(name);if(!v)return false;if(i%2)return true;const ch=(text[i-1]||'').toLowerCase();
+function voiceBlip(name,text,i){if(!AC||!OPT.sfx||OPT.vx!==1)return false;const v=voixDe(name);if(!v)return false;if(i%2)return true;const ch=(text[i-1]||'').toLowerCase();
  if(/[\s.,…;:!?«»"'()-]/.test(ch))return true;
  const rest=text.slice(i-1),vw=(rest.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().match(/[aeiouy]/)||['a'])[0],F2=VOYF[vw];
  const end=text.trimEnd().slice(-1),tail=i/text.length,q=end==='?'&&tail>.7?1+(tail-.7)*1.2:1,ex=end==='!'?1.12:1;
