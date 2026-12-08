@@ -215,6 +215,41 @@ def v21(g, out):
     g.js('()=>{const b=document.getElementById("abAuto");b.click()}'); g.p.clock.run_for(300); snap(g, out + '/v21_auto.png', 200)
 
 
+GAL22 = r"""(sel)=>{if(B.pm)B.pm.g.visible=false;if(B.fm)B.fm.g.visible=false;document.getElementById('bhud').style.display='none';const grp=new THREE.Group();ARENA.group.add(grp);window.__grp=grp;
+  sel.forEach((sp,i)=>{const r=monModel(sp);const row=Math.floor(i/4),col=i%4;r.g.position.set(297.4+col*1.75,.12,-1.6+row*1.75);r.g.rotation.y=.4;grp.add(r.g);
+   const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex(SP[sp].n,'#0e0e12','#ffffff',512,128,64),depthTest:false}));lb.scale.set(1.3,.32,1);lb.position.set(r.g.position.x,1.9,r.g.position.z);grp.add(lb)});
+  B.camP=new V(300,4.4,8.2);B.camLk=new V(300,.6,.4);camera.clearViewOffset();camera.position.copy(B.camP);camL.copy(B.camLk);camera.lookAt(camL)}"""
+
+def v22(g, out):
+    """v2.2 : 40 nouveaux Lumons en 3D, Margaux sur la Route 1, balade auto, pochette Night White, Labo ADN v2."""
+    ks = g.js('()=>Object.keys(BE_SP)')
+    for part in range(3):
+        sel = ks[part * 14:(part + 1) * 14]
+        g.js('()=>{window.__auto=false;runScript(async()=>{await battle({wild:mkMon("pigeolet",3)})})}')
+        for _ in range(30):
+            g.p.clock.run_for(500)
+            if g.js('()=>!!document.getElementById("a1")'): break
+            g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+        g.js(GAL22, sel)
+        snap(g, out + '/v22_lumons_%d.png' % (part + 1), 600)
+        g.js('()=>{ARENA.group.remove(window.__grp);document.getElementById("bhud").style.display="";B.foes[0].hp=1;window.__auto=true}')
+        for _ in range(80):
+            g.p.clock.run_for(500)
+            if g.js('()=>!B&&!busy'): break
+        g.js('()=>{window.__auto=false}')
+    g.js('()=>{F().badge1=0;S.clock=11*60;voyPlace();const c=VOY.margaux.c;runScript(async()=>{await goMap(ROUTE,c.x,c.z+2,"up")})}')
+    g.p.clock.run_for(1800); g.js('()=>updateEnv()'); snap(g, out + '/v22_margaux.png', 600)
+    g.js('()=>{let p=null;for(let z=ROUTE.H-2;z>0&&!p;z--)for(let x=1;x<ROUTE.W-1;x++)if(ROUTE.T[z][x]==="g"&&walkable(ROUTE,x,z)){p=[x,z];break}runScript(async()=>{await goMap(ROUTE,p[0],p[1],"up")})}')
+    g.p.clock.run_for(1500); g.js('()=>{ROUTE.grassRate=0;awStart()}'); g.p.clock.run_for(2500); snap(g, out + '/v22_balade.png', 300)
+    g.js('()=>{awStop()}')
+    g.js('()=>{nwPack(18)}'); g.p.clock.run_for(4500); snap(g, out + '/v22_pochette.png', 300); g.js('()=>document.getElementById("packOk").click()')
+    g.js('()=>{for(const k of ["chicorin","witloof","bintjou","patatras","frituron","charbonnet","pralinou","atomini"]){S.dex.seen[k]=1;S.dex.caught[k]=1}const m=fuse(mkMon("chicorin",20),mkMon("bintjou",20));S.dex.seen[m.sp]=1;const m2=fuse(mkMon("witloof",30),mkMon("atomini",30));S.dex.seen[m2.sp]=1;adnScreen()}')
+    g.p.clock.run_for(1500); snap(g, out + '/v22_labo.png', 300)
+    g.js('()=>document.querySelector("#labBody [data-pick=chicorin]").click()'); g.p.clock.run_for(1500); snap(g, out + '/v22_arbre.png', 300)
+    g.js('()=>document.querySelector("[data-tab=adn]").click()'); g.p.clock.run_for(800); snap(g, out + '/v22_adn.png', 300)
+    g.js('()=>document.querySelector("[data-tab=fus]").click()'); g.p.clock.run_for(1500); snap(g, out + '/v22_fusions.png', 300)
+
+
 if __name__ == '__main__':
     sc = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('TEMP', '.')
     os.makedirs(out, exist_ok=True)

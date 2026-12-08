@@ -97,6 +97,13 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v2.2 — 2026-12-08
+
+- **Joueur coincé contre un dresseur** : avec le déplacement libre, le dresseur s'arrêtait sur la case voisine de `player.x` alors que la position réelle (`player.px`) débordait déjà sur cette case. `blockedAt` refusait alors toutes les directions. Corrigé : le blocage compare la pénétration (on peut toujours s'éloigner d'un obstacle, jamais s'y enfoncer), le joueur est recentré sur sa case quand un dresseur le repère, et un filet de sécurité le recale après chaque scène.
+- **Tests** : `tools/test_v22.py` 30/30 (déblocage, évolution refusée puis acceptée, balade auto avec un vrai combat, pochettes : valeur moyenne 18,2 € sur 4000 tirages et Master 0,45 %, Margaux, 40 Lumons, Labo ADN). Batterie complète verte (audit 3/3 après ajout des effets des 12 attaques ; chapitre 4 adapté à la confirmation d'évolution).
+- **Vrai rendu 3D** (SwiftShader) : 40 nouveaux Lumons, Margaux sur la Route 1, balade auto, pochette, Labo ADN (grille, arbre, ADN, fusions).
+- **Non vérifié** : toucher sur téléphone, voix et sons, équilibrage des nouveaux Lumons et de la balade auto sur une longue session.
+
 ## v2.1 (confort) — 2026-12-08
 
 - **Appliques murales devant les enseignes** (toutes les pièces) : elles étaient réparties à intervalles réguliers sur le mur du fond, sans tenir compte des panneaux. Au Night White, une applique cachait le logo, une autre « SPÉCULOOS −20 % ». Corrigé dans `wallLamps` (nuit.js) : les appliques évitent les panneaux, logos, affiches et grands meubles collés au mur. Vérifié en vrai rendu 3D (Night White, Maison des Lumons, Boutique Lumi).

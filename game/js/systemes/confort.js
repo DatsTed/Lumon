@@ -186,3 +186,156 @@ function speakLine(name,text){if((OPT.vx|0)!==2||!name||B||!window.speechSynthes
 function hushLine(){try{if((OPT.vx|0)===2&&window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 {const s0=say;say=function(name,text,o){const p=s0(name,text,o);if(name&&!(o&&o.auto))speakLine(name,fmt(text));return p.then(r=>{if(name)hushLine();return r})}}
 {const c0=choose;choose=function(name,text,opts){const p=c0(name,text,opts);if(name)speakLine(name,fmt(text));return p.then(r=>{if(name)hushLine();return r})}}
+
+/* ================= v2.2 ================= */
+// --- filet de sécurité : après une scène (combat, dialogue), le joueur ne reste jamais « dans » un PNJ
+{const rs=runScript;runScript=async function(fn){await rs(fn);try{if(player&&cur&&!player.moving&&penAt(player.px,player.pz)>.01&&walkable(cur,player.x,player.z)){player.px=player.x;player.pz=player.z;player.place()}}catch(e){}}}
+
+// --- confirmation avant chaque évolution (refusée : redemandée au niveau suivant)
+checkEvos=async function(){for(const m of S.party){const e=SP[m.sp].evo;if(!(e&&m.lv>=e[0]&&m.hp>0)||m.evoNo===m.lv)continue;
+  const to=SP[e[1]]&&S.dex.seen[e[1]]?SP[e[1]].n:'une nouvelle forme';
+  const c=await choose('',`Hein ? ${nm(m)} est prêt à évoluer en ${to} ! Tu le laisses évoluer ?`,['Oui, évolue !','Non, pas maintenant']);
+  if(c===1){m.evoNo=m.lv;sfx(392,.15,'triangle',.1);await say('',`${nm(m)} reste comme il est. Il te redemandera au prochain niveau.`);continue}
+  await evolve(m,e[1])}};
+
+// --- balade automatique dans les hautes herbes : le jeu « pousse le joystick » à ta place, dans la zone d'herbes autour de toi
+const AW={on:false,zone:null,tgt:null,map:null,mk:[],b0:0,last:null,stuckT:0,prev:null};
+function awZone(){const T=cur.T,seen=new Set(),q=[[player.x,player.z]],x0=player.x,z0=player.z,out=[];
+ while(q.length&&out.length<90){const[x,z]=q.shift(),k=x+','+z;if(seen.has(k))continue;seen.add(k);if(!T[z]||T[z][x]!=='g'||!walkable(cur,x,z)||Math.abs(x-x0)+Math.abs(z-z0)>10)continue;out.push([x,z]);q.push([x+1,z],[x-1,z],[x,z+1],[x,z-1])}
+ return new Set(out.map(p=>p[0]+','+p[1]))}
+function awMarks(on){AW.mk.forEach(o=>o.parent&&o.parent.remove(o));AW.mk=[];if(!on||!AW.zone)return;const geo=new THREE.PlaneGeometry(.94,.94),mat=new THREE.MeshBasicMaterial({color:'#3fe08a',transparent:true,opacity:.2,depthWrite:false});
+ for(const k of AW.zone){const[x,z]=k.split(',').map(Number),p=new THREE.Mesh(geo,mat);p.rotation.x=-PI/2;p.position.set(cur.ox+x,.13,cur.oz+z);cur.group.add(p);AW.mk.push(p)}}
+function awCan(){return !!(player&&cur&&!busy&&!B&&cur.wildAt&&cur.T&&cur.T[player.z]&&cur.T[player.z][player.x]==='g'&&alive().length)}
+function awStart(){if(!awCan())return;AW.zone=awZone();if(AW.zone.size<3){toast('team',"Cette touffe d'herbe est trop petite pour une balade.");AW.zone=null;return}
+ AW.on=true;AW.map=cur;AW.b0=OPT.bauto;OPT.bauto=1;AW.tgt=null;awMarks(true);awBtnDraw();sfx(660,.08,'triangle');sfx(990,.12,'triangle');toast('team',`Balade auto : ${AW.zone.size} cases d'herbes, combats en auto ×${OPT.bspd||1}.`)}
+function awStop(why){if(!AW.on)return;AW.on=false;OPT.bauto=AW.b0;awMarks(false);AW.zone=null;AW.tgt=null;awBtnDraw();if(why)toast('team',why)}
+function awBtnDraw(){let b=$('awBtn');if(!b){b=document.createElement('button');b.id='awBtn';b.onclick=e=>{e.stopPropagation();if(AW.on)awStop('Balade auto arrêtée.');else awStart()};b.addEventListener('pointerdown',e=>e.stopPropagation());document.body.appendChild(b)}
+ const ctl=$('menuBtn')&&$('menuBtn').style.display!=='none';b.style.display=AW.on||(ctl&&awCan())?'block':'none';b.textContent=AW.on?'⏹ Arrêter la balade':'🌿 Balade auto';b.classList.toggle('on',AW.on)}
+setInterval(()=>{try{awBtnDraw()}catch(e){}},300);
+{const iv=inputVec;inputVec=function(){const v=iv();if(v){if(AW.on)awStop('Tu reprends la main.');return v}if(!AW.on)return null;
+  if(B||busy||!player)return null;if(cur!==AW.map){awStop('Balade auto arrêtée : tu as changé de lieu.');return null}
+  if(!alive().length||S.party.every(m=>m.hp<=m.mhp*.25)){awStop('Tes Lumons sont épuisés : balade auto arrêtée. Va les soigner !');return null}
+  const now=performance.now();
+  if(AW.tgt){const d=Math.hypot(AW.tgt[0]-player.px,AW.tgt[1]-player.pz);if(d<.1){AW.last=[player.x,player.z];AW.tgt=null}
+   else{if(AW.prev&&Math.hypot(AW.prev[0]-player.px,AW.prev[1]-player.pz)<.002){if(!AW.stuckT)AW.stuckT=now;else if(now-AW.stuckT>900){AW.tgt=null;AW.stuckT=0}}else AW.stuckT=0}}
+  AW.prev=[player.px,player.pz];
+  if(!AW.tgt){const opts=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dz])=>[player.x+dx,player.z+dz]).filter(([x,z])=>AW.zone.has(x+','+z)&&walkable(cur,x,z));
+   if(!opts.length){awStop('Balade auto arrêtée.');return null}const fresh=opts.filter(p=>!AW.last||p[0]!==AW.last[0]||p[1]!==AW.last[1]);const L=fresh.length?fresh:opts;AW.tgt=L[(rnd()*L.length)|0]}
+  const dx=AW.tgt[0]-player.px,dz=AW.tgt[1]-player.pz,d=Math.hypot(dx,dz)||1;return[dx/d,dz/d,.8]}}
+{const om=openMenu;openMenu=async function(){if(AW.on)awStop();return om()}}
+
+// --- Pochettes de cartes-objets du Night White : 3 cartes au hasard ; en moyenne elles valent leur prix, mais une pochette peut être une affaire… ou pas
+ICON.pochette=ICON.pochette||ICON.card;ITEMS.pochette={n:'Pochette Night White',d:"3 cartes-objets au hasard. Parfois une affaire, parfois non. La Master Lumisphère est dedans, paraît-il. Une sur mille.",price:18};
+const PACK_R=[['Commune','#b9add6'],['Peu commune','#3fe08a'],['Rare','#3ef0ff'],['Très rare','#ffd84a'],['Légendaire','#ff6af0']];
+const PACK_POOL=[['chips',10,0],['choco',10,0],['titzvel',10,0],['zisoa',8,0],['frites',8,0],['fricadelle',7,0],['baklava',6,0],
+ ['speculoos',8,1],['sirop',7,1],['spa',6,1],['lumisphere',8,1],['durum',5,1],
+ ['supersirop',4,2],['superlumi',4,2],['mitraillette',3,2],['aqualumi',1.2,2],['ombrelumi',1.2,2],['nuitlumi',1.2,2],['eclairlumi',1.2,2],
+ ['megalumi',1.6,3],['eclat_feu',.4,3],['eclat_eau',.4,3],['eclat_plante',.4,3],['eclat_roche',.4,3],['masterlumi',.12,4]];
+const packVal=k=>k==='masterlumi'?100:(ITEMS[k]&&ITEMS[k].price)||0;
+function packDraw(){const P=PACK_POOL.filter(e=>ITEMS[e[0]]),tot=P.reduce((s,e)=>s+e[1],0);return Array.from({length:3},()=>{let r=rnd()*tot;for(const e of P){if((r-=e[1])<0)return e}return P[0]})}
+function nwPack(price){return new Promise(res=>{const cards=packDraw();let ov=$('packOv');if(!ov){ov=document.createElement('div');ov.id='packOv';ov.className='ov';document.body.appendChild(ov)}
+ ov.innerHTML=`<div class="panel packp"><div style="font-weight:600;font-size:18px">🃏 Pochette Night White</div><div class="packs">${cards.map((c,i)=>`<div class="pcard" id="pc${i}" style="--rc:${PACK_R[c[2]][1]}"><div class="pback">NIGHT<br>WHITE</div><div class="pfront">${ico(c[0],46)}<b>${ITEMS[c[0]].n}</b><small>${PACK_R[c[2]][0]}</small></div></div>`).join('')}</div><div id="packSum" style="min-height:42px;margin-top:8px"></div><button class="btn" id="packOk" style="visibility:hidden">Ramasser</button></div>`;
+ show('packOv');let i=0;const flip=()=>{if(i>=3){const v=cards.reduce((s,c)=>s+packVal(c[0]),0),dlt=v-price;$('packSum').innerHTML=`Valeur des cartes : <b>${v} €</b> pour ${price} € · ${dlt>=price?'<b style="color:#ffd84a">Jackpot !</b>':dlt>0?'<b style="color:#3fe08a">Bonne affaire !</b>':dlt>-5?'<b style="color:#b9add6">À peu près rentable.</b>':'<b style="color:#ff6a7a">Pas de chance…</b>'}`;$('packOk').style.visibility='visible';return}
+  const c=cards[i];$('pc'+i).classList.add('up');sfx(c[2]>=3?1318:c[2]>=2?988:660,.12,'triangle',.12);if(c[2]>=3){sfx(1568,.25,'triangle',.12);try{flashScr(PACK_R[c[2]][1],300,.35)}catch(e){}}give(c[0]);i++;setTimeout(flip,c[2]>=3?1100:650)};
+ setTimeout(flip,500);$('packOk').onclick=()=>{hide('packOv');res(cards.map(c=>c[0]))}})}
+(function(){const st=document.createElement('style');st.textContent=`
+#awBtn{position:fixed;right:12px;top:calc(150px + env(safe-area-inset-top));z-index:19;font:700 14px 'Fredoka',sans-serif;padding:9px 12px;border-radius:14px;border:2px solid #3fe08a;background:rgba(14,10,24,.88);color:#3fe08a;box-shadow:0 0 10px rgba(63,224,138,.35);cursor:pointer}
+#awBtn.on{border-color:#ffd84a;color:#ffd84a;animation:awp 1.6s infinite}@keyframes awp{50%{box-shadow:0 0 18px rgba(255,216,74,.6)}}
+#packOv{z-index:31}.packp{text-align:center}.packs{display:flex;gap:8px;justify-content:center;margin-top:12px;perspective:600px}
+.pcard{position:relative;width:96px;height:140px;transform-style:preserve-3d;transition:transform .5s}.pcard.up{transform:rotateY(180deg)}
+.pcard>div{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px}
+.pback{background:repeating-linear-gradient(45deg,#111116 0 8px,#1e1e24 8px 16px);border:2px solid #f2f2f6;color:#f2f2f6;font-weight:700;letter-spacing:.1em;font-size:13px}
+.pfront{transform:rotateY(180deg);background:#16121f;border:2px solid var(--rc);box-shadow:0 0 14px var(--rc);font-size:12px}.pfront b{font-size:12px;line-height:1.1}.pfront small{color:var(--rc);font-weight:700}`;document.head.appendChild(st)})();
+
+// --- Margaux, la première Voyageuse : elle t'attend sur la Route 1 jusqu'à ta première médaille
+function margauxSpot(){const m=ROUTE,T=m.T;for(let z=38;z>=8;z--)for(let x=1;x<m.W-1;x++){if(T[z][x]!=='.'||!walkable(m,x,z)||m.doors[x+','+z]||m.signs[x+','+z])continue;if([[1,0],[-1,0]].some(([dx])=>T[z][x+dx]==='#'))return[x,z]}return[12,40]}
+{const vp=voyPlace;voyPlace=function(){vp();const f=F(),v=VOY.margaux,c=v&&v.c;if(!c||f.badge1||!S.party.length||typeof ROUTE==='undefined'||!ROUTE)return;
+  if(c.map!==ROUTE){const o=c.map;o.npcs.splice(o.npcs.indexOf(c),1);ROUTE.npcs.push(c);const[x,z]=margauxSpot();c.setMap(ROUTE,x,z);c.pz=z;c.home=[x,z];c.place();c.snap()}c.show(true)}}
+{const gm=gotoMap;gotoMap=function(m,...a){const r=gm(m,...a);try{if(m===ROUTE&&!F().badge1)voyPlace()}catch(e){}return r}}
+{const vt=voyTalk;voyTalk=async function(k){const f=F();if(k==='margaux'&&!f.voyMet){f.voyMet=1;
+  await say('Margaux',"Hé, toi ! Oui, toi, avec ton Lumon tout neuf. Moi c'est Margaux, de Charleroc. Je fais la route jusqu'à la Ligue d'Ardenval.");
+  await say('Margaux',"On est trois à voyager comme ça : moi, Idriss le collectionneur et Elsa la photographe. On s'appelle les Voyageurs. On change de ville tous les jours.");
+  await say('Margaux',"Tu nous recroiseras. On parle, on se bat, on échange des Lumons… Quand t'auras ta première médaille, on te montrera le Réseau. En attendant : un petit duel pour voir ce que tu vaux ?")}
+  return vt(k)}}
+
+// --- Labo ADN v2 : écran complet, grille des Lumons, arbre à branches dessinées, ADN, fusions possibles, simulateur
+const ADNV={view:'grid',sp:null,tab:'fam',filt:'vus',simA:null,mode:'arbre'};
+function labIcon(sp,cls=''){return `<span class="lic ${cls}" data-ic="${sp}"></span>`}
+function labFillIcons(root){const els=[...root.querySelectorAll('[data-ic]')];let i=0;const step=()=>{const t0=performance.now();while(i<els.length&&performance.now()-t0<24){const el=els[i++],sp=el.dataset.ic;if(!el.isConnected||el.firstChild)continue;const ic=SP[sp]?monIcon(sp):null;
+  el.innerHTML=ic?`<img src="${ic[0]}" alt="">`:`<i class="ldot" style="background:${SP[sp]?TC[SP[sp].t[0]]:'#555'}"></i>`}if(i<els.length)setTimeout(step,16)};step()}
+const labSeen=sp=>!!(S.dex.seen[sp]||S.testMode),labCaught=sp=>!!(S.dex.caught[sp]||S.testMode);
+function labNode(sp,me){const s=SP[sp];if(!s)return'';const v=labSeen(sp);return `<button class="lnode${me?' me':''}${v?'':' unk'}" data-go="${v?sp:''}" data-n="${sp}">${v?labIcon(sp):'<span class="lic"><i class="ldot q">?</i></span>'}<b>${v?s.n:'???'}</b><span class="lty">${v?s.t.map(t=>`<i style="background:${TC[t]}"></i>`).join(''):''}</span></button>`}
+function labFamily(sp){const line=evoLine(sp),rows=[],edges=[],root=line[0];
+ const par=id=>SP[id]&&SP[id].fusion?SP[id].fusion.filter(p=>SP[p]):[];
+ const l1=par(root),l2=l1.flatMap(p=>par(p).map(g=>[g,p]));
+ if(l2.length){rows.push({lab:'Grands-parents',ids:[...new Set(l2.map(e=>e[0]))]});l2.forEach(([g,p])=>edges.push([g,p,'fus']))}
+ if(l1.length){rows.push({lab:'Parents de fusion',ids:l1});l1.forEach(p=>edges.push([p,root,'fus']))}
+ rows.push({lab:'Lignée',ids:line,line:true});for(let i=1;i<line.length;i++)edges.push([line[i-1],line[i],'evo']);
+ const kids=Object.keys(SP).filter(k=>SP[k].fusion&&SP[k].fusion.some(p=>line.includes(p))&&!line.includes(k));
+ if(kids.length){rows.push({lab:'Descendants (fusions)',ids:kids});kids.forEach(k=>SP[k].fusion.filter(p=>line.includes(p)).forEach(p=>edges.push([p,k,'fus'])))}
+ const gk=kids.map(k=>SP[k].evo&&SP[SP[k].evo[1]]?[k,SP[k].evo[1]]:null).filter(Boolean);
+ if(gk.length){rows.push({lab:'Leurs évolutions',ids:gk.map(e=>e[1])});gk.forEach(([a,b])=>edges.push([a,b,'evo']))}
+ return{rows,edges}}
+function labTreeHTML(sp){const F_=labFamily(sp);return `<div class="ltree" id="ltree"><svg class="lsvg" id="lsvg"></svg>${F_.rows.map(r=>`<div class="lrow"><div class="lrl">${r.lab}</div><div class="lrn">${r.ids.map((x,i)=>(r.line&&i?'<span class="lgap"></span>':'')+labNode(x,x===sp)).join('')}</div></div>`).join('')}</div>
+ <div class="lleg"><span><i class="le evo"></i>évolution</span><span><i class="le fus"></i>fusion</span></div>`}
+function labDrawEdges(sp){const svg=$('lsvg'),tr=$('ltree');if(!svg||!tr)return;const F_=labFamily(sp),R=tr.getBoundingClientRect();svg.setAttribute('width',tr.scrollWidth);svg.setAttribute('height',tr.scrollHeight);
+ const pos=id=>{const el=tr.querySelector(`[data-n="${id}"]`);if(!el)return null;const b=el.getBoundingClientRect();return{x:b.left-R.left+b.width/2+tr.scrollLeft,t:b.top-R.top+tr.scrollTop,b:b.bottom-R.top+tr.scrollTop,l:b.left-R.left+tr.scrollLeft,r:b.right-R.left+tr.scrollLeft,m:b.top-R.top+tr.scrollTop+b.height/2}};
+ svg.innerHTML=F_.edges.map(([a,b,k])=>{const A=pos(a),Bp=pos(b);if(!A||!Bp)return'';const col=k==='evo'?'#3ef0ff':'#ff6af0';
+  if(Math.abs(A.m-Bp.m)<8){const x1=A.x<Bp.x?A.r:A.l,x2=A.x<Bp.x?Bp.l:Bp.r;return `<path d="M${x1} ${A.m} L${x2} ${Bp.m}" stroke="${col}" stroke-width="2.5" fill="none" marker-end="url(#ar_${k})"/>`}
+  const y1=A.b,y2=Bp.t,my=(y1+y2)/2;return `<path d="M${A.x} ${y1} C${A.x} ${my} ${Bp.x} ${my} ${Bp.x} ${y2}" stroke="${col}" stroke-width="2.5" fill="none" ${k==='fus'?'stroke-dasharray="5 4"':''} marker-end="url(#ar_${k})"/>`}).join('')+
+  `<defs>${['evo','fus'].map(k=>`<marker id="ar_${k}" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="${k==='evo'?'#3ef0ff':'#ff6af0'}"/></marker>`).join('')}</defs>`}
+function labDnaHTML(sp){const G=geneOf(sp)||{},col=['#ff6a7a','#3fe08a','#ffd84a','#3ef0ff'];return `<div class="ldna">${GKEYS.map(([k,l],i)=>`<div class="lbp" style="--c:${col[i%4]};--d:${i*.08}s"><span class="lbl">${l}</span><span class="lbar"></span><span class="lval">${gVal(G,k)}</span></div>`).join('')}
+ <div class="lbp" style="--c:#b9add6"><span class="lbl">Couleurs</span><span class="lbar"></span><span class="lval">${['c1','c2','c3'].map(c=>G[c]?`<i class="sw" style="background:${G[c]}"></i>`:'').join(' ')}</span></div>
+ <div class="lnote">Taille ×${(G.size||1).toFixed(2)} · ${SP[sp].fusion?'Lumon né au Fusionneur':'Espèce naturelle d\'Ardenval'}</div></div>`}
+function labPartners(sp){const L=galList().filter(x=>x!==sp&&SP[x]&&labCaught(x)&&!(SP[x].unique||DEX_UNIQ.includes(x)));return L.map(x=>{const P=predictFusion(sp,x);return{x,P}}).slice(0,40)}
+function labFusHTML(sp){if(!labCaught(sp))return '<div class="lnote">Capture ce Lumon pour voir avec qui il peut fusionner.</div>';const L=labPartners(sp);if(!L.length)return '<div class="lnote">Capture d\'autres espèces pour ouvrir des branches de fusion.</div>';
+ return `<div class="lnote">Chaque partenaire ouvre une nouvelle branche. Touche-en un pour le simulateur.</div><div class="lfus">${L.map(({x,P})=>`<button class="lfrow" data-sim="${x}">${labIcon(x)}<span class="grow"><b>+ ${SP[x].n}</b><br><small>→ <b>${P.names[0]}</b> · ${P.t.join(' / ')} · ${STAGE_N[P.stage]}</small></span></button>`).join('')}</div>`}
+function labRender(){const ov=$('adnLab'),body=$('labBody');let h='';
+ if(ADNV.view==='grid'){const all=galList().filter(sp=>SP[sp]),L=all.filter(sp=>ADNV.filt==='tous'?true:ADNV.filt==='fus'?SP[sp].fusion&&labSeen(sp):ADNV.filt==='cap'?labCaught(sp):labSeen(sp));
+  $('labT').textContent=ADNV.mode==='sim'?(ADNV.simA?`${SP[ADNV.simA].n} + … ?`:'Simulateur : 1er parent ?'):'🧬 Labo ADN';
+  h=`<div class="lmodes"><button data-mode="arbre" class="${ADNV.mode==='arbre'?'on':''}">🌳 Arbres</button><button data-mode="sim" class="${ADNV.mode==='sim'?'on':''}">🧪 Simulateur</button></div>
+  <div class="lfil">${[['vus','Vus'],['cap','Capturés'],['fus','Fusions'],['tous','Tous']].map(([k,l])=>`<span data-f="${k}" class="${ADNV.filt===k?'on':''}">${l}</span>`).join('')}</div>
+  <div class="lgrid">${L.length?L.map(sp=>{const v=labSeen(sp),ok=ADNV.mode!=='sim'||(labCaught(sp)&&sp!==ADNV.simA&&!(SP[sp].unique||DEX_UNIQ.includes(sp)));return `<button class="lcell${v?'':' unk'}${ok&&v?'':' off'}" data-pick="${v&&ok?sp:''}">${v?labIcon(sp):'<span class="lic"><i class="ldot q">?</i></span>'}<small>${v?SP[sp].n:'???'}</small></button>`}).join(''):'<div class="lnote">Rien ici pour l\'instant.</div>'}</div>`}
+ else if(ADNV.view==='sp'){const sp=ADNV.sp,s=SP[sp],n=DEX.indexOf(sp);$('labT').textContent=s.n;
+  h=`<div class="lhero">${labIcon(sp,'big')}<div><div class="lhn">${s.n} ${n>=0?`<small>n°${String(n+1).padStart(3,'0')}</small>`:'<small>fusion</small>'}</div>${typH(s.t)}<div class="lnote" style="margin:4px 0 0">${STAGE_N[stageOf(sp)]}${labCaught(sp)?' · capturé':' · vu'}</div></div></div>
+  <div class="ltabs">${[['fam','🌳 Famille'],['adn','🧬 ADN'],['fus','🧪 Fusions']].map(([k,l])=>`<span data-tab="${k}" class="${ADNV.tab===k?'on':''}">${l}</span>`).join('')}</div>
+  <div class="lpane">${ADNV.tab==='fam'?labTreeHTML(sp):ADNV.tab==='adn'?labDnaHTML(sp):labFusHTML(sp)}</div>`}
+ else if(ADNV.view==='sim'){$('labT').textContent='Simulateur de fusion';h=`<div class="lpane">${adnFusionHTML(ADNV.simA,ADNV.simB)}</div>`}
+ body.innerHTML=h;body.scrollTop=0;$('labBack').style.visibility=ADNV.view==='grid'&&!ADNV.simA?'hidden':'visible';labFillIcons(body);
+ if(ADNV.view==='sp'&&ADNV.tab==='fam')requestAnimationFrame(()=>labDrawEdges(ADNV.sp));
+ body.querySelectorAll('[data-mode]').forEach(e=>e.onclick=()=>{ADNV.mode=e.dataset.mode;ADNV.simA=null;blip();labRender()});
+ body.querySelectorAll('[data-f]').forEach(e=>e.onclick=()=>{ADNV.filt=e.dataset.f;blip();labRender()});
+ body.querySelectorAll('[data-tab]').forEach(e=>e.onclick=()=>{ADNV.tab=e.dataset.tab;blip();labRender()});
+ body.querySelectorAll('[data-pick]').forEach(e=>e.onclick=()=>{const sp=e.dataset.pick;if(!sp)return;blip();if(ADNV.mode==='sim'){if(!ADNV.simA){ADNV.simA=sp;labRender()}else{ADNV.simB=sp;ADNV.view='sim';labRender()}}else{ADNV.sp=sp;ADNV.tab='fam';ADNV.view='sp';labRender()}});
+ body.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{const sp=e.dataset.go;if(!sp||sp===ADNV.sp)return;blip();ADNV.sp=sp;labRender()});
+ body.querySelectorAll('[data-sim]').forEach(e=>e.onclick=()=>{blip();ADNV.simA=ADNV.sp;ADNV.simB=e.dataset.sim;ADNV.view='sim';labRender()})}
+adnScreen=function(){return new Promise(res=>{let ov=$('adnLab');if(!ov){ov=document.createElement('div');ov.id='adnLab';ov.className='ov';
+  ov.innerHTML='<div class="panel adnL"><div class="lhead"><button class="lbtn" id="labBack">‹</button><div id="labT"></div><button class="lbtn" id="labX">✕</button></div><div id="labBody"></div></div>';document.body.appendChild(ov)}
+ Object.assign(ADNV,{view:'grid',sp:null,simA:null,simB:null,mode:'arbre'});
+ $('labX').onclick=()=>{hide('adnLab');res()};
+ $('labBack').onclick=()=>{blip();if(ADNV.view==='sim'){ADNV.view=ADNV.sp&&ADNV.mode!=='sim'?'sp':'grid';if(ADNV.mode==='sim')ADNV.simA=null}else if(ADNV.view==='sp')ADNV.view='grid';else if(ADNV.simA)ADNV.simA=null;labRender()};
+ show('adnLab');labRender()})};
+(function(){const st=document.createElement('style');st.textContent=`
+#adnLab{z-index:27}#adnLab .adnL{width:min(96vw,560px);max-height:90vh;display:flex;flex-direction:column;padding:10px 10px 12px;background:linear-gradient(180deg,#151022,#0d0a16)}
+.lhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}.lhead #labT{flex:1;font-weight:700;font-size:18px;text-align:center}
+.lbtn{width:38px;height:38px;border-radius:12px;border:2px solid #3a2f55;background:#1d1730;color:#efe8ff;font:700 20px 'Fredoka',sans-serif;cursor:pointer}
+#labBody{flex:1;overflow:auto;min-height:0;padding:2px}
+.lmodes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.lmodes button{padding:9px;border-radius:12px;border:2px solid #3a2f55;background:#1d1730;color:#b9add6;font:600 15px 'Fredoka',sans-serif;cursor:pointer}.lmodes button.on{border-color:#3ef0ff;color:#3ef0ff;background:rgba(62,240,255,.1)}
+.lfil,.ltabs{display:flex;gap:6px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}.lfil span,.ltabs span{padding:5px 12px;border-radius:999px;border:2px solid #3a2f55;font-size:13px;color:#b9add6;cursor:pointer}.lfil span.on,.ltabs span.on{border-color:#ffd84a;color:#ffd84a;background:rgba(255,216,74,.1)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
+.lcell{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;border:1px solid #2a2240;background:#17122a;color:#efe8ff;cursor:pointer;font:400 11px 'Fredoka',sans-serif}.lcell small{font-size:11px;line-height:1.1;text-align:center}
+.lcell.unk{opacity:.4}.lcell.off{opacity:.35;cursor:default}
+.lic{width:48px;height:48px;display:flex;align-items:center;justify-content:center}.lic img{width:100%;height:100%;object-fit:contain}.lic.big{width:92px;height:92px;flex:none}
+.ldot{width:26px;height:26px;border-radius:50%;display:block;border:2px solid #0006}.ldot.q{background:#2a2240;color:#8a7aaa;font:700 16px/22px 'Fredoka';text-align:center;font-style:normal}
+.lhero{display:flex;gap:12px;align-items:center;padding:6px 8px 10px;border-bottom:1px solid #2a2240;margin-bottom:8px}.lhn{font-size:20px;font-weight:700}.lhn small{font-size:12px;color:#8a7aaa;font-weight:400;margin-left:4px}
+.ltree{position:relative;padding:4px 0 6px;overflow-x:auto}.lsvg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.lrow{position:relative;margin:4px 0 18px}.lrl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a7aaa;text-align:center;margin-bottom:4px}
+.lrn{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:nowrap;min-width:max-content;margin:0 auto}.lgap{width:14px}
+.lnode{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;width:86px;padding:6px 4px;border-radius:14px;border:2px solid #2a2240;background:#1a1430;color:#efe8ff;cursor:pointer;font:600 12px 'Fredoka',sans-serif}
+.lnode.me{border-color:#ffd84a;box-shadow:0 0 12px rgba(255,216,74,.45)}.lnode.unk{opacity:.5;cursor:default}
+.lty{display:flex;gap:3px}.lty i{width:16px;height:5px;border-radius:3px;display:block}
+.lleg{display:flex;gap:14px;justify-content:center;font-size:12px;color:#8a7aaa}.lleg .le{display:inline-block;width:22px;height:0;border-top:3px solid #3ef0ff;vertical-align:middle;margin-right:5px}.lleg .le.fus{border-top:3px dashed #ff6af0}
+.ldna{display:flex;flex-direction:column;gap:6px}.lbp{display:grid;grid-template-columns:86px 1fr auto;align-items:center;gap:8px;animation:rowIn .3s var(--d,0s) both}
+.lbl{font-size:12px;color:#b9add6;text-align:right}.lbar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--c),transparent)}.lval{font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--c);color:#efe8ff}
+.lnote{font-size:12px;color:#8a7aaa;text-align:center;margin:6px 0}.lfus{display:flex;flex-direction:column;gap:6px}
+.lfrow{display:flex;align-items:center;gap:8px;text-align:left;padding:6px 8px;border-radius:12px;border:1px solid #2a2240;background:#17122a;color:#efe8ff;cursor:pointer;font:400 13px 'Fredoka',sans-serif}.lfrow .lic{width:40px;height:40px}`;document.head.appendChild(st)})();

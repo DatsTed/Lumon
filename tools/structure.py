@@ -89,6 +89,7 @@ ROLE = {
  'js/histoire/chapitre7.js': "Chapitre 7 : Route 7 (Captain, le piège du marcassin), Bastognac, Noix & Jambon, arène d'Hélène, code de la Fondation Ardenne, la Directrice et Prismalis, fin (Snow, Luciole, la Prof).",
  'js/world/namuroc.js': "Cartes du chapitre 6 : Route 6, Namuroc (Parlement, Halle des Échasseurs, téléphérique), Citadelle, souterrains de la Compagnie Grognon.",
  'js/world/bastognac.js': "Cartes du chapitre 7 : Route 7 enneigée, Bastognac (la Noix, arène d'Hélène), laboratoire de la Fondation Ardenne.",
+ 'js/data/especes-belges.js': "v2.2 : 40 Lumons belges (Bintjou, Pralinou, Atomini, Drachon, Houblin, Gilloche, Saxolin, Bayardin…), 12 attaques et leurs effets, ajout aux rencontres des routes 1 à 9 et du Ranch (`BE_WILD`, `belgWild`).",
  'js/data/especes-flandre.js': "Lumons des chapitres 8 et 9 (Moulivent, Canardin, Gravenfant, Gravenspectre, Agnelys, Crevetin, Crevettor, Mouettor, Éolys, Dunelle) + attaques Écume, Tempête de sable, Carillon.",
  'js/histoire/chapitre8.js': "Chapitre 8 : Route 8 (invitation d'Alex selon la voie), Gandoux, la Comtesse (Spectre), le Gala chez Gravenholding, les tableaux et le coffre du Président, Brutus, le panneau des Juges intègres (Agnelys).",
  'js/histoire/chapitre9.js': "Chapitre 9 : Route 9 (Luciole rentre au port), Côte du Nord, pêche à la crevette à cheval (`crevetteJeu`), Jef (Électrik), Captain et Luciole, le cargo « Northern Star » et Visser.",

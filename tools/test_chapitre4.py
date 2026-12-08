@@ -30,7 +30,7 @@ def main():
         verif('la Prof ouvre le colis : 2e starter (au PC si équipe pleine)', g.attendre('F().starter2!=null&&' + g.libre(), 200), g.js('()=>S.party.length+" en équipe, "+(S.box||[]).length+" au PC"'))
         # --- capture avec équipe pleine -> PC
         g.js('()=>{while(S.party.length<6)S.party.push(mkMon("gaufrelin",5));S.bag.masterlumi=1;window.__n=(S.box||[]).length;window.__res=null;runScript(async()=>{window.__res=await battle({wild:mkMon("pigeolet",3)})})}')
-        g.js('''()=>{window.__auto=false;window.__cap=setInterval(()=>{const d=document.getElementById('dlg');if(d.style.display==='block'){d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return}
+        g.js('''()=>{window.__auto=false;window.__cap=setInterval(()=>{const d=document.getElementById('dlg');const ch=document.querySelector('#dch > *');if(d.style.display==='block'&&ch){ch.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return}if(d.style.display==='block'){d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return}
             if(document.getElementById('pick').classList.contains('show')){const r=[...document.querySelectorAll('#pList .prow')].find(x=>x.textContent.includes('Master'));(r||document.querySelector('#pList .prow')).click();return}
             const s=document.getElementById('a2');if(s)s.click()},200)}''')
         ok = g.attendre('window.__res&&' + g.libre(), 200)

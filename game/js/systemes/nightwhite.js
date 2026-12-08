@@ -44,9 +44,9 @@ function nwShopMenu(k){const c=NWSHOP[k];return async()=>{const N=c.boss?c.cash+
  await say(N,k==='town'?(F().younesBald?YOUNES_POST[(rnd()*YOUNES_POST.length)|0]:"Yo {P} ! Qu'est-ce que je te sers, frère ? Comme au camp de Bouillon : une gaufre et un Cisoa ?"):"Bienvenue au Night White ! Ouvert jour et nuit, sept jours sur sept, une fois.");
  if(!F()['nwVisit_'+k]){F()['nwVisit_'+k]=1}unlock('nw');
  if((k==='town'||k==='jf')&&F().trialDone){const ch=await choose(N,"Alors, collègue, tu viens acheter quelque chose, ou tu prends ton service ?",["Acheter","Prendre mon service","Rien"]);if(ch===1){const r=await nwJob('shift',N);await say(N,`Bon service ! ${r.score} points, ${r.earn} € de paie.`);return}if(ch===2)return}
- const ks=['chips','titzvel','zisoa','choco','speculoos','biere','clopes','peket'],pr=x=>Math.max(1,Math.round(ITEMS[x].price*(1-c.disc)));
+ const ks=['pochette','chips','titzvel','zisoa','choco','speculoos','biere','clopes','peket'],pr=x=>Math.max(1,Math.round(ITEMS[x].price*(1-c.disc)));
  for(;;){const i=await pickList(`Night White · ${S.money} €${c.disc?' · −20 %':''}`,ks.map(x=>({html:`${ico(x)}<span class="grow"><b>${ITEMS[x].n}</b> — ${pr(x)} €${c.disc?` <s style="opacity:.5">${ITEMS[x].price} €</s>`:''}<br><small>${ITEMS[x].d} · Tu en as ${S.bag[x]||0}</small></span>`,dis:S.money<pr(x)})));
-  if(i<0)break;const x=ks[i];S.money-=pr(x);give(x);sfx(1568,.05,'square',.08)}
+  if(i<0)break;const x=ks[i];S.money-=pr(x);if(x==='pochette'){hide('pick');await nwPack(pr(x));continue}give(x);sfx(1568,.05,'square',.08)}
  await say(N,k==='jf'&&F().hired?"À plus, collègue ! Et ramène pas Laïka derrière le comptoir.":"Merci et bonne route ! Garde ton ticket, hein.")}}
 function nwRoom(k,exitFn){const c=NWSHOP[k],X=c.ox,m=room('nw_'+k,11,8,X,'N','#0e0e12',exitFn),g=m.group;m.nw=k;m.song='lift';
  box(g,9.8,.035,.04,X+5,2.62,.44,'#c8c8d0',{emi:'#6a6a74',cast:false});plane(g,2.6,.8,X+5.6,2.0,.46,nwLogo());

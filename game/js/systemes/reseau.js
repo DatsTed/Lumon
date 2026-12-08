@@ -32,7 +32,7 @@ const VOY_LIEU={charl:'Charleroc',brux:'Bruxellia',jf:'Jourdanfritte',anv:'Anver
 const NET_TROC=k=>SP[k]&&!SP[k].unique&&!SP[k].fusion&&!SP[k].pre&&!k.startsWith('laik')&&k!=='lucinelle';
 const netHash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 function netRng(seed){let s=seed||1;return()=>{s=(Math.imul(s,1103515245)+12345)>>>0;return s/4294967296}}
-function voyLv(k){const L=(S.party||[]).map(m=>m.lv),top=L.length?Math.max(...L):10;return Math.max(8,Math.min(80,top+VOY[k].adj))}
+function voyLv(k){const L=(S.party||[]).map(m=>m.lv),top=L.length?Math.max(...L):10,b1=!!(S.flags&&F().badge1);return b1?Math.max(8,Math.min(80,top+VOY[k].adj)):Math.max(3,top-1)}
 function voyVille(k,d=dayNum()){const f=F(),L=VOY_VILLES.filter(([id,ok])=>MAPS[id]&&ok(f));if(!L.length)return null;return L[netHash(k+':'+d)%L.length][0]}
 function voyJournal(k,d=dayNum()){const r=netRng(netHash('j'+k+d)),R=netR().v[k],sp=R.team[(r()*R.team.length)|0],w=Object.keys(VOY_LIEU)[(r()*9)|0];
  const L=[`a capturé un ${SP[sp]?SP[sp].n:'Lumon'} près de ${VOY_LIEU[w]}`,`a gagné trois duels à ${VOY_LIEU[w]}`,`a fait éclore un œuf au Ranch`,`a mangé des frites à ${VOY_LIEU[w]} (deux cornets)`,`s'est perdu·e sur la route de ${VOY_LIEU[w]}`,`a entraîné son ${SP[sp]?SP[sp].n:'Lumon'} toute la matinée`];return L[(r()*L.length)|0]}
@@ -124,7 +124,7 @@ ${v.n} :`;
   chips:[['⚔ Un duel ?','On fait un duel ?'],['⇄ Un échange ?','On fait un échange ?'],['📖 Ta journée ?','Raconte-moi ta journée.']].map(([l,q])=>[l,api=>{api.add('u',q);return repondre(q,api)}]),
   envoi:repondre});
  saveGame();if(!res)return;
- if(res.k==='duel'){const r=await battle({trainer:{name:v.n+', Voyageuse'.replace('Voyageuse',k==='idriss'?'Voyageur':'Voyageuse'),key:k,smart:.62,prize:lv*10,mons:R.team.filter(s=>SP[s]).map(s=>mkMon(s,lv)),
+ if(res.k==='duel'){const r=await battle({trainer:{name:v.n+', Voyageuse'.replace('Voyageuse',k==='idriss'?'Voyageur':'Voyageuse'),key:k,smart:.62,prize:lv*10,mons:R.team.filter(s=>SP[s]).slice(0,F().badge1?4:2).map(s=>mkMon(s,lv)),
    win:k==='margaux'?"…Bien joué, fieu. La prochaine, elle est pour moi.":k==='idriss'?"Une défaite honnête, mon ami. Je la range dans ma collection.":"Quel combat ! J'ai tout photographié. Enfin, presque tout.",lose:"À charge de revanche !"}});
   if(r==='win'){R.duels[0]++;R.rel=Math.min(10,R.rel+1);R.notes.push(`Le joueur m'a battu en duel le jour ${d}.`)}else if(r==='lose'){R.duels[1]++;R.notes.push(`J'ai battu le joueur en duel le jour ${d}.`)}if(R.notes.length>10)R.notes.splice(0,R.notes.length-10);saveGame()}
  if(res.k==='troc'){const L=S.party.filter(m=>NET_TROC(m.sp));if(S.party.length<2||!L.length){await say(v.n,"Garde ton équipe, va. Reviens quand tu auras un Lumon à échanger.");return}
