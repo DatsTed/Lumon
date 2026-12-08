@@ -42,6 +42,7 @@ ESPION = r"""()=>{if(window.__esp)return;window.__esp=1;window.__mauvais=[];
  window.__auto=false;const shown=id=>{const e=document.getElementById(id);return e&&e.classList.contains('show')};
  const clk=el=>{if(!el)return;el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));el.click()};
  setInterval(()=>{try{if(document.getElementById('flipov')){flipperClose();return}
+  if(shown('iachat')){clk(document.getElementById('iaX'));return}
   if(shown('card')){clk(document.getElementById('cYes'));return}if(shown('endc')){clk(document.getElementById('endOk'));return}
   if(shown('pick')){const bk=document.getElementById('pBack');if(bk.style.display!=='none')clk(bk);else clk(document.querySelector('#pList .prow:not(.dis)'));return}
   const d=document.getElementById('dlg');if(d&&d.style.display==='block'){const ch=document.querySelectorAll('#dch > *');
