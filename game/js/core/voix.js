@@ -26,5 +26,5 @@ function voiceBlip(name,text,i){if(!AC||!OPT.sfx||OPT.vx!==1)return false;const 
  const end=text.trimEnd().slice(-1),tail=i/text.length,q=end==='?'&&tail>.7?1+(tail-.7)*1.2:1,ex=end==='!'?1.12:1;
  const t=AC.currentTime,d=.075/(v.s||1),f=v.p*q*ex*(1+(voixRnd()-.5)*(v.j||.18));
  const o=AC.createOscillator(),bp=AC.createBiquadFilter(),g=AC.createGain();o.type=v.w||'triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(v.g||.94),t+d);
- bp.type='bandpass';bp.frequency.value=F2[1]*(v.f||1)*.6;bp.Q.value=1.4;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ bp.type='bandpass';bp.frequency.value=F2[1]*(v.f||1)*.6;bp.Q.value=1.4;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,.5*((OPT.vv??100)/100)),t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
  o.connect(bp);bp.connect(g);g.connect(sfxG||master);o.start(t);o.stop(t+d+.02);return true}

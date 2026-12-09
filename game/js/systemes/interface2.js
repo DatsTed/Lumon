@@ -125,7 +125,7 @@ function castVoice(name){const P=voicePools(),fem=isFem(name),v=voixDe(name)||{p
  return{vo,pitch:Math.max(.1,Math.min(2,pitch)),rate,fem}}
 speakLine=function(name,text){if((OPT.vx|0)!==2||!name||B||!window.speechSynthesis)return;try{speechSynthesis.cancel();const c=castVoice(name);
  const u=new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g,'').replace(/[«»*_~"]/g,'').replace(/…/g,', ').replace(/\s+/g,' ').trim());if(c.vo){u.voice=c.vo;u.lang=c.vo.lang}else u.lang='fr-FR';
- u.pitch=c.pitch;u.rate=c.rate;u.volume=Math.max(0,Math.min(1,((OPT.gv??100)/100)*((OPT.sv??80)/100)*1.2));speechSynthesis.speak(u)}catch(e){}};
+ u.pitch=c.pitch;u.rate=c.rate;u.volume=Math.max(0,Math.min(1,((OPT.gv??100)/100)*((OPT.vv??100)/100)));speechSynthesis.speak(u)}catch(e){}};
 
 (function(){const st=document.createElement('style');st.textContent=`
 .pltabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 8px}.pltabs span{padding:5px 12px;border-radius:999px;border:2px solid #3a2f55;font-size:13px;color:#b9add6;cursor:pointer;background:#16121f}.pltabs span.on{border-color:#ffd84a;color:#ffd84a;background:rgba(255,216,74,.1)}

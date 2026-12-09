@@ -63,7 +63,7 @@ function terrain(m,T){const H=T.length,W=T[0].length,g=m.group,ox=m.ox,oz=m.oz;m
   dm.rotation.set(0,0,0);gi.instanceColor.needsUpdate=true;gi.castShadow=true;g.add(gi)}}
 const sg=(mm,x,z,txt,big)=>{signPost(mm.group,mm,x,z,big);mm.signs[x+','+z]=txt};
 function item(m,x,z,id,n,flag){const s=new THREE.Group();s.position.set(m.ox+x,.35,m.oz+z);m.group.add(s);
- if(id==='lumisphere'){s.add(lumiBall(.16))}
+ if(ITEMS[id]&&ITEMS[id].ball){s.add(lumiBall(.16,id))}
  else if(id==='speculoos'){tp(s,BOXG,'#c07a3a',0,0,0,.34,.06,.24,{r:[.4,0,0]})}else{tp(s,CYL,id==='sirop'?'#5a2e16':'#3a1a3a',0,0,0,.13,.26,.13);tp(s,CYL,id==='sirop'?'#ffffff':'#f6c80f',0,.16,0,.14,.07,.14)}
  m.anim.push(t=>{s.rotation.y=t*1.5;s.position.y=.35+Math.sin(t*3+x)*.05});m.items[x+','+z]={id,n,flag,s};setSolid(m,x,z)}
 

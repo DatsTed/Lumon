@@ -90,10 +90,15 @@ async function sendOut(m,first){B.me=m;B.st.p={atk:0,def:0,acc:0};B.part.add(m);
  await msg(first?`Vas-y, ${nm(m)} !`:`À toi, ${nm(m)} !`);const orb=camGo(p1,c,1100,0);await popIn(r);burstAt(c,'star',14,1.3,.35,650);sfx(988,.12,'triangle',.2);
  await orb;tween(400,k=>bm.material.opacity=.16*(1-k)).then(()=>ARENA.group.remove(bm));await tween(260,k=>r.g.position.y=r.base.y+Math.sin(k*PI)*.35);await sleep(250);
  await camHome(750);$('bhud').classList.remove('cine')}
-function lumiBall(r){const b=new THREE.Group();tp(b,HEMI,'#2a1450',0,0,0,r,r,r,{th:.02});tp(b,HEMI,'#ff3b5c',0,0,0,r,r,r,{r:[PI,0,0],th:.02,emi:'#ff3b5c'});
- tp(b,TOR,'#ffd84a',0,0,0,r*1.02,r*1.02,r*1.02,{r:[PI/2,0,0],ol:false,emi:'#ffd84a'});tp(b,SPH,'#3ef0ff',0,0,r*.92,r*.28,r*.28,r*.14,{ol:false,emi:'#3ef0ff'});return b}
+let LB_KIND=null;
+function lumiBall(r,kind){const c=(typeof BALLS!=='undefined'&&BALLS[kind||LB_KIND||'lumisphere']||{c:['#ff3b5c','#2a1450']}).c,b=new THREE.Group();
+ tp(b,HEMI,c[1],0,0,0,r,r,r,{th:.02});tp(b,HEMI,c[0],0,0,0,r,r,r,{r:[PI,0,0],th:.02,emi:c[0]});
+ // bande noire autour, puis le bouton blanc bien en avant (anneau sombre + bouton + reflet)
+ tp(b,CYL,'#1d1626',0,0,0,r*1.015,r*.16,r*1.015,{ol:false});
+ tp(b,CYL,'#1d1626',0,0,r*.93,r*.4,r*.2,r*.4,{r:[PI/2,0,0],ol:false});tp(b,CYL,'#ffffff',0,0,r*1.03,r*.27,r*.12,r*.27,{r:[PI/2,0,0],ol:false,emi:'#ffffff'});
+ tp(b,SPH,'#ffffff',-r*.07,r*.07,r*1.1,r*.07,r*.07,r*.03,{ol:false,emi:'#ffffff'});return b}
 async function throwBall(k='lumisphere'){if(!ITEMS[k]||!ITEMS[k].ball)k='lumisphere';S.bag[k]--;await msg(`Tu lances une ${ITEMS[k].n} !`);const f=foeM(),r=B.fm;
- const ball=lumiBall(.17);ARENA.group.add(ball);const bsh=new THREE.Mesh(GEO_SH,MAT_SH);bsh.scale.setScalar(.6);ARENA.group.add(bsh);const glow=spr('ring',.9);glow.material.color.set('#ff3b5c');
+ const ball=lumiBall(.17,k);ARENA.group.add(ball);const bsh=new THREE.Mesh(GEO_SH,MAT_SH);bsh.scale.setScalar(.6);ARENA.group.add(bsh);const glow=spr('ring',.9);glow.material.color.set('#ff3b5c');
  const trail=[];const tick=()=>{bsh.position.set(ball.position.x,.12,ball.position.z);glow.position.copy(ball.position);glow.material.opacity=.6+Math.sin(performance.now()*.02)*.3;if(trail.length<14&&ball.visible){const t=spr('star',.22);t.position.copy(ball.position);t.material.color.set('#ffd84a');trail.push(t)}trail.forEach(t=>{t.material.opacity*=.86})};
  const a=new V(ARENA.p1.x-.4,1.4,ARENA.p1.z+1.4),b=r.base.clone().setY(1.1);const CIN=OPT.anim;if(CIN)$('bhud').classList.add('cine');const vo0=B.vo||0;await tween(CIN?760:520,k=>{if(CIN)setVO(vo0*(1-k));ball.position.lerpVectors(a,b,k);ball.position.y+=Math.sin(k*PI)*1.4;ball.rotation.x=k*10;tick();if(CIN){camera.position.lerp(new V(ball.position.x-1.3,ball.position.y+.6,ball.position.z+2.3),.16);camL.lerp(ball.position,.3);camera.lookAt(camL)}});trail.forEach(t=>ARENA.group.remove(t));burstAt(b,'star',10,1,.35,350);
  await tween(260,k=>{r.g.scale.setScalar(r.sc*(1-k));tick()});r.g.visible=false;await tween(260,k=>{ball.position.y=1.1-k*.72;tick()});if(CIN){sfx(1568,.12,'sine',.2);const fwd=new V().subVectors(ARENA.p1,ball.position).setY(0).normalize();ball.rotation.set(0,Math.atan2(fwd.x,fwd.z),0);await camGo(ball.position.clone().addScaledVector(fwd,2.2).add(new V(0,.75,0)),ball.position.clone(),500,0)}

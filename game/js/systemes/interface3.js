@@ -1,0 +1,106 @@
+/* Interface v2.5 : équipe toujours sur un seul écran (lignes compactes, plus de flèches de pages), fenêtre de discussion
+   des dresseurs IA refaite, animation d'échange façon câble Link de console portable, devlog (notes de mise à jour)
+   affiché au lancement après chaque mise à jour et dans les Options. Chargé après aventure.js. */
+
+// ---------- équipe et changement de Lumon : on resserre avant de découper en pages
+{const pl=plLayout;plLayout=function(t,L){try{if(L.classList.contains('team')||L.classList.contains('swl')){L.classList.remove('tight');L.classList.add('noanim');void L.offsetHeight;
+   if(L.scrollHeight>L.clientHeight+2)L.classList.add('tight');void L.offsetHeight;L.classList.remove('noanim')}}catch(e){}return pl(t,L)}}
+{const pl=pickList;pickList=function(...a){const p=pl.apply(this,a);p.then(()=>{const L=$('pList');if(L)L.classList.remove('tight')});return p}}
+
+// ---------- discussion avec les dresseurs IA : même fonctionnement, nouvelle fenêtre
+{const nc=netChat;netChat=function(o){const p=nc(o);try{const ov=$('iachat'),pn=ov&&ov.querySelector('.panel');if(pn){pn.classList.add('ic');
+  const k=Object.keys(VOY).find(k=>String(o.titre||'').startsWith(VOY[k].n)),v=k&&VOY[k],col=(v&&v.col)||'#3ef0ff';pn.style.setProperty('--ac',col);
+  let img='';try{if(k&&CH[k])img=`<img src="${svgURI(chibi(CH[k]))}" alt="">`}catch(e){}
+  const h=pn.querySelector('h3');if(h){const t=$('iaT'),nt=$('iaNote');const hd=document.createElement('div');hd.className='ichd';
+   hd.innerHTML=`<span class="icav">${img||`<b>${netEsc(String(o.titre||'?').charAt(0))}</b>`}</span><span class="ictx"></span>`;hd.querySelector('.ictx').append(t,nt);h.prepend(hd)}
+  const f=$('iaForm');if(f){const b=f.querySelector('button');if(b){b.textContent='➤';b.setAttribute('aria-label','Envoyer')}}
+  const log=$('iaLog');if(log){const mo=new MutationObserver(()=>{log.querySelectorAll('p.a:not([data-n])').forEach(e=>{e.dataset.n=1;if(v)e.dataset.who=v.n})});mo.observe(log,{childList:true})}}}catch(e){console.error('chat',e)}return p}}
+
+// ---------- échange : animation câble Link
+function tradeAnim(mine,got,name){return new Promise(res=>{if(!mine||!got){res();return}let ov=$('trOv');if(!ov){ov=document.createElement('div');ov.id='trOv';ov.className='ov';document.body.appendChild(ov)}
+ const gb=(side,who,m)=>`<div class="gb ${side}"><div class="gbs"><div class="lcd"><div class="lci">${iconHTML(m)}</div><div class="lcn">${netEsc(nm(m))}</div></div></div><div class="gbn">${netEsc(who)}</div><div class="gbk"><i class="dp"></i><i class="ba"></i><i class="bb"></i></div></div>`;
+ ov.innerHTML=`<div class="trw"><div class="trh">Échange en cours…</div><div class="trg">${gb('l',S.name||'Toi',mine)}<svg class="cab" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0,30 C25,0 75,0 100,30" /></svg><i class="trb"></i>${gb('r',name,got)}</div><div class="trt" id="trT"></div><small class="trs">Touche pour passer</small></div>`;
+ show('trOv');let done=false,skip=false;ov.onclick=()=>{skip=true};
+ const ball=ov.querySelector('.trb'),T=$('trT'),L=ov.querySelector('.gb.l .lci'),R=ov.querySelector('.gb.r .lci'),Ln=ov.querySelector('.gb.l .lcn'),Rn=ov.querySelector('.gb.r .lcn');
+ const fly=async(ltr)=>{ball.style.display='block';await tween(1400,q=>{if(skip)q=1;const x=ltr?q:1-q,y=Math.sin(x*PI);ball.style.left=(14+x*72)+'%';ball.style.top=(62-y*34)+'%';if(Math.random()<.18)sfx(900+Math.random()*700,.03,'square',.04)});ball.style.display='none'};
+ (async()=>{try{T.textContent=`Envoi de ${nm(mine)} à ${name}…`;sfx(660,.08,'square',.06);await sleep(skip?0:500);
+   L.classList.add('out');await fly(true);R.classList.add('flash');sfx(523,.1,'square',.06);
+   T.textContent=`${name} t'envoie ${nm(got)} !`;await sleep(skip?0:400);R.classList.add('out');await fly(false);
+   L.innerHTML=iconHTML(got);Ln.textContent=nm(got);L.classList.remove('out');L.classList.add('flash','in');R.innerHTML=iconHTML(mine);Rn.textContent=nm(mine);R.classList.remove('out','flash');
+   for(const f of[523,659,784,1046])sfx(f,.12,'square',.07);T.textContent='Échange réussi !';ov.querySelector('.trh').textContent='Échange terminé';await sleep(skip?150:1300)}catch(e){console.error('échange',e)}
+  if(!done){done=true;hide('trOv');ov.innerHTML='';res()}})()})}
+async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine,got,netTxt?netTxt(name,20):String(name))}catch(e){console.error(e);try{hide('trOv')}catch(_){}}}
+
+// ---------- devlog : notes de mise à jour
+const DEVLOG=[
+ {v:'2.5',d:'9 décembre 2026',t:'Légendes, grotte et mer du Nord',l:[
+  ['🐉','Trois Lumons légendaires',"Lumeçon (dragon du Doudou), Botrangel (Signal de Botrange) et Wapperzee (le Lange Wapper). Chacun a son sanctuaire et son énigme."],
+  ['🕳','Grotte de Han',"Au nord de la Route 7. Galerie noire, braseros du Doudou, Kétosaures qui creusent et le Docteur Ossa."],
+  ['🦴','Fossile de Bernissart',"Reprends l'os aux Kétosaures : le paléontologue Dollo ranime Iguanodor (puis Bernissaure)."],
+  ['🏔','Hautes Fagnes',"Caillebotis, Croix des Fiancés, garde forestier, skieur et le quiz du Signal de Botrange."],
+  ['🌊','Mer du Nord en surf',"Margot te prête sa planche : avec un Lumon Eau, surfe entre les îles, le phare et l'épave."],
+  ['🎰','Flippers partout',"Des bornes du flipper de Jalal dans les Maisons des Lumons de Liègenoir, Namuroc, Bastognac, Gandoux et la Côte du Nord."],
+  ['❓','Questions pour un Lumon',"Le quiz quotidien de Lola à Bruxellia : 3 questions, des Lumisphères à gagner."],
+  ['⇄','Échanges',"Un seul échange par dresseur IA, pour toujours. Nouvelle animation de câble Link à chaque échange."],
+  ['💬','Discussions',"Nouvelle fenêtre de chat avec les Voyageurs : portrait, bulles, réponses rapides."],
+  ['🔴','Lumisphères',"Le bouton blanc est enfin bien visible, et chaque modèle de Lumisphère a ses couleurs en 3D."],
+  ['🔉','Volume des voix',"Nouveau réglage dans Options › Voix."],
+  ['👥','Équipe',"Les 6 Lumons tiennent toujours sur un seul écran, sans flèches de pages."]]},
+ {v:'2.4',d:'9 décembre 2026',t:'Menus sans défilement',l:[
+  ['📑','Plus de défilement',"Options en onglets, boutiques par catégories, Lumidex en grille par pages."],
+  ['★','Panneau de quêtes',"Touche la quête à l'écran pour voir tous les détails."],
+  ['⚔','Changer de Lumon',"Badges d'efficacité contre l'adversaire et un Lumon conseillé."],
+  ['↕','Équipe',"Maintiens puis glisse un Lumon pour changer l'ordre."],
+  ['🪪','Fiche du Lumon',"Tout sur un écran, plus sobre."],
+  ['🪑','Collisions',"On ne traverse plus les étagères, comptoirs et buissons."],
+  ['🗣','Voix',"Voix d'homme ou de femme et un timbre par personnage."]]},
+ {v:'2.3',d:'9 décembre 2026',t:'Interface',l:[['📍','Quête lisible',"Sur deux lignes, plus cachée par la mini-carte."],['💾','3 sauvegardes',"Trois emplacements en plus de la sauvegarde auto."],['👥','Menu Équipe',"Redessiné, objet tenu bien visible."]]},
+ {v:'2.2',d:'8 décembre 2026',t:'40 Lumons belges',l:[['🥔','40 nouveaux Lumons',"Bintjou, Pralinou, Atomini, Gilloche, Saxolin…"],['🌾','Balade auto',"Combats automatiques dans les hautes herbes."],['🃏','Pochettes',"Trois cartes-objets au hasard au Night White."],['🧬','Labo ADN',"Arbre de famille et simulateur de fusion."]]},
+ {v:'2.1',d:'8 décembre 2026',t:'Confort',l:[['🤖','Combat auto',"Et vitesse ×1, ×2, ×3."],['🎒','Objets tenus',"Le Lumon s'en sert tout seul en combat."],['🗣','Voix parlées',"Les personnages parlent avec la voix de l'appareil."]]}];
+const DLK='lumons_devlog';
+function devlogScreen(){return new Promise(res=>{let ov=$('dlOv');if(!ov){ov=document.createElement('div');ov.id='dlOv';ov.className='ov';document.body.appendChild(ov)}
+ let vi=0,pg=0,PER=4;
+ const draw=()=>{const e=DEVLOG[vi],np=Math.ceil(e.l.length/PER);pg=Math.min(pg,np-1);
+  ov.innerHTML=`<div class="panel dl"><div class="dlh"><small>Journal de développement</small><b>Lumons v${e.v}</b><span>${e.t} · ${e.d}</span></div>
+  <div class="pltabs">${DEVLOG.map((x,i)=>`<span data-v="${i}" class="${i===vi?'on':''}">v${x.v}</span>`).join('')}</div>
+  <div class="dll">${e.l.slice(pg*PER,pg*PER+PER).map(([ic,t,d])=>`<div class="dlc"><span class="dli">${ic}</span><span><b>${t}</b><small>${d}</small></span></div>`).join('')}</div>
+  ${np>1?`<div class="pgr"><button data-p="-1">‹</button><span>${pg+1} / ${np}</span><button data-p="1">›</button></div>`:''}<button class="btn" id="dlX">C'est parti !</button></div>`;
+  ov.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vi=+b.dataset.v;pg=0;sfx(700,.04,'triangle',.05);draw()});
+  ov.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pg=(pg+ +b.dataset.p+np)%np;sfx(700,.04,'triangle',.05);draw()});
+  $('dlX').onclick=()=>{try{localStorage.setItem(DLK,LUMONS_VER)}catch(e){}hide('dlOv');res()};
+  const pn=ov.querySelector('.panel');if(pn&&PER>2&&pn.scrollHeight>pn.clientHeight+2){PER--;draw()}};
+ show('dlOv');draw()})}
+(function(){const tb=document.querySelector('#title .box');if(tb&&!$('bLog')){const b=document.createElement('button');b.id='bLog';b.className='btn alt';b.textContent=`Nouveautés v${LUMONS_VER}`;b.style.display='none';b.onclick=e=>{e.stopPropagation();devlogScreen()};
+  const g=$('bGal');(g&&g.parentNode===tb)?g.after(b):tb.appendChild(b)}
+ let shown=false;const iv=setInterval(()=>{const t=$('title'),bn=$('bNew');if(!t||!bn)return;const ready=bn.style.display&&bn.style.display!=='none',onTitle=t.classList.contains('show');
+  const bl=$('bLog');if(bl)bl.style.display=ready&&onTitle?'inline-block':'none';
+  if(!onTitle){if($('dlOv')&&$('dlOv').classList.contains('show')&&shown)hide('dlOv');if(ready||S&&S.flags)clearInterval(iv);return}
+  if(ready&&!shown){shown=true;let seen=null;try{seen=localStorage.getItem(DLK)}catch(e){}if(seen!==LUMONS_VER)devlogScreen()}},400)})();
+
+(function(){const st=document.createElement('style');st.textContent=`
+#pList.team .prow{padding:5px 10px 5px 6px!important;margin:4px 0;gap:10px!important}#pList.team .tm-por{width:46px;height:46px}#pList.team .tm-por .micon{width:40px;height:40px}#pList.team .tm{gap:3px}#pList.team .tm-n{font-size:15px}
+#pList.team .tm-it{font-size:11px}#pList.team.tight .tm-it,#pList.swl.tight .tm-mid .tm-ty{display:none}#pList.team.tight .tm-por,#pList.swl.tight .tm-por{width:38px;height:38px}#pList.team.tight .tm-por .micon,#pList.swl.tight .tm-por .micon{width:34px;height:34px}
+#pList.team.tight .prow,#pList.swl.tight .prow{padding:3px 8px 3px 4px!important;margin:3px 0}#pList.team.tight .tm-mid .tm-ty{font-size:10px;padding:0 6px}
+#iachat .panel.ic{background:linear-gradient(180deg,#1d1730,#120e1c);border:2px solid var(--ac,#3ef0ff);box-shadow:0 0 22px color-mix(in srgb,var(--ac) 35%,transparent);color:#efe8ff;border-radius:20px;max-height:86vh;display:flex;flex-direction:column}
+#iachat .ic h3{gap:8px}.ichd{display:flex;align-items:center;gap:10px;min-width:0;flex:1}.icav{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;border:2px solid var(--ac);background:radial-gradient(circle,color-mix(in srgb,var(--ac) 35%,#1d1730),#120e1c);display:flex;align-items:flex-start;justify-content:center}
+.icav img{width:100%;height:auto;margin-top:-2px}.icav b{font-size:24px;line-height:48px;color:var(--ac)}.ictx{display:flex;flex-direction:column;min-width:0}.ictx #iaT{font:700 18px Fredoka,sans-serif;color:#fff}.ictx #iaNote{color:#b9add6;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#iachat .ic #iaX{color:#b9add6}#iachat .ic #iaLog{flex:1;min-height:200px;max-height:none;overflow:hidden!important;justify-content:flex-end;background:#0e0b18;border-radius:14px;border:1px solid #2a2240;padding:8px}
+#iachat .ic #iaLog p{font-size:14px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.35)}#iachat .ic #iaLog .u{background:var(--ac);color:#120e1c;border-bottom-right-radius:4px;font-weight:600}
+#iachat .ic #iaLog .a{background:#2a2240;color:#efe8ff;border-bottom-left-radius:4px;border:1px solid #3a2f55}#iachat .ic #iaLog .a[data-who]::before{content:attr(data-who);display:block;font-size:10px;color:var(--ac);font-weight:700;margin-bottom:2px}
+#iachat .ic #iaLog .s{color:#8a7aaa;font-style:italic}#iachat .ic #iaChips button{background:#16121f;color:#efe8ff;border:1.5px solid #3a2f55;min-height:34px;padding:5px 12px;font-size:13px}
+#iachat .ic #iaAct button{background:var(--ac);color:#120e1c;border:0;box-shadow:0 0 12px color-mix(in srgb,var(--ac) 50%,transparent)}#iachat .ic #iaIn{background:#16121f;color:#fff;border:1.5px solid #3a2f55;border-radius:999px}
+#iachat .ic #iaForm button{width:44px;border-radius:50%;background:var(--ac);color:#120e1c;font-size:18px;padding:0}
+#trOv{z-index:70;background:rgba(8,6,14,.88)}.trw{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(96vw,440px)}.trh{font:700 20px Fredoka,sans-serif;color:#ffd84a}
+.trg{position:relative;display:flex;justify-content:space-between;align-items:flex-end;width:100%}.cab{position:absolute;left:18%;right:18%;top:18%;width:64%;height:40%;overflow:visible}.cab path{fill:none;stroke:#2a2a30;stroke-width:3;vector-effect:non-scaling-stroke}
+.trb{display:none;position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd84a 45%,#ff8a1a);box-shadow:0 0 14px #ffd84a,0 0 28px #ff8a1a;z-index:2}
+.gb{width:40%;background:linear-gradient(180deg,#d6d2cc,#bdb8b0);border-radius:12px 12px 34px 12px;padding:10px 10px 12px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15),0 6px 16px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:6px}
+.gbs{background:#5a5a66;border-radius:8px 8px 22px 8px;padding:8px}.lcd{background:#9bbc0f;border-radius:3px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 10px rgba(15,56,15,.5)}
+.lci{width:62px;height:62px;display:flex;align-items:center;justify-content:center;filter:grayscale(1) sepia(1) hue-rotate(40deg) saturate(2.2) brightness(.7) contrast(1.4);transition:none}.lci .micon{width:60px;height:60px}.lci.out{visibility:hidden}.lci.flash{animation:gbf .5s steps(2) 3}
+.lcn{font:700 11px monospace;color:#0f380f;text-transform:uppercase;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}@keyframes gbf{50%{opacity:.2}}
+.gbn{font:700 12px Fredoka,sans-serif;color:#3a3a8a;text-align:center;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gbk{position:relative;height:30px}.gbk .dp{position:absolute;left:6px;top:4px;width:22px;height:22px;background:linear-gradient(#2a2a30,#2a2a30) center/7px 22px no-repeat,linear-gradient(#2a2a30,#2a2a30) center/22px 7px no-repeat}
+.gbk .ba,.gbk .bb{position:absolute;width:14px;height:14px;border-radius:50%;background:#a0204a;box-shadow:inset 0 -2px 0 rgba(0,0,0,.3)}.gbk .ba{right:6px;top:2px}.gbk .bb{right:24px;top:10px}
+.trt{font:600 16px Fredoka,sans-serif;color:#efe8ff;text-align:center;min-height:22px}.trs{color:#6a5a8a;font-size:11px}
+#dlOv{z-index:80}.panel.dl{width:min(94vw,460px);display:flex;flex-direction:column;gap:10px;text-align:left;background:linear-gradient(180deg,#1d1730,#120e1c);border:2px solid #ffd84a;box-shadow:0 0 24px rgba(255,216,74,.3)}
+.dlh{display:flex;flex-direction:column;align-items:center;text-align:center}.dlh small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#3ef0ff}.dlh b{font:700 24px Fredoka,sans-serif;color:#ffd84a}.dlh span{font-size:13px;color:#b9add6}
+.dll{display:flex;flex-direction:column;gap:7px}.dlc{display:flex;gap:10px;align-items:flex-start;border:1px solid #3a2f55;border-radius:14px;padding:8px 10px;background:#17122a}.dli{font-size:22px;line-height:1;flex:none;width:30px;text-align:center}
+.dlc b{display:block;font-size:14px;color:#efe8ff}.dlc small{display:block;font-size:12px;color:#b9add6;line-height:1.35}#dlX{align-self:center}`;document.head.appendChild(st)})();

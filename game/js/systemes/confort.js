@@ -119,16 +119,16 @@ const VXL=['<b style="color:#ff6a7a">Désactivées</b>','<b style="color:#3fe08a
 optionsMenu=async function(){for(;;){const onf=v=>v?'<b style="color:#3fe08a">Activé</b>':'<b style="color:#ff6a7a">Désactivé</b>';const R=[];
  const H=t=>R.push({dis:true,html:`<span class="hdr">${t}</span>`}),A=(k,l,v,dis)=>R.push({k,dis,html:`<span class="grow">${l}</span>${v}`});
  H('Son');A('vol','🎚 Volumes',`<b style="color:#3ef0ff">🔈 ${OPT.gv??100} % · ♪ ${OPT.mv??80} % · 🔊 ${OPT.sv??80} %</b>`);A('mus','♪ Musique',onf(OPT.music));A('sfx','🔊 Bruitages',onf(OPT.sfx));
- H('Voix');A('vx','💬 Voix des personnages',VXL[OPT.vx|0]);A('vname','🗣 Voix utilisée',`<b style="color:#3ef0ff">${voiceLabel()}</b>`);A('voice','🎙 Lecture du Lumidex',onf(OPT.voice));
+ H('Voix');A('vx','💬 Voix des personnages',VXL[OPT.vx|0]);A('vv','🔉 Volume des voix',`<b style="color:#3ef0ff">${OPT.vv??100} %</b>`);A('vname','🗣 Voix utilisée',`<b style="color:#3ef0ff">${voiceLabel()}</b>`);A('voice','🎙 Lecture du Lumidex',onf(OPT.voice));
  H('Combat');A('auto','🤖 Combat automatique',onf(OPT.bauto));A('spd','⏩ Vitesse des combats',`<b style="color:#ffd84a">×${OPT.bspd||1}</b>`);A('anim','✦ Animations de combat',onf(OPT.anim));
  H('Texte');A('txt','✎ Vitesse du texte',`<b style="color:#ffd84a">${'▮'.repeat(OPT.txt)}${'▯'.repeat(3-OPT.txt)} ${OPT.txt}</b>`);
- H('Avancé');A('test','🧪 Mode test',onf(S&&S.testMode));if(S&&S.testMode)A('duo','⚔ <b>Combat 2 contre 2 aléatoire</b>','<b style="color:#ffd84a">test</b>',!player||!!B);
+ H('Avancé');A('devlog','📜 Notes de mise à jour',`<b style="color:#ffd84a">v${LUMONS_VER}</b>`);A('test','🧪 Mode test',onf(S&&S.testMode));if(S&&S.testMode)A('duo','⚔ <b>Combat 2 contre 2 aléatoire</b>','<b style="color:#ffd84a">test</b>',!player||!!B);
  const i=await pickList('Options · Lumons v'+LUMONS_VER,R.map(r=>({html:r.html,dis:r.dis})));if(i<0)break;const k=R[i].k;
  if(k==='vol'){hide('pick');await volumePanel()}if(k==='mus'){OPT.music^=1;musicOn=!!OPT.music}if(k==='sfx')OPT.sfx^=1;if(k==='anim')OPT.anim^=1;if(k==='txt')OPT.txt=OPT.txt%3+1;if(k==='voice'){OPT.voice^=1;if(!OPT.voice)hushDex()}
- if(k==='auto')OPT.bauto=OPT.bauto?0:1;if(k==='spd')OPT.bspd=(OPT.bspd||1)%3+1;
+ if(k==='vv'){OPT.vv=((OPT.vv??100)+25)%125;if((OPT.vx|0)===2&&OPT.vv)speakLine('Luciole',`Volume des voix : ${OPT.vv} pour cent.`)}if(k==='auto')OPT.bauto=OPT.bauto?0:1;if(k==='spd')OPT.bspd=(OPT.bspd||1)%3+1;
  if(k==='vx'){OPT.vx=((OPT.vx|0)+1)%3;saveOpt();hide('pick');if(OPT.vx===1)await say('Fifi le Firat',"Bonjour ! Moi c'est Fifi ! Ça fait flaisir !");if(OPT.vx===2){if(!window.speechSynthesis)await say('',"Cet appareil ne sait pas lire à voix haute. Les petits bips restent disponibles.");else await say('Luciole',"Coucou ! Maintenant, on te parle pour de vrai. Enfin… presque.")}}
  if(k==='vname'){const L=frVoices();if(L.length){const j=(L.findIndex(v=>v.name===OPT.vname)+1)%L.length;OPT.vname=L[j].name;dexVoice=L[j];hushDex();const u=new SpeechSynthesisUtterance("Bonjour ! C'est la voix qui lira le Lumidex et les personnages.");u.voice=L[j];u.lang=L[j].lang;u.rate=1.06;speechSynthesis.speak(u)}}
- if(k==='duo'){hide('pick');await testDuo();continue}
+ if(k==='duo'){hide('pick');await testDuo();continue}if(k==='devlog'){hide('pick');await devlogScreen();continue}
  if(k==='test'){hide('pick');if(S&&S.testMode){const c=await choose('',"Mode test activé.",["Essayer un combat (duo, Snow)","Désactiver le mode test","Retour"]);if(c===0&&player&&!B){await testCombats();continue}if(c===1){S.testMode=0;saveGame();toast('gear','Mode test désactivé')}}else await testMode()}
  saveOpt();audioInit()}};
 

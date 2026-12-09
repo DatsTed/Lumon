@@ -97,6 +97,18 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v2.5 (légendes, grotte et mer du Nord) — 2026-12-09
+
+- **Échange unique bloquait tout** : la garde « déjà échangé » testait `troc!=null`, or `troc` vaut `-1` par défaut : aucun échange n'aurait jamais été possible. Corrigé (`troc>=0`), et vérifié par un vrai échange avec Margaux suivi d'un refus au 2e.
+- **Robot de test coincé en combat** : `test_bavard` jouait toujours la 1re attaque ; contre un Lumon Spectre (Smogule), une attaque Normal ne fait rien et le combat tournait en rond (Guetteur Momo sur la Route 5, Kétosaure Lila dans la grotte). Le robot joue maintenant en combat auto (meilleure attaque) : 466 interactions, 0 blocage. L'équipe de Lila a quand même été changée.
+- **Nom déjà pris** : `SURF` existait (textures du sol) ; l'état du surf s'appelle `SURFB`. Les halos de nuit (`glowAt`) ne s'allument que la nuit : les braseros, l'autel et les légendaires ont leur propre halo permanent.
+- **Galerie noire** : elle ne s'ouvrait qu'au changement de carte ; elle s'ouvre maintenant dès que la lanterne est reçue.
+- **Devlog** : sur un écran de 720 px il débordait de 12 px ; il passe à 3 nouveautés par page si besoin (mesuré à l'écran).
+- **Défensif** : chaque zone se construit dans son propre `try/catch` (une erreur ne bloque ni le monde ni la sauvegarde), les légendaires non capturés restent et reviennent, le surf s'arrête en quittant la mer, l'animation d'échange ne peut pas bloquer (sautable, protégée, ignorée en combat).
+- **Tests** : `tools/test_v25.py` 43/43 (Lumisphère, volume des voix, équipe de 6 sur un écran de 720 px, échange unique avec l'animation, chat refait, grotte : lanterne, braseros dans le mauvais puis le bon ordre, Docteur Ossa, fossile ; Lumeçon, quiz de Botrange, Margaux et le surf, Wapperzee, journal 3/3, bornes de flipper, quiz de Lola, carte du monde, devlog au lancement). Batterie complète verte (17 tests + `test_bavard`), audit 3/3 (127 arrivées testées).
+- **Vrai rendu 3D** (SwiftShader) : Lumisphères (bouton blanc), entrée de la grotte, camp, Salle du Dôme, Antre du Lumeçon, Signal de Botrange, Croix des Fiancés, surf, épave, borne de flipper, animation d'échange, devlog, chat, équipe.
+- **Non vérifié** : toucher sur téléphone, équilibrage des légendaires N.55 et des zones N.36-48, sons de l'animation d'échange, réponses de Claude dans le chat (l'artefact seul les a).
+
 ## v2.4 (menus sans défilement) — 2026-12-09
 
 - **Meubles traversables** : les étagères, comptoirs, bancs, bacs et autres décors posés sur des cases marchables n'avaient aucune collision. `tools/collisions.py` parcourt chaque carte en vrai rendu 3D, repère les objets posés au sol sur une case libre (forme ronde : centre dans le rayon ; boîte : centre dedans ou recouvrement ≥ 50 %), écarte portes, marches, panneaux, PNJ, arrivées et buissons d'embuscade, et refuse toute case qui couperait un passage. Résultat : 75 cases sur 11 cartes dans `js/data/collisions.js`. Le rayon du joueur passe de 0,26 à 0,32 case : on ne s'enfonce plus à moitié dans les buissons des villes.

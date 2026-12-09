@@ -39,7 +39,7 @@ PARLE = r"""([id,kind,key,x,z])=>{const m=MAPS[id];
 
 ESPION = r"""()=>{if(window.__esp)return;window.__esp=1;window.__mauvais=[];
  // pilote du bot : comme le pilote de test.py, mais il quitte les listes (boutiques, PC, couveuse) au lieu d'y boucler
- window.__auto=false;const shown=id=>{const e=document.getElementById(id);return e&&e.classList.contains('show')};
+ window.__auto=false;OPT.bauto=1;const shown=id=>{const e=document.getElementById(id);return e&&e.classList.contains('show')};
  const clk=el=>{if(!el)return;el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));el.click()};
  setInterval(()=>{try{if(document.getElementById('flipov')){flipperClose();return}
   if(shown('iachat')){clk(document.getElementById('iaX'));return}

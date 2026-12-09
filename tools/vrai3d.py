@@ -316,6 +316,58 @@ def v24(g, out):
     print('awBtn en combat :', g.js('()=>{const b=document.getElementById("awBtn");return b?b.style.display:"-"}'))
 
 
+def surf(g, out):
+    """Surf en mer du Nord seul (taille du Lumon sous le joueur)."""
+    g.js('()=>{window.__auto=false;const m=mkMon("crevettor",45);calc(m);m.hp=m.mhp;S.party.unshift(m);refreshFollower()}')
+    g.js('()=>{runScript(async()=>{await goMap(MER,17,18,"up")})}')
+    for _ in range(30):
+        g.p.clock.run_for(400)
+        if g.js('()=>cur===MER&&!busy'): break
+    snap(g, out + '/surf.png', 900)
+
+
+def v25(g, out):
+    """v2.5 : Lumisphère (bouton blanc), Grotte de Han, Antre du Lumeçon, Hautes Fagnes, mer du Nord en surf,
+    borne de flipper, animation d'échange, devlog, chat IA, équipe sur un écran."""
+    DLG = "()=>{const d=document.getElementById('dlg');if(d.style.display==='block')d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}"
+    def aller(js, cond, n=40):
+        g.js('()=>{runScript(async()=>{' + js + '})}')
+        for _ in range(n):
+            g.p.clock.run_for(400); g.js(DLG)
+            if g.js('()=>' + cond + '&&!busy'): break
+    g.js('()=>{window.__auto=false;S.party.length=0;for(const[sp,lv,h]of[["laikamobile",50,"speculoos"],["crevettor",45,"sirop"],["frituron",45,null],["atomax",45,"chips"],["chicorin",44,null],["iguanodor",30,null]]){const m=mkMon(sp,lv);m.held=h;calc(m);m.hp=m.mhp;S.party.push(m)}refreshFollower();S.bag.lanterne=1;Object.assign(F(),{brazOK:1,botOK:1,wapperOK:1,grotte:1,antre:1,fagnes:1,mer:1});advRefresh()}')
+    aller('await goMap(ROUTE7,17,3,"up")', 'cur===ROUTE7'); snap(g, out + '/v25_0_route7_grotte.png', 800)
+    g.js('()=>{const b=lumiBall(.45,"lumisphere");b.position.set(player.g.position.x,1.1,player.g.position.z+1.2);cur.group.add(b);const c=lumiBall(.45,"superlumi");c.position.set(player.g.position.x-1.1,1.1,player.g.position.z+1.2);cur.group.add(c);const d=lumiBall(.45,"masterlumi");d.position.set(player.g.position.x+1.1,1.1,player.g.position.z+1.2);cur.group.add(d)}')
+    snap(g, out + '/v25_1_lumispheres.png', 500)
+    aller('await goMap(GROTTE,6,17,"up")', 'cur===GROTTE'); snap(g, out + '/v25_2_grotte_camp.png', 900)
+    aller('await goMap(GROTTE,24,12,"up")', 'cur===GROTTE'); snap(g, out + '/v25_3_grotte_dome.png', 900)
+    aller('await goMap(ANTRE,6,7,"up")', 'cur===ANTRE'); snap(g, out + '/v25_4_antre_lumecon.png', 900)
+    aller('await goMap(FAGNES,27,6,"up")', 'cur===FAGNES'); snap(g, out + '/v25_5_fagnes_botrange.png', 900)
+    aller('await goMap(FAGNES,12,14,"up")', 'cur===FAGNES'); snap(g, out + '/v25_6_fagnes_croix.png', 900)
+    aller('await goMap(MER,17,19,"up")', 'cur===MER'); snap(g, out + '/v25_7_mer_surf.png', 900)
+    g.js('()=>{player.x=28;player.z=8;player.px=28;player.pz=8;player.g.position.set(MER.ox+28,0,MER.oz+8);MER.hook(28,8)}'); snap(g, out + '/v25_8_mer_epave.png', 900)
+    aller('await goMap(CENTREL,6,5,"right")', 'cur===CENTREL'); snap(g, out + '/v25_9_flipper_centre.png', 900)
+    g.js('()=>{runScript(()=>tradeAnimSafe(S.party[1],mkMon("drachon",30),"Margaux"))}'); snap(g, out + '/v25_10_echange_a.png', 700)
+    snap(g, out + '/v25_11_echange_b.png', 1500)
+    for _ in range(20):
+        g.p.clock.run_for(400)
+        if g.js('()=>!busy'): break
+    g.js('()=>{localStorage.removeItem("lumons_devlog");runScript(devlogScreen)}'); snap(g, out + '/v25_12_devlog.png', 600)
+    g.js('()=>document.getElementById("dlX").click()'); g.p.clock.run_for(500)
+    g.js('()=>{const R=netR().v.elsa;R.met=1;runScript(()=>voyTalk("elsa"))}')
+    for _ in range(20):
+        g.p.clock.run_for(400); g.js(DLG)
+        if g.js('()=>{const c=document.getElementById("iachat");return !!(c&&c.classList.contains("show"))}'): break
+    g.js('()=>{document.getElementById("iaIn").value="Salut Elsa ! Tu as photographié quoi aujourd’hui ?";document.getElementById("iaForm").requestSubmit()}')
+    snap(g, out + '/v25_13_chat.png', 1500)
+    g.js('()=>document.getElementById("iaX").click()'); g.p.clock.run_for(600)
+    for _ in range(10):
+        g.p.clock.run_for(400); g.js(DLG)
+        if g.js('()=>!busy'): break
+    g.js('()=>{runScript(openMenu)}'); g.p.clock.run_for(600)
+    g.js('()=>document.querySelector("#pList .prow").click()'); snap(g, out + '/v25_14_equipe.png', 900)
+
+
 if __name__ == '__main__':
     sc = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('TEMP', '.')
     os.makedirs(out, exist_ok=True)

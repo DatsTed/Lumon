@@ -100,14 +100,14 @@ Aujourd'hui (jour ${d}) tu es à ${lieu}. Ton équipe : ${R.team.map(s=>(SP[s]?S
 ${netContexte()}
 Ton amitié avec le joueur : ${R.rel}/10. Duels contre lui : ${R.duels[0]} gagnés par lui, ${R.duels[1]} perdus par lui. Ce que tu te rappelles de lui : ${R.notes.length?R.notes.join(' / '):'rien encore'}.
 ${NET_REGLES}
-Outils : proposer_duel quand le joueur veut se battre ou que l'envie te prend ; proposer_echange (une espèce de ton équipe) si on parle d'échange ; offrir_cadeau au plus une fois par jour, si le joueur est sympa${R.cadeau===d?' (déjà fait aujourd\'hui : ne le refais pas)':''} ; noter_souvenir pour retenir un fait important et durable sur le joueur (une phrase courte) ; ajuster_amitie (+1 ou -1) quand la conversation le mérite. Après un outil, dis-le simplement en une phrase.
+Outils : proposer_duel quand le joueur veut se battre ou que l'envie te prend ; proposer_echange (une espèce de ton équipe) si on parle d'échange${R.troc>=0?' (vous avez DÉJÀ échangé une fois : c\'est fini pour toujours, refuse gentiment)':' (un seul échange possible avec le joueur, pour toujours)'} ; offrir_cadeau au plus une fois par jour, si le joueur est sympa${R.cadeau===d?' (déjà fait aujourd\'hui : ne le refais pas)':''} ; noter_souvenir pour retenir un fait important et durable sur le joueur (une phrase courte) ; ajuster_amitie (+1 ou -1) quand la conversation le mérite. Après un outil, dis-le simplement en une phrase.
 Conversation récente :
 ${hist.slice(-12).map(h=>(h[0]==='u'?'Joueur : ':v.n+' : ')+h[1]).join('\n')||'(début)'}
 Joueur : ${t}
 ${v.n} :`;
  const tools=[{name:'proposer_duel',description:'Propose un duel au joueur (un bouton apparaît pour accepter).',inputSchema:{type:'object',properties:{}},execute:()=>{pend.duel=1;return'Bouton de duel proposé.'}},
   {name:'proposer_echange',description:"Propose d'échanger un Lumon de ton équipe contre un des siens.",inputSchema:{type:'object',properties:{espece:{type:'string',description:'id ou nom d\'une espèce de ton équipe'}},required:['espece']},
-   execute:i=>{const s=R.team.find(x=>x===String(i&&i.espece).toLowerCase()||(SP[x]&&SP[x].n.toLowerCase()===String(i&&i.espece).toLowerCase()));if(!s||!NET_TROC(s))throw new Error('espèce absente de ton équipe');if(R.troc===d)throw new Error('déjà un échange aujourd\'hui');pend.troc=s;return'Échange proposé : '+SP[s].n}},
+   execute:i=>{const s=R.team.find(x=>x===String(i&&i.espece).toLowerCase()||(SP[x]&&SP[x].n.toLowerCase()===String(i&&i.espece).toLowerCase()));if(!s||!NET_TROC(s))throw new Error('espèce absente de ton équipe');if(R.troc>=0)throw new Error('déjà échangé une fois avec ce joueur : un seul échange par Voyageur, pour toujours');pend.troc=s;return'Échange proposé : '+SP[s].n}},
   {name:'offrir_cadeau',description:'Offre un petit objet au joueur (une fois par jour).',inputSchema:{type:'object',properties:{objet:{type:'string',enum:['sirop','supersirop','spa','lumisphere','superlumi','megalumi','speculoos']}},required:['objet']},
    execute:i=>{const o=String(i&&i.objet);if(!ITEMS[o])throw new Error('objet inconnu');if(R.cadeau===d||pend.cadeau)throw new Error('déjà offert aujourd\'hui');pend.cadeau=o;return'Cadeau prêt : '+ITEMS[o].n}},
   {name:'noter_souvenir',description:'Retient un fait durable sur le joueur.',inputSchema:{type:'object',properties:{texte:{type:'string'}},required:['texte']},execute:i=>{const t=netTxt(i&&i.texte,120).trim();if(t){R.notes.push(t);if(R.notes.length>10)R.notes.shift()}return'Noté.'}},
@@ -116,22 +116,22 @@ ${v.n} :`;
   if(pend.cadeau&&!api._c){api._c=1;R.cadeau=d;give(pend.cadeau);api.add('s',`${v.n} t'offre : ${ITEMS[pend.cadeau].n}`)}};
  const repondre=async(t,api)=>{hist.push(['u',t]);let p=null,rep=null;
   if(ia){p=api.add('a','…');rep=await netAsk(prompt(t),tools,x=>{p.textContent=netTxt(x,700)})}
-  if(!rep){const L=/duel|combat|battre|défi/i.test(t)?(pend.duel=1,"Un duel ? T'as dit les mots magiques. Quand tu veux !"):/échang|troc|swap/i.test(t)&&R.troc!==d?(pend.troc=R.team.find(NET_TROC),"Un échange ? Regarde ce que j'ai, mon ami."):v.lignes[(netHash(t+hist.length)%v.lignes.length)];
+  if(!rep){const L=/duel|combat|battre|défi/i.test(t)?(pend.duel=1,"Un duel ? T'as dit les mots magiques. Quand tu veux !"):/échang|troc|swap/i.test(t)?(R.troc>=0?"On a déjà échangé, toi et moi. Une fois, c'est la règle des Voyageurs : sinon, ce n'est plus un souvenir, c'est un commerce !":(pend.troc=R.team.find(NET_TROC),"Un échange ? Un seul entre nous, alors choisis bien. Regarde ce que j'ai.")):v.lignes[(netHash(t+hist.length)%v.lignes.length)];
    rep=L;if(p)p.textContent=rep;else api.add('a',rep)}else p.textContent=rep;
   hist.push(['a',rep]);while(hist.length>24)hist.shift();montrer(api)};
  const res=await netChat({titre:`${v.n} · ${'♥'.repeat(Math.round(R.rel/2))}`,sous:`À ${lieu} · ${ia?'répond grâce à Claude':'répliques du jeu (Claude n\'est pas disponible ici)'} · équipe N.${lv}`,
   intro:hist.slice(-6).map(h=>[h[0],h[1]]).concat([['s',`Aujourd'hui, ${v.n} ${voyJournal(k)}.`]]),
-  chips:[['⚔ Un duel ?','On fait un duel ?'],['⇄ Un échange ?','On fait un échange ?'],['📖 Ta journée ?','Raconte-moi ta journée.']].map(([l,q])=>[l,api=>{api.add('u',q);return repondre(q,api)}]),
+  chips:[['⚔ Un duel ?','On fait un duel ?']].concat(R.troc>=0?[]:[['⇄ Un échange ?','On fait un échange ?']],[['📖 Ta journée ?','Raconte-moi ta journée.']]).map(([l,q])=>[l,api=>{api.add('u',q);return repondre(q,api)}]),
   envoi:repondre});
  saveGame();if(!res)return;
  if(res.k==='duel'){const r=await battle({trainer:{name:v.n+', Voyageuse'.replace('Voyageuse',k==='idriss'?'Voyageur':'Voyageuse'),key:k,smart:.62,prize:lv*10,mons:R.team.filter(s=>SP[s]).slice(0,F().badge1?4:2).map(s=>mkMon(s,lv)),
    win:k==='margaux'?"…Bien joué, fieu. La prochaine, elle est pour moi.":k==='idriss'?"Une défaite honnête, mon ami. Je la range dans ma collection.":"Quel combat ! J'ai tout photographié. Enfin, presque tout.",lose:"À charge de revanche !"}});
   if(r==='win'){R.duels[0]++;R.rel=Math.min(10,R.rel+1);R.notes.push(`Le joueur m'a battu en duel le jour ${d}.`)}else if(r==='lose'){R.duels[1]++;R.notes.push(`J'ai battu le joueur en duel le jour ${d}.`)}if(R.notes.length>10)R.notes.splice(0,R.notes.length-10);saveGame()}
- if(res.k==='troc'){const L=S.party.filter(m=>NET_TROC(m.sp));if(S.party.length<2||!L.length){await say(v.n,"Garde ton équipe, va. Reviens quand tu auras un Lumon à échanger.");return}
+ if(res.k==='troc'){if(R.troc>=0){await say(v.n,"On a déjà échangé une fois, toi et moi. C'était la seule.");return}const L=S.party.filter(m=>NET_TROC(m.sp));if(S.party.length<2||!L.length){await say(v.n,"Garde ton équipe, va. Reviens quand tu auras un Lumon à échanger.");return}
   const i=await pickList(`Quel Lumon donner à ${v.n} contre ${SP[res.sp].n} ?`,S.party.map(m=>({html:partyRow(m),dis:!NET_TROC(m.sp)})));if(i<0)return;const mine=S.party[i];
   const neu=mkMon(res.sp,Math.max(5,mine.lv));calc(neu);neu.hp=neu.mhp;S.party.splice(i,1);const w=receiveMon(neu);S.dex.seen[res.sp]=S.dex.caught[res.sp]=1;
-  R.team[R.team.indexOf(res.sp)]=mine.sp;R.troc=d;R.notes.push(`Le joueur m'a échangé son ${nm(mine)} contre mon ${SP[res.sp].n}.`);refreshFollower();sfx(660,.1);sfx(990,.2);
-  await banner(`${SP[res.sp].n} rejoint ${w==='box'?'ton PC':'ton équipe'} !`,`Échange avec ${v.n}`,2200);saveGame()}}
+  R.team[R.team.indexOf(res.sp)]=mine.sp;R.troc=d||0;R.notes.push(`Le joueur m'a échangé son ${nm(mine)} contre mon ${SP[res.sp].n}.`);refreshFollower();saveGame();
+  await tradeAnimSafe(mine,neu,v.n);await banner(`${SP[res.sp].n} rejoint ${w==='box'?'ton PC':'ton équipe'} !`,`Échange avec ${v.n}`,2200);saveGame()}}
 // ---- Luciole, dans ta chambre (si vous êtes en couple)
 async function lucioleChambre(){const R=netR().luc,L='Luciole',f=F(),ia=!!NET.sample;
  const prompt=t=>`Tu joues Luciole, un personnage du jeu vidéo « Lumons » (Ardenval, une Belgique imaginaire). Luciole a une vingtaine d'années, cheveux noirs, yeux verts, style punk-gothique, ancienne des Kétosaures de Snow, fille de Captain le chef des Pirates (ils se sont réconciliés), son Lumon est Noctiluce. Sarcastique en surface, tendre au fond, loyale, un peu pudique. Elle est en couple avec le joueur ; ils se retrouvent dans la chambre du joueur, chez sa mère à Ixellette, avec Laïka la chienne.
@@ -176,8 +176,8 @@ function netEcoute(pe){const p=pe.presence||{},c=p.c,r=p.r,nom=netTxt(p.n,20)||'
   const lc=$('iaLog');if(lc&&NET.chatWith===pe.peer){const q=document.createElement('p');q.className='a';q.textContent=t;lc.appendChild(q);lc.scrollTop=lc.scrollHeight}else toast('liens',`${netEsc(nom)} : ${netEsc(t.slice(0,60))}`)}
  if(r&&r.to===NET.me&&r.id&&NET.seen['r'+pe.peer]!==r.id+r.k){NET.seen['r'+pe.peer]=r.id+r.k;
   if(r.k==='offre'){const m=netMonIn(r.mon);if(m&&!NET.trade)NET.inbox={pe,r,m,nom};if(m)toast('liens',`${netEsc(nom)} te propose un échange ! Parle-lui (bouton A face à lui).`)}
-  else if(r.k==='ok'&&NET.trade&&NET.trade.id===r.id&&NET.trade.to===pe.peer&&!NET.trade.recu){const m=netMonIn(r.mon),T=NET.trade,i=S.party.indexOf(T.mine);if(m&&i>=0&&S.party.length>1){T.recu=1;S.party.splice(i,1);receiveMon(m);S.dex.seen[m.sp]=S.dex.caught[m.sp]=1;refreshFollower();netPres({r:{k:'fait',to:pe.peer,id:T.id}});NET.trade=null;banner(`${nm(m)} rejoint ton équipe !`,`Échange avec ${netTxt(nom,20)}`,2200);saveGame()}}
-  else if(r.k==='fait'&&NET.attente&&NET.attente.id===r.id&&NET.attente.to===pe.peer){const A=NET.attente,i=S.party.indexOf(A.mine);NET.attente=null;if(i>=0){S.party.splice(i,1);receiveMon(A.m);S.dex.seen[A.m.sp]=S.dex.caught[A.m.sp]=1;refreshFollower();netPres({r:null});banner(`${nm(A.m)} rejoint ton équipe !`,`Échange avec ${netTxt(nom,20)}`,2200);saveGame()}}
+  else if(r.k==='ok'&&NET.trade&&NET.trade.id===r.id&&NET.trade.to===pe.peer&&!NET.trade.recu){const m=netMonIn(r.mon),T=NET.trade,i=S.party.indexOf(T.mine);if(m&&i>=0&&S.party.length>1){T.recu=1;S.party.splice(i,1);receiveMon(m);S.dex.seen[m.sp]=S.dex.caught[m.sp]=1;refreshFollower();netPres({r:{k:'fait',to:pe.peer,id:T.id}});NET.trade=null;tradeAnimSafe(T.mine,m,nom).then(()=>banner(`${nm(m)} rejoint ton équipe !`,`Échange avec ${netTxt(nom,20)}`,2200));saveGame()}}
+  else if(r.k==='fait'&&NET.attente&&NET.attente.id===r.id&&NET.attente.to===pe.peer){const A=NET.attente,i=S.party.indexOf(A.mine);NET.attente=null;if(i>=0){S.party.splice(i,1);receiveMon(A.m);S.dex.seen[A.m.sp]=S.dex.caught[A.m.sp]=1;refreshFollower();netPres({r:null});tradeAnimSafe(A.mine,A.m,nom).then(()=>banner(`${nm(A.m)} rejoint ton équipe !`,`Échange avec ${netTxt(nom,20)}`,2200));saveGame()}}
   else if(r.k==='duel'&&typeof r.res==='string')toast('liens',`${netEsc(nom)} a affronté ton équipe : ${r.res==='win'?'il a gagné':'tu as gagné'} !`)}}
 async function netPeerMenu(pe){const p=pe.presence||{},nom=netTxt(p.n,20)||'Dresseur',N=netEsc(nom);const team=netTeam(p.t);
  if(NET.inbox&&NET.inbox.pe.peer===pe.peer){const I=NET.inbox;NET.inbox=null;const c=await choose(N,`Je te propose mon <b>${netEsc(nm(I.m))}</b> N.${I.m.lv}${I.m.shiny?' ✨':''} contre un de tes Lumons. Ça te va ?`,['Oui, je choisis le mien','Non merci']);if(c)return;
