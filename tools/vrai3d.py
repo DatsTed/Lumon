@@ -278,6 +278,44 @@ def equipe(g, out):
     g.p.clock.run_for(1500); snap(g, out + '/eq_7_combat.png', 200)
     print('awBtn en combat :', g.js('()=>document.getElementById("awBtn").style.display'))
 
+def v24(g, out):
+    """v2.4 : barre de quête + panneau de quêtes, fiche sur un écran, équipe, changement de Lumon avec efficacité,
+    options en onglets, boutique par catégories, Lumidex en grille paginée."""
+    g.js('()=>{window.__auto=false;S.party.length=0;for(const[sp,lv,h]of[["laikamobile",24,"speculoos"],["chicorin",22,null],["frituron",30,"sirop"],["pralinou",18,null],["atomax",33,null],["drachon",15,null]]){const m=mkMon(sp,lv);m.held=h;S.party.push(m)}S.party[3].hp=Math.round(S.party[3].mhp*.3);refreshFollower();F().badge1=1;F().r2scene=1;F().egg1=1;F().younesMet=1;S.clock=11*60}')
+    g.js('()=>{objText=()=>"Défie l’arène de Charleroc (type Roche) : Dolba t’attend au fond de la salle, derrière les rochers";setObj()}')
+    snap(g, out + '/v24_0_hud.png', 1500)
+    g.js('()=>document.getElementById("obj").click()'); snap(g, out + '/v24_1_quetes.png', 900)
+    g.js('()=>document.getElementById("qX").click()'); g.p.clock.run_for(500)
+    g.js('()=>{runScript(openMenu)}'); g.p.clock.run_for(600)
+    g.js('()=>document.querySelector("#pList .prow").click()'); snap(g, out + '/v24_2_equipe.png', 700)
+    g.js('()=>{document.querySelectorAll("#pList .prow")[2].click()}'); snap(g, out + '/v24_3_fiche.png', 900)
+    g.js('()=>document.getElementById("pBack").click()'); g.p.clock.run_for(400)
+    g.js('()=>document.getElementById("pBack").click()'); g.p.clock.run_for(400)
+    g.js('()=>{const r=[...document.querySelectorAll("#pList .prow")];r[6].click()}'); snap(g, out + '/v24_4_options.png', 700)
+    g.js('()=>{const t=document.querySelectorAll("#plTabs span");t[2]&&t[2].click()}'); snap(g, out + '/v24_4b_options_combat.png', 300)
+    g.js('()=>document.getElementById("pBack").click()'); g.p.clock.run_for(400)
+    g.js('()=>{for(const sp of DEX.slice(0,60))S.dex.seen[sp]=1;for(const sp of DEX.slice(0,30))S.dex.caught[sp]=1;const r=[...document.querySelectorAll("#pList .prow")];r[2].click()}'); snap(g, out + '/v24_5_lumidex.png', 1200)
+    g.js('()=>document.getElementById("pBack").click()'); g.p.clock.run_for(400)
+    g.js('()=>document.getElementById("pBack").click()'); g.p.clock.run_for(600)
+    g.js('()=>{S.money=5000;window.__auto=false;runScript(shopMenu)}'); g.p.clock.run_for(300)
+    for _ in range(10):
+        g.js("()=>{const d=document.getElementById('dlg');if(d.style.display==='block')d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}"); g.p.clock.run_for(400)
+        if g.js('()=>document.getElementById("pick").classList.contains("show")'): break
+    snap(g, out + '/v24_6_boutique.png', 500)
+    g.js('()=>{const t=document.querySelectorAll("#plTabs span");t[1]&&t[1].click()}'); snap(g, out + '/v24_6b_boutique_soins.png', 300)
+    g.js('()=>document.getElementById("pBack").click()'); g.p.clock.run_for(300)
+    for _ in range(10):
+        g.js("()=>{const d=document.getElementById('dlg');if(d.style.display==='block')d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}"); g.p.clock.run_for(400)
+        if g.js('()=>!busy'): break
+    g.js('()=>{runScript(async()=>{await battle({wild:mkMon("terrilou",6)})})}')
+    for _ in range(30):
+        g.p.clock.run_for(500)
+        if g.js('()=>!!document.getElementById("a3")&&document.getElementById("bMenu")&&document.getElementById("bMenu").offsetParent!==null'): break
+        g.js("()=>{const d=document.getElementById('dlg');if(d.style.display==='block')d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}")
+    g.js('()=>document.getElementById("a3").click()'); snap(g, out + '/v24_7_changer.png', 800)
+    print('awBtn en combat :', g.js('()=>{const b=document.getElementById("awBtn");return b?b.style.display:"-"}'))
+
+
 if __name__ == '__main__':
     sc = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('TEMP', '.')
     os.makedirs(out, exist_ok=True)

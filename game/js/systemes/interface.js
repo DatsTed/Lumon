@@ -4,14 +4,14 @@
 // ---------- HUD : la quête ne passe plus sous la mini-carte ni sous le bouton Réseau
 {const so=setObj;setObj=function(){so();const o=$('obj'),t=objText();if(!o)return;o.innerHTML='';if(!t)return;
   const s=document.createElement('span');s.className='ot';s.textContent=t;o.append(s);
-  if(o.dataset.last!==t){o.dataset.last=t;o.classList.remove('pulse');void o.offsetWidth;o.classList.add('pulse');objOpen(4200)}}}
+  if(o.dataset.last!==t){o.dataset.last=t;o.classList.remove('pulse');void o.offsetWidth;o.classList.add('pulse')}}}
 let objT=0;function objOpen(ms){const o=$('obj');if(!o)return;o.classList.add('open');clearTimeout(objT);objT=setTimeout(()=>o.classList.remove('open'),ms)}
-{const o=$('obj');o.addEventListener('pointerdown',e=>e.stopPropagation());o.addEventListener('click',e=>{e.stopPropagation();if(o.classList.contains('open')){o.classList.remove('open');clearTimeout(objT)}else{objOpen(7000);sfx(880,.05,'triangle',.05)}})}
+{const o=$('obj');o.addEventListener('pointerdown',e=>e.stopPropagation());o.addEventListener('click',e=>{e.stopPropagation();if(player&&!busy&&!B){sfx(880,.05,'triangle',.05);runScript(questScreen)}})}
 
 // ---------- balade auto : bouton en bas à droite, caché pendant les combats
 let battleT=-1e9;{const bt=battle;battle=function(...a){battleT=performance.now();const b=$('awBtn');if(b)b.style.display='none';return bt.apply(this,a)}}
 awBtnDraw=function(){let b=$('awBtn');if(!b){b=document.createElement('button');b.id='awBtn';b.onclick=e=>{e.stopPropagation();if(AW.on)awStop('Balade auto arrêtée.');else awStart()};b.addEventListener('pointerdown',e=>e.stopPropagation());document.body.appendChild(b)}
- const ctl=$('menuBtn')&&$('menuBtn').style.display!=='none';b.style.display=!B&&performance.now()-battleT>2500&&(AW.on||(ctl&&awCan()))?'block':'none';b.textContent=AW.on?'⏹ Arrêter':'🌿 Balade auto';b.classList.toggle('on',AW.on)};
+ const ctl=$('menuBtn')&&$('menuBtn').style.display!=='none',bh=$('bhud'),fight=!!B||performance.now()-battleT<2500||!!(bh&&bh.style.display&&bh.style.display!=='none');b.style.top='auto';b.style.bottom='calc(132px + env(safe-area-inset-bottom))';b.style.right='14px';b.style.left='auto';b.style.display=!fight&&(AW.on||(ctl&&awCan()))?'block':'none';b.textContent=AW.on?'⏹ Arrêter':'🌿 Balade auto';b.classList.toggle('on',AW.on)};
 
 // ---------- menu Équipe : une carte par Lumon (portrait, niveau, types, PV, objet tenu)
 partyRow=function(m){ensureGenes(m);const r=Math.max(0,m.hp/m.mhp),ty=typesOf(m),ko=m.hp<=0,it=m.held&&ITEMS[m.held]?m.held:null,lead=S.party[0]===m;
@@ -75,12 +75,12 @@ menuTiles=async function(pl,items,cancel){const T=[['team','Lumons','Ton équipe
  document.addEventListener('pointerdown',()=>{try{if(typeof AC!=='undefined'&&AC)audioInit()}catch(e){}},{capture:true})})();
 
 (function(){const st=document.createElement('style');st.textContent=`
-#obj{box-sizing:border-box;max-width:calc(100vw - 112px)!important;white-space:normal!important;text-overflow:clip!important;padding:6px 12px 6px 10px!important;border-radius:14px!important;font-size:13px!important;line-height:1.3;color:#ffe9a8!important;z-index:26!important;cursor:pointer}
+#obj{box-sizing:border-box;top:calc(104px + env(safe-area-inset-top))!important;left:10px!important;right:10px!important;width:auto!important;max-width:none!important;white-space:normal!important;text-overflow:clip!important;padding:6px 12px 6px 10px!important;border-radius:14px!important;font-size:13px!important;line-height:1.3;color:#ffe9a8!important;z-index:26!important;cursor:pointer}
 #obj .ot::before{content:'★ ';color:#ffd84a}#obj .ot{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#obj.open{max-width:calc(100vw - 20px)!important;z-index:27!important}#obj.open .ot{-webkit-line-clamp:6}
+#obj::after{content:'›';position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#ffd84a;font-weight:700}#obj{padding-right:24px!important}
 #obj.pulse{animation:objp 1.2s 2}@keyframes objp{50%{box-shadow:0 0 18px rgba(255,216,74,.9)}}
-#netBtn{top:calc(100px + env(safe-area-inset-top))!important;left:auto!important;right:8px!important;font-size:13px!important;padding:5px 9px!important}
-#hint{top:calc(196px + env(safe-area-inset-top))!important}#toast{top:calc(140px + env(safe-area-inset-top))!important}
+#netBtn{top:auto!important;bottom:calc(184px + env(safe-area-inset-bottom))!important;left:auto!important;right:14px!important;font-size:13px!important;padding:5px 9px!important}
+#hint{top:calc(206px + env(safe-area-inset-top))!important}#toast{top:calc(160px + env(safe-area-inset-top))!important}
 #awBtn{top:auto!important;bottom:calc(132px + env(safe-area-inset-bottom));right:14px!important;font-size:13px!important;padding:8px 12px!important}
 #pList.team .prow{gap:12px;padding:8px 12px 8px 8px;border-radius:16px;align-items:center}
 .tm-head{display:flex;justify-content:space-between;font-size:12px;color:#8a7aaa;padding:0 4px 2px}

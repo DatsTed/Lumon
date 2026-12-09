@@ -97,6 +97,16 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v2.4 (menus sans défilement) — 2026-12-09
+
+- **Meubles traversables** : les étagères, comptoirs, bancs, bacs et autres décors posés sur des cases marchables n'avaient aucune collision. `tools/collisions.py` parcourt chaque carte en vrai rendu 3D, repère les objets posés au sol sur une case libre (forme ronde : centre dans le rayon ; boîte : centre dedans ou recouvrement ≥ 50 %), écarte portes, marches, panneaux, PNJ, arrivées et buissons d'embuscade, et refuse toute case qui couperait un passage. Résultat : 75 cases sur 11 cartes dans `js/data/collisions.js`. Le rayon du joueur passe de 0,26 à 0,32 case : on ne s'enfonce plus à moitié dans les buissons des villes.
+- **Bouton balade en combat** : il pouvait rester affiché quand le combat démarrait par une cinématique. Il est maintenant caché dès que `B` existe, que le HUD de combat est affiché, ou dans les 2,5 s qui suivent le début d'un combat, et sa position est fixée en ligne (rien ne peut la déplacer).
+- **Quête sous la mini-carte** : la bulle passe en pleine largeur sous la ligne du haut ; le bouton Réseau descend en bas à droite.
+- **Listes qui défilaient** : une couche commune découpe toute liste trop longue en pages mesurées à l'écran (sans l'animation d'entrée des lignes, qui faussait la mesure de 8 px), avec onglets quand la liste a des sections (Options) ou des catégories (boutiques). Piège évité : la classe `sw` existait déjà (pastilles de couleur de 30 px) et écrasait la liste du combat ; renommée `swl`.
+- **Tests** : `tools/test_v24.py` 33/33 (positions mesurées, panneau de quêtes, glisser-déposer réel à la souris, fiche sans défilement et boutons à l'écran, onglets des Options et de la boutique avec achat du bon objet, Lumidex paginé, efficacités contre Terrilou, collisions, choix des voix avec de fausses voix d'appareil).
+- **Vrai rendu 3D** (SwiftShader) : HUD, panneau de quêtes, équipe, fiche, Options, Lumidex, boutique, changement de Lumon en combat.
+- **Non vérifié** : glisser au doigt sur téléphone, voix réelles (elles dépendent des voix installées sur l'appareil : sans voix d'homme, la voix est rendue plus grave), toucher la quête sur téléphone.
+
 ## v2.3 (interface) — 2026-12-09
 
 - **Quête cachée** : la bulle de quête débordait de 12 px sous la mini-carte (largeur maximale calculée sans les marges) et le bouton « 🌐 Réseau » se posait exactement dessus après la 1re médaille ; le texte était coupé à une ligne. Corrigé : 2 lignes, toujours à gauche de la mini-carte, dépliable au toucher ; Réseau sous la mini-carte.

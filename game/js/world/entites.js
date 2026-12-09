@@ -25,7 +25,7 @@ class Char{
 let player=null,follower=null,cur=null,busy=true,camMode='free';
 const TRAIL=[];function trailPush(){const l=TRAIL[TRAIL.length-1];if(!l||Math.hypot(player.px-l[0],player.pz-l[1])>.07)TRAIL.push([player.px,player.pz]);if(TRAIL.length>80)TRAIL.shift()}
 // enfoncement du joueur (cercle de rayon r) dans les cases bloquées (murs, PNJ) : 0 = libre
-function penAt(fx,fz){const r=.26;let p=0;for(let iz=Math.round(fz-r);iz<=Math.round(fz+r);iz++)for(let ix=Math.round(fx-r);ix<=Math.round(fx+r);ix++){if(walkable(cur,ix,iz))continue;
+function penAt(fx,fz){const r=.32;let p=0;for(let iz=Math.round(fz-r);iz<=Math.round(fz+r);iz++)for(let ix=Math.round(fx-r);ix<=Math.round(fx+r);ix++){if(walkable(cur,ix,iz))continue;
  const cx=Math.max(ix-.5,Math.min(fx,ix+.5)),cz=Math.max(iz-.5,Math.min(fz,iz+.5)),d=Math.hypot(fx-cx,fz-cz);if(d<r)p=Math.max(p,r-d)}return p}
 // bloqué si le pas enfonce davantage : un joueur coincé contre un PNJ venu à côté de lui (dresseur, passant) peut toujours s'en éloigner
 function blockedAt(fx,fz){const p=penAt(fx,fz);if(!p)return false;const p0=player&&cur?penAt(player.px,player.pz):0;return p>p0-1e-4}

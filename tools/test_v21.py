@@ -79,8 +79,8 @@ def main():
         verif('objet tenu affiché dans l\'équipe', g.js('()=>{S.party[0].held="sirop";const h=partyRow(S.party[0]);S.party[0].held=null;return /Tient/.test(h)&&h.includes(ITEMS.sirop.n)}'))
         # fiche du Lumon : bouton « Donner un objet »
         g.js('()=>{window.__auto=false;S.bag.chips=2;window.__r=null;statScreen(S.party[0],false).then(r=>window.__r=r)}')
-        g.attendre('!!document.getElementById("stHeld")', 20)
-        g.js('()=>document.getElementById("stHeld").click()')
+        g.attendre('!!document.getElementById("fxHeld")', 20)
+        g.js('()=>document.getElementById("fxHeld").click()')
         g.attendre('document.getElementById("pick").classList.contains("show")&&/Objet tenu par/.test(document.getElementById("pTitle").textContent)', 20)
         g.js('()=>{const r=[...document.querySelectorAll("#pList .prow")].find(e=>/Chips/.test(e.textContent));r.click();window.__auto=true}')
         g.attendre('window.__r&&' + g.libre(), 60)
