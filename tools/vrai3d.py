@@ -250,6 +250,34 @@ def v22(g, out):
     g.js('()=>document.querySelector("[data-tab=fus]").click()'); g.p.clock.run_for(1500); snap(g, out + '/v22_fusions.png', 300)
 
 
+def equipe(g, out):
+    """v2.3 : quête longue (repliée/dépliée), menu Équipe, fiche, sauvegardes, bouton balade en bas à droite et caché en combat."""
+    g.js('()=>{window.__auto=false;S.party.length=0;for(const[sp,lv,h]of[["laikamobile",24,"speculoos"],["chicorin",22,null],["frituron",30,"sirop"],["pralinou",18,null],["atomax",33,null],["drachon",15,null]]){const m=mkMon(sp,lv);m.held=h;S.party.push(m)}S.party[3].hp=Math.round(S.party[3].mhp*.3);S.party[5].status="psn";S.party[2].hp=0;refreshFollower();F().badge1=1;NET.dayT=0}')
+    g.js('()=>{S.clock=11*60;objText=()=>"Retrouve Luciole au sommet du terril de Charleroc avant la tombée de la nuit, puis parle à Dolba sur la Grand-Place";setObj()}')
+    snap(g, out + '/eq_0_quete_ouverte.png', 1500)
+    snap(g, out + '/eq_0_quete.png', 4000)
+    g.js('()=>{runScript(openMenu)}'); g.p.clock.run_for(600)
+    snap(g, out + '/eq_menu.png', 300)
+    g.js('()=>document.querySelector("#pList .prow").click()'); g.p.clock.run_for(600)
+    snap(g, out + '/eq_1_liste.png', 300)
+    g.js('()=>{const r=[...document.querySelectorAll("#pList .prow")];r[0].click()}'); g.p.clock.run_for(800)
+    snap(g, out + '/eq_2_fiche.png', 300)
+    g.js('()=>{const p=document.getElementById("pList");p.scrollTop=9999}'); snap(g, out + '/eq_3_fiche_bas.png', 200)
+    g.js('()=>document.getElementById("pBack").click()'); g.p.clock.run_for(500)
+    g.js('()=>document.getElementById("pBack").click()'); g.p.clock.run_for(500)
+    g.js('()=>{localStorage.setItem("lumons_slot2",localStorage.getItem("lumons_save")||"null");const s=JSON.parse(localStorage.getItem("lumons_slot2"));if(s){s.t=Date.now()-86400000;s.obj="Bats Marieke a Anversaille";localStorage.setItem("lumons_slot2",JSON.stringify(s))}saveScreen("jeu")}')
+    g.p.clock.run_for(800); snap(g, out + '/eq_5_sauvegardes.png', 300)
+    g.js('()=>document.getElementById("svX").click()'); g.p.clock.run_for(300)
+    g.js('()=>{const p=document.getElementById("pBack");if(document.getElementById("pick").classList.contains("show"))p.click()}'); g.p.clock.run_for(800)
+    g.js('()=>{let p=null;for(let z=ROUTE.H-2;z>0&&!p;z--)for(let x=1;x<ROUTE.W-1;x++)if(ROUTE.T[z][x]==="g"&&walkable(ROUTE,x,z)){p=[x,z];break}S.party.forEach(m=>{m.hp=m.mhp;m.status=null});runScript(async()=>{await goMap(ROUTE,p[0],p[1],"up")})}')
+    g.p.clock.run_for(2500); snap(g, out + '/eq_6_balade_btn.png', 300)
+    g.js('()=>{for(const e of ROUTE.wildAt(30))S.dex.caught[e[0]]=1;awStart()}'); g.p.clock.run_for(400)
+    for _ in range(80):
+        g.p.clock.run_for(500)
+        if g.js('()=>!!B&&!!B.fm'): break
+    g.p.clock.run_for(1500); snap(g, out + '/eq_7_combat.png', 200)
+    print('awBtn en combat :', g.js('()=>document.getElementById("awBtn").style.display'))
+
 if __name__ == '__main__':
     sc = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('TEMP', '.')
     os.makedirs(out, exist_ok=True)

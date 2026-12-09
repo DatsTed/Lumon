@@ -97,6 +97,13 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v2.3 (interface) — 2026-12-09
+
+- **Quête cachée** : la bulle de quête débordait de 12 px sous la mini-carte (largeur maximale calculée sans les marges) et le bouton « 🌐 Réseau » se posait exactement dessus après la 1re médaille ; le texte était coupé à une ligne. Corrigé : 2 lignes, toujours à gauche de la mini-carte, dépliable au toucher ; Réseau sous la mini-carte.
+- **Tests** : `tools/test_v23.py` 28/28 (positions mesurées du HUD, bouton balade caché en combat, menu Équipe, fiche, sauvegarder / écraser / charger avec rechargement de la page, écran titre).
+- **Vrai rendu 3D** (SwiftShader) : quête repliée et dépliée, menu Équipe, fiche, écran Sauvegardes, combat sans bouton balade.
+- **Non vérifié** : toucher sur téléphone (taille des boutons, toucher la quête), sauvegardes dans l'appli Android et dans l'artefact (les emplacements restent sur l'appareil ; seule la sauvegarde auto part en ligne).
+
 ## v2.2 — 2026-12-08
 
 - **Joueur coincé contre un dresseur** : avec le déplacement libre, le dresseur s'arrêtait sur la case voisine de `player.x` alors que la position réelle (`player.px`) débordait déjà sur cette case. `blockedAt` refusait alors toutes les directions. Corrigé : le blocage compare la pénétration (on peut toujours s'éloigner d'un obstacle, jamais s'y enfoncer), le joueur est recentré sur sa case quand un dresseur le repère, et un filet de sécurité le recale après chaque scène.

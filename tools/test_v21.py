@@ -17,7 +17,7 @@ def main():
         b = pw.chromium.launch(); ctx = b.new_context(viewport={'width': 400, 'height': 800}, service_workers='block')
         g = partie(ctx, url)
         g.js(ESPION)
-        verif('version 2.1', g.js('()=>LUMONS_VER') == '2.1')
+        verif('version 2.1 ou plus', float(g.js('()=>LUMONS_VER')) >= 2.1)
 
         # --- 1. combat auto ×3 : personne ne touche à rien, le combat se joue tout seul
         g.js(SOIN)
@@ -76,7 +76,7 @@ def main():
         g.js('''()=>{S.party[0].held='biere';runScript(async()=>{window.__res=await battle({wild:mkMon('pigeolet',2)})})}''')
         g.attendre('window.__res&&' + g.libre(), 300)
         verif('objet tenu : boost pris à l\'entrée en combat', g.js('()=>S.party[0].held==null&&window.__said.some(t=>/de sa poche/.test(t))'))
-        verif('objet tenu affiché dans l\'équipe', g.js('()=>{S.party[0].held="sirop";const h=partyRow(S.party[0]);S.party[0].held=null;return /🎒/.test(h)}'))
+        verif('objet tenu affiché dans l\'équipe', g.js('()=>{S.party[0].held="sirop";const h=partyRow(S.party[0]);S.party[0].held=null;return /Tient/.test(h)&&h.includes(ITEMS.sirop.n)}'))
         # fiche du Lumon : bouton « Donner un objet »
         g.js('()=>{window.__auto=false;S.bag.chips=2;window.__r=null;statScreen(S.party[0],false).then(r=>window.__r=r)}')
         g.attendre('!!document.getElementById("stHeld")', 20)
