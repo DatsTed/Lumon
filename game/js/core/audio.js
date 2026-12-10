@@ -18,8 +18,8 @@ function padTone(f,t,d,v,type){const o=AC.createOscillator(),g=AC.createGain();o
 function acidTone(f,t,d,v,cut){const o=AC.createOscillator(),fl=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.Q.value=11;fl.frequency.setValueAtTime(cut,t);fl.frequency.exponentialRampToValueAtTime(Math.max(150,cut*.22),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(musG);o.start(t);o.stop(t+d+.02)}
 const AMB={r:null,w:null,wf:null};function ambInit(){if(!AC||AMB.r)return;const mk=(type,freq,q)=>{const s=AC.createBufferSource();s.buffer=noiseBuf();s.loop=true;const f=AC.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(f);f.connect(g);g.connect(ambG||sfxG||master);s.start();return{g,f}};
  const r=mk('lowpass',2600,.4),r2=AC.createBiquadFilter();r2.type='highpass';r2.frequency.value=500;r.f.disconnect();r.f.connect(r2);r2.connect(r.g);AMB.r=r;AMB.w=mk('bandpass',420,1.6)}
-function ambUpdate(){if(!AC)return;ambInit();if(!AMB.r)return;const out=cur&&!cur.room,on=OPT.wv>0&&player&&!$('narr').classList.contains('show');const t=AC.currentTime;
- const rv=on&&ENV.w==='drache'?(out?2.2:.6):0,wv=on&&out?(ENV.w==='vent'?2.4:ENV.w==='brume'?.8:ENV.w==='clair'&&cur&&cur.id==='route'?.35:0):0;
+function ambUpdate(){if(!AC)return;ambInit();if(!AMB.r)return;const out=cur&&!(typeof inDoorsNow==='function'?inDoorsNow():cur.room),on=OPT.wv>0&&player&&!$('narr').classList.contains('show');const t=AC.currentTime;
+ const rv=on&&out&&ENV.w==='drache'?2.2:0,wv=on&&out?(ENV.w==='vent'?2.4:ENV.w==='brume'?.8:ENV.w==='clair'&&cur&&cur.id==='route'?.35:0):0;
  AMB.r.g.gain.setTargetAtTime(rv,t,.8);AMB.w.g.gain.setTargetAtTime(wv*(.7+.3*Math.sin(t*.37)+.2*Math.sin(t*1.3)),t,.6);AMB.w.f.frequency.setTargetAtTime(320+220*Math.sin(t*.29)+80*Math.sin(t*1.1),t,.5)}
 setInterval(ambUpdate,400);
 function fanfare(){if(!AC||!musG)return;const t0=AC.currentTime+.02,seq=[[60,0],[64,.1],[67,.2],[72,.3],[67,.45],[72,.55],[76,.65],[79,.8]];seq.forEach(([n,dt])=>tone(mf(n),t0+dt,.22,'square',.3,musG));

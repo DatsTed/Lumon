@@ -105,7 +105,7 @@ def main():
 
         # --- 6. devlog 2.6
         g.js('()=>{localStorage.removeItem("lumons_devlog");runScript(devlogScreen)}'); g.p.clock.run_for(500)
-        verif('devlog : v2.6 en premier, sans défilement', g.js('()=>{const o=document.querySelector("#dlOv .panel");return /Lumons v2.6/.test(o.textContent)&&/Cherche-objet|médailles/.test(o.textContent)&&o.scrollHeight<=o.clientHeight+2&&o.getBoundingClientRect().bottom<=innerHeight}'),
+        verif('devlog : version actuelle en premier, sans défilement', g.js('()=>{const o=document.querySelector("#dlOv .panel");return new RegExp("Lumons v"+LUMONS_VER).test(o.textContent)&&o.scrollHeight<=o.clientHeight+2&&o.getBoundingClientRect().bottom<=innerHeight}'),
               str(g.js('()=>{const o=document.querySelector("#dlOv .panel"),r=o.getBoundingClientRect();return[o.scrollHeight,o.clientHeight,r.top,r.bottom]}')))
         g.js('()=>document.getElementById("dlX").click()'); g.p.clock.run_for(300)
 

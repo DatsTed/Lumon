@@ -28,4 +28,4 @@ function loopB(t){const dt=Math.min(.05,(t-last)/1000);last=t;const ts=t/1000;
  ANIMS.forEach(r=>r.fx(ts));envTick(dt);SKYD.position.set(camera.position.x,-20,camera.position.z);SKYD.rotation.y=ts*.004;SKYD.visible=!(cur&&cur.room)&&camMode!=='gallery';SKYD.material.opacity=ENV.night?.18:.75;
  Object.values(MAPS).forEach(m=>m.group.visible&&m.anim.forEach(f=>f(ts,dt)));
  {const q=28/1024,sx=Math.round(camTarget.x/q)*q,sz=Math.round(camTarget.z/q)*q;sun.position.set(sx-7,15,sz+6);sun.target.position.set(sx,0,sz)}
- let so=null;if(SHK>0&&(camMode==='battle'||camMode==='gallery')){so=new V((rnd()-.5)*SHK,(rnd()-.5)*SHK,0);camera.position.add(so)}renderer.render(scene,camera);if(so)camera.position.sub(so)}
+ let so=null;if(SHK>0&&(camMode==='battle'||camMode==='gallery'||camMode==='cine')){so=new V((rnd()-.5)*SHK,(rnd()-.5)*SHK,0);camera.position.add(so)}renderer.render(scene,camera);if(so)camera.position.sub(so)}

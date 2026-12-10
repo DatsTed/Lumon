@@ -412,6 +412,49 @@ def v26(g, out):
     print('erreurs :', g.js('()=>__errs'), g.console[:5])
 
 
+def v27(g, out):
+    """v2.7 : pas de pluie en intérieur, réveil du Fusionneur, scène de quête, objet clé, arrivée, Lumon / œuf, joie, barrière, retable."""
+    DLG = "()=>{const d=document.getElementById('dlg');if(d.style.display==='block')d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}"
+    def libre():
+        for _ in range(80):
+            g.p.clock.run_for(300); g.js(DLG)
+            if g.js('()=>!busy&&!CN.run&&camMode==="follow"'): break
+    g.js('()=>{window.__auto=false;S.clock=11*60;dayWeather=()=>"drache";Object.assign(F(),{labIntro:1,chapterDone:1,talkedNils:1,nilsBattle:1,gate1:1,charl:1});updateEnv();refreshNPCs()}')
+    libre(); g.js('()=>{const e=document.getElementById("endOk");if(e&&e.offsetParent)e.click()}')
+    g.js('()=>{gotoMap(CHARL,12,12,"down");refreshNPCs();updateEnv()}'); snap(g, out + '/v27_m1_dehors_pluie.png', 1500)
+    g.js('()=>{gotoMap(CENTRE,4,4,"up");refreshNPCs()}'); snap(g, out + '/v27_m2_dedans_sec.png', 1500)
+    # Fusionneur : une capture par réplique et pendant les passages muets
+    g.js('()=>{Object.assign(F(),{badge1:1,profBadge:0,fusionOK:0,rap1:1});S.bag.sphereEclat=1;gotoMap(LAB,4,4,"up");refreshNPCs();CN.q.length=0;runScript(NPC.prof.talk)}')
+    n, vus, t = 0, set(), 0
+    for _ in range(400):
+        g.p.clock.run_for(250); t += 250
+        etat = g.js('()=>[camMode,document.getElementById("dlg").style.display==="block"?document.getElementById("dtx").textContent.slice(0,40):""]')
+        if etat[0] == 'cine' and (etat[1] and etat[1] not in vus or (not etat[1] and t % 750 == 0)):
+            if etat[1]: vus.add(etat[1])
+            g.p.clock.run_for(300); snap(g, out + '/v27_f%02d.png' % n); n += 1
+        g.js(DLG)
+        if g.js('()=>!busy&&F().fusionOK===1&&camMode==="follow"') or n >= 40: break
+    libre()
+    # scène de quête
+    g.js('()=>{gotoMap(CHARL,12,12,"down");refreshNPCs();CN.q.length=0;CN.lastObj=objText();F().brux=1;setObj()}')
+    snap(g, out + '/v27_q1.png', 1500); snap(g, out + '/v27_q2.png', 1200); libre()
+    g.js('()=>{S.bag.invitation=1}'); snap(g, out + '/v27_k1_objet.png', 1200); g.p.clock.run_for(3500)
+    def moment(nom, code, temps):
+        g.js('()=>{F().cnSeen={};CN.q.length=0;runScript(async()=>{%s})}' % code)
+        for i, ms in enumerate(temps): snap(g, out + '/v27_%s%d.png' % (nom, i), ms)
+        libre()
+    g.js('()=>{gotoMap(NAMU,10,10,"down");refreshNPCs()}'); g.p.clock.run_for(800)
+    moment('a', 'await banner("Namuroc","Capitale d\'Ardenval",2600)', [500, 1200, 1400])
+    moment('l', 'await banner("Escargolin rejoint ton équipe !","test",2600)', [1300, 1000])
+    moment('o', 'await banner("Tu as reçu un Œuf !","test",2600)', [1500])
+    moment('j', 'await banner("Lumidex obtenu !","test",2000)', [900])
+    moment('c', 'await banner("Chapitre 6 terminé","test",2400)', [600, 2200])
+    g.js('()=>{gotoMap(ROUTE,11,3,"up");refreshNPCs()}'); g.p.clock.run_for(800)
+    moment('g', 'await banner("Barrière ouverte !","test",2000)', [700, 1300])
+    g.js('()=>{gotoMap(GAND,21,7,"up");refreshNPCs()}'); g.p.clock.run_for(800)
+    moment('r', 'await banner("Le retable est complet !","test",2600)', [1500, 1600])
+
+
 if __name__ == '__main__':
     sc = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('TEMP', '.')
     os.makedirs(out, exist_ok=True)

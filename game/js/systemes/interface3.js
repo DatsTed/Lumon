@@ -33,6 +33,12 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'2.7',d:'11 décembre 2026',t:'Le jeu en cinématiques',l:[
+  ['⚡','Le réveil du Fusionneur',"Quand tu donnes la Lumisphère d'Éclat à la Prof : elle l'insère dans la machine, qui tousse, crachote… puis s'éveille dans une colonne de lumière."],
+  ['★','Chaque quête a sa scène',"À chaque nouvelle quête, la caméra tourne autour de toi : quête accomplie barrée, nouvelle quête tamponnée. Les objets importants ont leur carte dorée."],
+  ['🎬','Arrivées et grands moments',"Survol de chaque nouveau lieu, caméra qui s'élève en fin de chapitre, colonne de lumière quand un Lumon ou un œuf te rejoint, saut de joie, barrière de la mine, retable de Gandoux."],
+  ['☔',"Pas de pluie à l'intérieur","En intérieur (bâtiments, grottes, labo), plus de pluie, de brume ni de bruit de drache."],
+  ['⏭','Passer',"Toucher l'écran passe une scène muette ; les dialogues se lisent comme d'habitude."]]},
  {v:'2.6',d:'10 décembre 2026',t:'Portes, médailles et trésors cachés',l:[
   ['🚪','De vraies portes',"Fini les carrés bleus : portes en bois ou vitrées, avec cadre. Elles s'ouvrent quand tu entres (avec le bruit), se referment derrière toi. Entrées de grotte en arche."],
   ['🏅','Présentoir à médailles',"Carte de dresseur › Médailles : un coffret en velours rouge. Chaque nouvelle médaille tourne au centre puis vient se poser dans son alvéole."],

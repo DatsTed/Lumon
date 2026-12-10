@@ -5,7 +5,7 @@ async function talkProf(){const P='Prof. Verhaegen',f=F();
   await say(P,"Ginette ne la donne pas à n'importe qui. Trente ans au fond de la mine, et elle ne fait de cadeau à personne. Je suis fière de toi. Et de toi aussi, Laïka.");
   if(S.bag.sphereEclat){await say('',"Tu sors la Lumisphère de Gérard. Elle se met à pulser plus fort dès qu'elle approche du Fusionneur.");
    await say(P,"Et ça… ?! Une Lumisphère d'Éclat ! Du puits Sainte-Barbe ? Ce vieux Gérard… C'est EXACTEMENT ce qui manquait à mon Fusionneur : un cœur d'Éclat !");delete S.bag.sphereEclat;f.sphereGiven=1;
-   await say('',"La Prof ouvre une trappe sur le côté du Fusionneur et y glisse la Lumisphère. La machine tousse, crachote… puis s'illumine en cyan.")}
+   await fusionAwaken(P,true)}else await fusionAwaken(P,false);
   await say(P,"Tu as fait tes preuves. Alors c'est le moment : je t'ouvre mon Fusionneur d'Éclat, la machine juste à côté de mon bureau.");
   for(const q of[262,330,392,523,659])sfx(q,.18,'triangle',.12);flashScr('#3ef0ff',500,.5);
   await say(P,"Le principe : tu y places deux de tes Lumons. L'Éclat les fond en un seul Lumon, entièrement nouveau : son corps, ses couleurs, ses types, son nom… Personne n'en a jamais vu un pareil.");

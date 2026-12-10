@@ -97,6 +97,17 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v2.7 (le jeu en cinématiques) — 2026-12-11
+
+- **Pluie dans les immeubles** (signalé par Ted) : la pluie suivait la caméra partout et le bruit de drache restait à 60 % à l'intérieur ; le Labo n'était pas compté comme intérieur. Corrigé : en intérieur, ni pluie, ni brume, ni ciel assombri, ni bruit, dès le changement de carte (`inDoorsNow`, qui réutilise `isIndoor` de `nuit.js`).
+- **Nom déjà pris** : une première version déclarait une 2e fonction `isIndoor` (déjà une `const` dans `nuit.js`) : le script de la météo plantait. Repéré par le test, corrigé.
+- **Devlog cassé** par une apostrophe mal échappée (« l'intérieur ») : repéré par le test (vérification de syntaxe de chaque fichier modifié dans un vrai navigateur).
+- **Caméra des cinématiques** (vrai rendu 3D) : elle se plaçait parfois dans une maison voisine (écran noir), derrière un mur du labo ou dans la tête du joueur. Maintenant : angle choisi dégagé (aucune case pleine entre le sujet et la caméra), caméra gardée dans la pièce en intérieur, plans fixes posés tout de suite. La colonne de lumière masquait le Lumon : moins opaque.
+- **Fusionneur** : les Lumisphères du bureau et le comptoir bouchaient les gros plans : sphères cachées pendant la scène, trappe déplacée sur la face avant, plans pris depuis le côté droit du labo.
+- **Tests** : `tools/test_v27.py` 27/27 (météo dehors/dedans/labo, Fusionneur de bout en bout, scène de quête et carte, compteur sans scène, objet important, arrivée une seule fois par lieu, fin de chapitre, Lumon reconnu, œuf, joie, barrière, retable, passer d'un toucher, devlog). Toute la batterie repassée (21 fichiers de test, robot bavard sans blocage).
+- **Vrai rendu 3D** (SwiftShader) : toutes les étapes du Fusionneur, la scène de quête, le survol de Namuroc, Escargolin dans sa colonne, l'œuf, le saut de joie, la barrière, le retable, la pluie dehors et pas dedans.
+- **Non vérifié** : sons réels (grondement, arcs, fanfare), fluidité sur téléphone, et si la scène de quête à chaque étape n'est pas trop fréquente à la longue (elle dure 3 s et se passe d'un toucher).
+
 ## v2.6 (portes, médailles et trésors) — 2026-12-10
 
 - **Portes** : les 52 panneaux-portes plats des bâtiments sont retrouvés automatiquement (`tools/inventaire_portes.py`) et remplacés par des portes 3D (29 vitrées à deux battants, le reste en bois) ; ouverture animée + son en entrant, fermeture derrière soi en sortant. Entrée de la Grotte de Han refaite en arche.
