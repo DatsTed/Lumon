@@ -5,7 +5,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms/VIT()));
 const V=THREE.Vector3,PI=Math.PI,rnd=Math.random;
 let S={name:'',gender:0,flags:{},party:[],bag:{},dex:{seen:{},caught:{}}};
 const F=()=>S.flags;
-const LUMONS_VER='2.5',LUMONS_CH="l'aventure complète";   // version affichée (écran titre, options) : à changer à chaque version officielle
+const LUMONS_VER='2.6',LUMONS_CH="l'aventure complète";   // version affichée (écran titre, options) : à changer à chaque version officielle
 
 let OPT={music:1,sfx:1,anim:1,txt:2,vol:3,voice:1};try{Object.assign(OPT,JSON.parse(localStorage.getItem('lumons_opt')||'{}'))}catch(e){}
 if(OPT.mv==null)OPT.mv=Math.round((OPT.vol!=null?OPT.vol:3)*25);if(OPT.sv==null||!OPT.v2){OPT.sv=15;OPT.v2=1}

@@ -97,6 +97,19 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v2.6 (portes, médailles et trésors) — 2026-12-10
+
+- **Portes** : les 52 panneaux-portes plats des bâtiments sont retrouvés automatiquement (`tools/inventaire_portes.py`) et remplacés par des portes 3D (29 vitrées à deux battants, le reste en bois) ; ouverture animée + son en entrant, fermeture derrière soi en sortant. Entrée de la Grotte de Han refaite en arche.
+- **Enseigne de l'arène de Charleroc** : les piliers cachaient « ARÈNE DE CHARLEROC » ; écartés (vérifié en vrai rendu 3D).
+- **Présentoir à médailles** : le couvercle affichait son texte à l'envers une fois ouvert ; il montre maintenant son velours intérieur, le titre passe sur une plaque dorée.
+- **Cherche-objet** : il se lançait hors `runScript` (le joueur restait libre pendant la fouille) ; corrigé. Les cachettes évitent l'eau, les portes, les PNJ et les cases cachées par un arbre ou un mur devant ; une capsule tombée sur une case devenue solide a été déplacée. Le sonar (anneau) et l'éclat de la case sont visibles de jour.
+- **Décors de combat** : le carré de terre de l'arène restait sous tous les décors (teinté ou masqué selon le décor) ; un rocher et des nuages bouchaient la vue (placés derrière et sur les côtés seulement).
+- **Robot bavard** : il cliquait sur « Reprendre la main » pendant le combat auto (corrigé). Les combats contre un Lumon Spectre (Smogule de la Route 5, Cokerie) durent ~5-6 min simulées avec son équipe de test (attaques Normal), autant en v2.5 qu'en v2.6 (mesuré) : au-delà de sa limite de 260 s, ils étaient comptés comme blocages selon le hasard. Limite portée à 600 s. Ce n'était pas un bug du jeu.
+- **Test des chapitres 6-7** : le pilote (toujours la 1re attaque) a perdu deux fois contre la Directrice dans la batterie complète, 35/35 en relance seule (hasard connu).
+- **Tests** : `tools/test_v26.py` 31/31 (présentoir et animation, Multi-XP en combat, Jeanne et le Cherche-objet, cachettes, énigmes de la Taupe, capsules, journal, choix des décors, portes, devlog) ; toute la batterie repassée.
+- **Vrai rendu 3D** (SwiftShader) : portes vitrées et en bois (fermée/ouverte), entrée de grotte, Jeanne, tas de terre, sonar, déblocage d'une médaille, scène du concert de Snow, les 14 décors de combat.
+- **Non vérifié** : toucher sur téléphone (bouton 📡), vrais sons des portes et de la fanfare, fluidité des animations sur téléphone, équilibrage du Multi-XP.
+
 ## v2.5 (légendes, grotte et mer du Nord) — 2026-12-09
 
 - **Échange unique bloquait tout** : la garde « déjà échangé » testait `troc!=null`, or `troc` vaut `-1` par défaut : aucun échange n'aurait jamais été possible. Corrigé (`troc>=0`), et vérifié par un vrai échange avec Margaux suivi d'un refus au 2e.

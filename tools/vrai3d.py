@@ -368,6 +368,50 @@ def v25(g, out):
     g.js('()=>document.querySelector("#pList .prow").click()'); snap(g, out + '/v25_14_equipe.png', 900)
 
 
+def v26(g, out):
+    """v2.6 : portes 3D (fermée / qui s'ouvre), enseigne de l'arène de Charleroc, entrée de grotte, présentoir à médailles,
+    Cherche-objet (sonar, tas de terre), décors de combat (scène du concert de Snow + 14 ambiances)."""
+    DLG = "()=>{const d=document.getElementById('dlg');if(d.style.display==='block')d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}"
+    def aller(js, cond, n=40):
+        g.js('()=>{runScript(async()=>{' + js + '})}')
+        for _ in range(n):
+            g.p.clock.run_for(400); g.js(DLG)
+            if g.js('()=>' + cond + '&&!busy'): break
+    g.js('()=>{window.__auto=false;S.clock=11*60;updateEnv();S.party.length=0;for(const[sp,lv]of[["laikamobile",50],["crevettor",45],["frituron",45]]){const m=mkMon(sp,lv);calc(m);m.hp=m.mhp;S.party.push(m)}refreshFollower();Object.assign(F(),{badge1:1,badge2:1,badge3:1,badge4:1,mxp1:1});S.badges=["terril","diamant","perron","citadelle"]}')
+    print('portes 3D :', g.js('()=>[DOORS3D.length,DOORS3D.filter(D=>D.leaves.length===2).length,DOORS3D.filter(D=>D.kind==="grotte").length]'))
+    aller('await goMap(CHARL,14,8,"up")', 'cur===CHARL'); snap(g, out + '/v26_0_arene_charleroc.png', 900)
+    g.js('()=>{const D=DOORS3D.find(D=>D.m===CHARL&&D.key==="14,5");doorSet(D,.75)}'); snap(g, out + '/v26_1_porte_ouverte.png', 200)
+    g.js('()=>{const D=DOORS3D.find(D=>D.m===CHARL&&D.key==="14,5");doorSet(D,0)}')
+    aller('await goMap(CHARL,7,21,"left")', 'cur===CHARL'); snap(g, out + '/v26_2_maison_porte_bois.png', 900)
+    g.js('()=>{const D=DOORS3D.find(D=>D.m===CHARL&&D.key==="5,19");if(D)doorSet(D,.8)}'); snap(g, out + '/v26_3_maison_porte_ouverte.png', 200)
+    aller('await goMap(ROUTE7,19,3,"left")', 'cur===ROUTE7'); snap(g, out + '/v26_4_grotte_entree.png', 900)
+    aller('await goMap(BRUX,JEANNE.x,JEANNE.z+2,"up")', 'cur===BRUX'); snap(g, out + '/v26_5_jeanne.png', 900)
+    # tas de terre + sonar
+    g.js('()=>{S.bag.cherche=1}')
+    aller('const h=HID.find(h=>h.mound&&h.m===TOWN);window.__h=h;await goMap(TOWN,h.x+2,h.z+1,"left")', 'cur===TOWN'); snap(g, out + '/v26_6_tas_de_terre.png', 900)
+    g.js('()=>{FINDT=0;runScript(finderUse)}'); snap(g, out + '/v26_7_sonar.png', 450)
+    g.p.clock.run_for(2500)
+    # présentoir : déblocage
+    g.js('()=>{runScript(async()=>{F().badge5=1;S.badges.push("sapin");await banner("Médaille Sapin obtenue !","Arène de Bastognac · la réserve forestière est ouverte",2600)})}')
+    snap(g, out + '/v26_8_medaille_centre.png', 1300)
+    snap(g, out + '/v26_9_medaille_posee.png', 2600)
+    g.js('()=>document.querySelector("#bcase .ok").click()'); g.p.clock.run_for(600)
+    for _ in range(10):
+        g.p.clock.run_for(300); g.js(DLG)
+        if g.js('()=>!busy'): break
+    # décors de combat : battle de MC Sambre sur la scène du concert de Snow, puis les autres ambiances
+    aller('await goMap(CHARL,25,16,"up")', 'cur===CHARL')
+    g.js('()=>{runScript(async()=>{await battle({music:"rap",trainer:{name:"MC Sambre",key:"mcsambre",smart:.5,prize:0,mons:[mkMon("scorion",11)],win:"…",lose:"…"}})})}')
+    for _ in range(60):
+        g.p.clock.run_for(400); g.js(DLG)
+        if g.js('()=>!!document.querySelector("#bMenu button:not([disabled])")'): break
+    snap(g, out + '/v26_10_decor_scene_snow.png', 300)
+    g.js("()=>{document.getElementById('bhud').style.display='none';document.getElementById('bMenu').style.display='none'}")
+    for k, n in enumerate(['roche', 'eau', 'tenebres', 'vol', 'plante', 'spectre', 'electrik', 'feu', 'club', 'ligue', 'grotte', 'mer', 'ville', 'herbe']):
+        g.js('()=>{decorApply("%s");layoutArena()}' % n); snap(g, out + '/v26_d%02d_%s.png' % (k, n), 500)
+    print('erreurs :', g.js('()=>__errs'), g.console[:5])
+
+
 if __name__ == '__main__':
     sc = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('TEMP', '.')
     os.makedirs(out, exist_ok=True)

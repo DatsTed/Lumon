@@ -18,7 +18,7 @@ function buildCharleroc(){
   bigBuilding(g,m,4,5,5,4,'#fdf6f0','#d8232a',6,'MAISON DES LUMONS','#d8232a','#ffffff');tp(g,SPH,'#f6c80f',m.ox+6,2.95,m.oz+6.5,.35,.35,.35,{emi:'#f6c80f'});
   bigBuilding(g,m,20,5,5,4,'#eef6ff','#3f7fd6',22,'BOUTIQUE LUMI','#3f7fd6','#ffffff');
   const gy=bigBuilding(g,m,10,1,9,5,'#7a5040','#33333a',14,'ARÈNE DE CHARLEROC','#2b2b2b','#f6c80f');
-  for(const s of[-1,1])add(g,new THREE.CylinderGeometry(.25,.25,2.4,10),'#c9c2b0',gy.cx+s*1.2,1.3,gy.fz+.35,{ol:.03});
+  for(const s of[-1,1])add(g,new THREE.CylinderGeometry(.25,.25,2.4,10),'#c9c2b0',gy.cx+s*2.6,1.3,gy.fz+.35,{ol:.03});
   const em=new THREE.Group();em.position.set(gy.cx,gy.top+.6,gy.cz+1);g.add(em);tp(em,CONE,'#3a3a42',0,0,0,.7,1,.7,{th:.04});tp(em,SPH,'#ff8a2c',0,.1,.45,.18,.18,.08,{emi:'#ff7a1a',ol:false});m.anim.push(t=>em.rotation.y=Math.sin(t)*.3);
   house(g,m,3,17,4,3,'#8a4a32','#33363f',5);
   terril(g,m,4,2.5,3.4,5.5);terril(g,m,25,2.5,3.4,6.2);terril(g,m,3,23,2.6,4);terril(g,m,26.5,23.5,2.6,4.4);headframe(g,m,9,18);

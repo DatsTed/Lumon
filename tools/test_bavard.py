@@ -47,7 +47,7 @@ ESPION = r"""()=>{if(window.__esp)return;window.__esp=1;window.__mauvais=[];
   if(shown('pick')){const bk=document.getElementById('pBack');if(bk.style.display!=='none')clk(bk);else clk(document.querySelector('#pList .prow:not(.dis)'));return}
   const d=document.getElementById('dlg');if(d&&d.style.display==='block'){const ch=document.querySelectorAll('#dch > *');
    if(ch.length){const L=[...ch];const q=L.find(e=>/retour|non|plus tard|partir|quitter|rien|au revoir|laisse/i.test(e.textContent));clk(window.__dern?(q||L[L.length-1]):L[0])}else clk(d);return}
-  const bm=document.querySelector('#bMenu button:not([disabled])');if(bm){clk(bm);return}}catch(e){}},120);
+  const bm=document.querySelector('#bMenu button:not([disabled]):not(#aStop)');if(bm){clk(bm);return}}catch(e){}},120);
  const o=new MutationObserver(()=>{const d=document.getElementById('dlg');if(!d)return;const t=d.innerText||'';
   if(/undefined|NaN|\[object|null\b/.test(t)&&!__mauvais.includes(t))__mauvais.push((cur&&cur.id)+' : '+t.slice(0,140))});
  o.observe(document.body,{subtree:true,childList:true,characterData:true})}"""
@@ -77,7 +77,7 @@ def main():
                     # on remet les drapeaux de l'étape (une discussion peut faire avancer l'histoire) et on soigne l'équipe
                     g.js('(f)=>{S.flags=JSON.parse(f);S.party.forEach(m=>{m.hp=m.mhp;m.status=null});refreshNPCs()}', base)
                     g.js(PARLE, [cid] + c)
-                    ok = g.attendre(g.libre(), 200)
+                    ok = g.attendre(g.libre(), 600)  # un combat contre un Spectre avec l'équipe de test (attaques Normal) dure ~6 min simulées
                     if not ok:
                         g.js('()=>{window.__dern=1}'); ok = g.attendre(g.libre(), 60); g.js('()=>{window.__dern=0}')
                     if not ok:

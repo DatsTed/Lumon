@@ -33,6 +33,14 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'2.6',d:'10 décembre 2026',t:'Portes, médailles et trésors cachés',l:[
+  ['🚪','De vraies portes',"Fini les carrés bleus : portes en bois ou vitrées, avec cadre. Elles s'ouvrent quand tu entres (avec le bruit), se referment derrière toi. Entrées de grotte en arche."],
+  ['🏅','Présentoir à médailles',"Carte de dresseur › Médailles : un coffret en velours rouge. Chaque nouvelle médaille tourne au centre puis vient se poser dans son alvéole."],
+  ['📡','Cherche-objet',"Jeanne, chasseuse de trésors (Bruxellia), te le donne après ta 1re médaille. Bouton 📡 : ça bipe près des objets cachés, tas de terre et cachettes."],
+  ['🥫',"Capsules de l'Expo 58","5 capsules temporelles enterrées dans 5 villes, des énigmes de la Taupe sur les routes, et quelques easter eggs (la Frite d'or…)."],
+  ['✨','Multi-XP',"Objet à faire tenir : le Lumon gagne la moitié de l'expérience sans combattre. La Prof te l'envoie après la 3e médaille."],
+  ['🎤','Décors de combat',"Battle sur la scène du concert de Snow à Charleroc, et un décor par arène (terrils, piscine, château hanté, éoliennes…), grotte, mer, ville, Ligue."],
+  ['🪧','Enseignes lisibles',"Le nom de l'Arène de Charleroc n'est plus caché par les piliers."]]},
  {v:'2.5',d:'9 décembre 2026',t:'Légendes, grotte et mer du Nord',l:[
   ['🐉','Trois Lumons légendaires',"Lumeçon (dragon du Doudou), Botrangel (Signal de Botrange) et Wapperzee (le Lange Wapper). Chacun a son sanctuaire et son énigme."],
   ['🕳','Grotte de Han',"Au nord de la Route 7. Galerie noire, braseros du Doudou, Kétosaures qui creusent et le Docteur Ossa."],

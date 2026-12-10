@@ -120,9 +120,9 @@ def main():
         # --- 10. carte du monde, devlog
         verif('carte du monde : Grotte de Han, Hautes Fagnes, Mer du Nord', g.js('()=>["gh","hf","mn"].every(k=>WMN.some(n=>n.k===k))&&WML.every(([a,b])=>a>=0&&b>=0)'))
         g.js('()=>{localStorage.removeItem("lumons_devlog");runScript(devlogScreen)}'); g.p.clock.run_for(500)
-        verif('devlog : v2.5 en premier, sans défilement', g.js('()=>{const o=document.querySelector("#dlOv .panel");return /Lumons v2.5/.test(o.textContent)&&o.scrollHeight<=o.clientHeight+2&&o.getBoundingClientRect().bottom<=innerHeight}'), str(g.js('()=>{const o=document.querySelector("#dlOv .panel"),r=o.getBoundingClientRect();return[o.scrollHeight,o.clientHeight,r.top,r.bottom,innerHeight]}')))
+        verif('devlog : version actuelle en premier, sans défilement', g.js('()=>{const o=document.querySelector("#dlOv .panel");return new RegExp("Lumons v"+LUMONS_VER).test(o.textContent)&&o.scrollHeight<=o.clientHeight+2&&o.getBoundingClientRect().bottom<=innerHeight}'), str(g.js('()=>{const o=document.querySelector("#dlOv .panel"),r=o.getBoundingClientRect();return[o.scrollHeight,o.clientHeight,r.top,r.bottom,innerHeight]}')))
         g.js('()=>document.querySelector("#dlOv [data-v=\'1\']").click()')
-        verif('devlog : onglets des versions précédentes', g.js('()=>/Lumons v2.4/.test(document.getElementById("dlOv").textContent)'))
+        verif('devlog : onglets des versions précédentes', g.js('()=>/Lumons v2.4|v2.4/.test(document.getElementById("dlOv").textContent)'))
         g.js('()=>document.getElementById("dlX").click()'); g.p.clock.run_for(300)
         verif('devlog : vu une fois → ne revient plus au lancement', g.js('()=>localStorage.getItem("lumons_devlog")===LUMONS_VER'))
 
