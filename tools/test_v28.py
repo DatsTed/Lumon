@@ -15,7 +15,7 @@ def main():
     url = 'http://127.0.0.1:%d/index.html' % srv.server_address[1]
     with sync_playwright() as pw:
         b = pw.chromium.launch(); ctx = b.new_context(viewport={'width': 400, 'height': 720}, service_workers='block')
-        g = partie(ctx, url)
+        g = partie(ctx, url); g.js('()=>{F().sac=1}')  # v3.1 : sac déjà reçu (la livraison est testée par test_v31)
         g.js('()=>{window.__auto=false;window.__spy={};for(const n of["koFinal","victoryPose","megaEvolve"]){const f=window[n];window[n]=function(...a){__spy[n]=(__spy[n]||0)+1;return f.apply(this,a)}}}')
         libre = DLG + '&&' + g.libre()
 

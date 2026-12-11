@@ -16,7 +16,7 @@ def main():
     url = 'http://127.0.0.1:%d/index.html' % srv.server_address[1]
     with sync_playwright() as pw:
         b = pw.chromium.launch(); ctx = b.new_context(viewport={'width': 400, 'height': 800}, service_workers='block')
-        g = partie(ctx, url)
+        g = partie(ctx, url); g.js('()=>{F().sac=1}')  # v3.1 : sac déjà reçu (la livraison est testée par test_v31)
         g.js('()=>{window.__auto=false;S.party.length=0;for(const[sp,lv]of[["laikamobile",24],["chicorin",22],["frituron",30],["pralinou",18],["atomax",33],["drachon",15]])S.party.push(mkMon(sp,lv));refreshFollower();F().badge1=1;F().r2scene=1;F().younesMet=1}')
 
         # --- 1. quête sous la mini-carte, toucher = panneau de quêtes

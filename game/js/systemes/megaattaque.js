@@ -165,3 +165,5 @@ const MA_STRIKE={
   const sh=[];for(let k=0;k<16;k++){const s=maGlow(fx,geo(new THREE.OctahedronGeometry(.13)),k%2?'#ffe8f4':'#ffffff',1);s.position.copy(D).setY(1);s.v=new THREE.Vector3(Math.cos(k*.39*PI)*3,1.5+Math.random()*3,Math.sin(k*.39*PI)*3);sh.push(s)}
   spray.forEach(s=>{s.visible=true;s.position.copy(D).setY(.5)});
   await tween(420,k=>{[...sh,...spray].forEach(s=>{s.position.addScaledVector(s.v,.02);s.v.y-=.12;s.rotation.x+=.2;s.material.opacity=1-k})})}};
+// les méga-attaques ont leur propre cinématique (megaCine) : l'effet « simple » ne fait qu'un éclair doré
+if(typeof MOVEFX!=='undefined')for(const id of Object.values(MEGAMV))if(!MOVEFX[id])MOVEFX[id]=async function(ar,dr){try{if(typeof flashScr==='function')flashScr('#ffd84a')}catch(e){}};

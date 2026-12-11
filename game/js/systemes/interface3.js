@@ -33,6 +33,10 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'3.2',d:'12 décembre 2026',t:'Cuir et toile',l:[
+  ['🧵','Une vraie charte graphique',"Tous les menus prennent le style du sac : cuir brun, toile tissée, coutures en pointillé, boutons dorés. Menu, équipe, fiches, Lumidex, options, quêtes, sauvegardes, dialogues et combat."],
+  ['📜','Quête plus discrète',"L'objectif ne reste plus affiché en grand : c'est une petite étiquette « Quête » sous le Menu. Il s'affiche en entier quelques secondes quand il change. Touche l'étiquette pour le journal."],
+  ['🗺️','Nouvelle carte d\'Ardenval',"Carte redessinée sur parchemin : villes en sceaux rouges, routes numérotées, lieux spéciaux avec leur icône, Meuse, Sambre, Ardennes et Mer du Nord. Plus aérée et lisible, et seules les liaisons qui existent vraiment sont tracées."]]},
  {v:'3.1',d:'12 décembre 2026',t:'Méga-attaques et sac à dos',l:[
   ['⚡','Méga-attaques',"Chaque Méga a son attaque signature, 2 fois par combat : Croc d'Éclipse, Trinité Ardente, Floraison Cristal, Coulée d'Acier, Raz-de-Nacre. Avec sa cinématique."],
   ['🎒','Le sac à dos',"Au début, tu n'as qu'une ceinture à Lumisphères. À Charleroc, maman t'envoie son vieux sac à dos par la Lumi-Poste. Tu le portes sur le dos !"],

@@ -14,7 +14,7 @@ def main():
     url = 'http://127.0.0.1:%d/index.html' % srv.server_address[1]
     with sync_playwright() as pw:
         b = pw.chromium.launch(); ctx = b.new_context(viewport={'width': 400, 'height': 800}, service_workers='block')
-        g = partie(ctx, url)
+        g = partie(ctx, url); g.js('()=>{F().sac=1}')  # v3.1 : sac déjà reçu (la livraison est testée par test_v31)
 
         # --- 1. la quête : jamais sous la mini-carte ni sous le bouton Réseau, dépliable au toucher
         g.js('()=>{F().badge1=1;objText=()=>"Retrouve Luciole au sommet du terril de Charleroc avant la tombée de la nuit, puis parle à Dolba sur la Grand-Place";setObj();document.getElementById("minimap").style.display="block"}')

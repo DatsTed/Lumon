@@ -17,7 +17,7 @@ def main():
     url = 'http://127.0.0.1:%d/index.html' % srv.server_address[1]
     with sync_playwright() as pw:
         b = pw.chromium.launch(); ctx = b.new_context(viewport={'width': 400, 'height': 720}, service_workers='block')
-        g = partie(ctx, url)
+        g = partie(ctx, url); g.js('()=>{F().sac=1}')  # v3.1 : sac déjà reçu (la livraison est testée par test_v31)
         g.js('()=>{window.__auto=false;S.party.length=0;for(const[sp,lv,h]of[["laikamobile",90,"speculoos"],["drachon",90,"sirop"],["frituron",90,"sirop"],["atomax",90,"chips"],["chicorin",90,"spa"],["crevettor",90,"speculoos"]]){const m=mkMon(sp,lv);m.held=h;calc(m);m.hp=m.mhp;S.party.push(m)}refreshFollower();Object.assign(F(),{badge1:1,brux:1,bast:1,cote:1,north:1});S.money=1000}')
 
         # --- 1. Lumisphère : bouton blanc devant, couleurs du modèle
