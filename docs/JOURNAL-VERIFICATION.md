@@ -97,6 +97,14 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v2.8.1 (mini-jeux réparés) — 2026-12-11
+
+- **Séquence ADN des fusions impossible** (signalé par Ted) : chaque toucher, et chaque seconde du chrono, remplaçait toute la fenêtre. L'animation d'ouverture rejouait (« la fenêtre s'ouvre et se ferme »), et un bouton remplacé entre l'appui et le relâchement du doigt ne reçoit pas le clic : la base tapée était perdue. Les anciens tests cliquaient instantanément et ne le voyaient pas.
+- **Même défaut ailleurs** : grue du port (chaque seconde), escalier de Bueren (chaque seconde), joute d'échasses et pêche à la crevette (20 fois par seconde : presque aucun toucher ne passait).
+- **Correctif** (`minijeux.js`) : la fenêtre de ces mini-jeux se met à jour sur place (textes, styles, classes), les boutons restent les mêmes ; ligne du chrono à chiffres de largeur fixe ; fenêtres au-dessus des commandes ; bouton de l'ADN qui clignote en rouge sur une erreur (le rouge était effacé aussitôt).
+- **Test** `tools/test_minijeux.py` : touchers lents (appui, le chrono tourne, relâchement) : 10/10 avec le correctif, 2/10 sans (`--sans-correctif`, aucun toucher compté). Tests des chapitres 4, 5, 6, fin, combats, v2.1, v2.2, v2.7 et v2.8 relancés : tout passe.
+- **Non vérifié** : sur un vrai téléphone (toucher réel), même si le test imite l'appui et le relâchement du doigt.
+
 ## v2.8 (Méga-Éclat) — 2026-12-11
 
 - **Meubles dans les murs** (capture de Ted, boutique de Charleroc) : un script parcourt les 33 pièces en vrai rendu 3D et repère tout objet qui dépasse des murs de plus de 4 cm. Corrigés : étagères et comptoir de la boutique, sphères de l'arène, néon des Night White, four de la Cokerie, frigo de la coloc, tableaux du Gala, borne du flipper, rochers collés aux murs des arènes. Restent signalés, sans gêne : des halos de lumière (sprites) et la grotte (pas de vrais murs).

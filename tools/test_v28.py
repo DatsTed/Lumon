@@ -92,7 +92,7 @@ def main():
         # --- 8. devlog
         g.attendre(libre, 60)
         g.js('()=>{localStorage.removeItem("lumons_devlog");runScript(devlogScreen)}'); g.p.clock.run_for(500)
-        verif('devlog : v2.8 en premier, sans défilement', g.js('()=>{const o=document.querySelector("#dlOv .panel");return LUMONS_VER==="2.8"&&/Lumons v2.8/.test(o.textContent)&&/Méga/.test(o.textContent)&&o.scrollHeight<=o.clientHeight+2&&o.getBoundingClientRect().bottom<=innerHeight}'),
+        verif('devlog : v2.8 en premier, sans défilement', g.js('()=>{const o=document.querySelector("#dlOv .panel");return LUMONS_VER.startsWith("2.8")&&new RegExp("Lumons v"+LUMONS_VER.replace(/\./g,"\\."),"").test(o.textContent)&&o.scrollHeight<=o.clientHeight+2&&o.getBoundingClientRect().bottom<=innerHeight}'),
               str(g.js('()=>{const o=document.querySelector("#dlOv .panel"),r=o.getBoundingClientRect();return[o.scrollHeight,o.clientHeight,r.top,r.bottom]}')))
         g.js('()=>document.getElementById("dlX").click()'); g.p.clock.run_for(300)
         err = g.console + g.js('()=>__errs')

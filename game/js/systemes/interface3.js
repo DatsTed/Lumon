@@ -33,6 +33,9 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'2.8.1',d:'11 décembre 2026',t:'Mini-jeux réparés',l:[
+  ['🧬','Séquence ADN des fusions',"La fenêtre ne se ferme et ne se rouvre plus à chaque toucher, et chaque base tapée compte enfin, même avec un doigt lent."],
+  ['🎮','Tous les mini-jeux',"Même correctif pour la grue du port, l'escalier de Bueren, la joute d'échasses et la pêche à la crevette : boutons stables, plus de touchers perdus."]]},
  {v:'2.8',d:'11 décembre 2026',t:'Méga-Éclat',l:[
   ['⚡','Méga-évolutions',"Avec le Bracelet d'Éclat de la Prof, la jauge d'Éclat se charge en combat : Laïkador, Cerbiscuit et les starters finaux méga-évoluent, en grande cinématique. Gare à Dolba à la Ligue…"],
   ['🏞','Un décor par lieu',"22 nouveaux décors de combat : chaque route et chaque ville a le sien, avec la nuit, la pluie et la neige pendant le combat."],

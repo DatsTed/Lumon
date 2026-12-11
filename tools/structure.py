@@ -110,6 +110,7 @@ ROLE = {
  'js/systemes/voyageurs.js': "Voyageurs v2.8 (hors ligne) : Margaux, Idriss et Elsa changent de ville chaque jour et se promènent librement (chemins calculés sur toute la carte), menu duel / journée / échange unique / cadeau d'amitié, chambre de Luciole. Le mode en ligne est rangé dans `archives/en-ligne/`.",
  'js/combat/decors2.js': "Décors de combat v2.8 : un décor par route et par ville (22 : campagne, canal, polders, dunes, Bruxellia, Namuroc…), nuit, pluie et neige pendant le combat.",
  'js/systemes/mega.js': "Méga-Éclat v2.8 : Bracelet d'Éclat, jauge d'Éclat en combat, bouton MÉGA, cinématique, 5 formes Méga (Laïkador, Cerbiscuit, starters finaux), Dolba et les boss méga-évoluent aussi ; retour à la normale après le combat.",
+ 'js/systemes/minijeux.js': "Mini-jeux au doigt v2.8.1 : la fenêtre des mini-jeux (ADN de la fusion, grue, escalier, joute, pêche) se met à jour sur place au lieu d'être reconstruite (plus de touchers perdus ni d'animation d'ouverture qui rejoue), mise en page figée.",
  'js/combat/spectacle.js': "Spectacle de combat v2.8 : K.O. final au ralenti, célébration de victoire sous les confettis, montée de niveau en combat.",
  'js/systemes/jour-nuit.js': "Ciel, heure (journée de 40 min), météo, `updateEnv`.",
  'js/world/carte-monde.js': "Mini-carte et carte du monde (+ téléportation en mode test, `WMTP`).",
