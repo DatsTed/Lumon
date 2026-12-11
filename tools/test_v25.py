@@ -44,23 +44,19 @@ def main():
         g.js('()=>document.getElementById("pBack").click()'); g.p.clock.run_for(300)
         g.js('()=>document.getElementById("pBack").click()'); g.attendre(g.libre(), 20)
 
-        # --- 4. échange avec un dresseur IA : un seul, pour toujours, avec l'animation câble Link
-        g.js('()=>{const R=netR().v.margaux;R.met=1;R.troc=-1;window.__p0=S.party.map(m=>m.sp).join();runScript(()=>voyTalk("margaux"))}'); g.attendre(CHAT, 30)
-        verif('chat IA : nouvelle fenêtre (portrait, couleur du Voyageur)', g.js('()=>{const p=document.querySelector("#iachat .panel");return p.classList.contains("ic")&&!!p.querySelector(".icav")}'))
-        verif('chat IA : bouton « Un échange ? » tant qu\'on n\'a pas échangé', g.js('()=>[...document.querySelectorAll("#iaChips button")].some(b=>/échange/.test(b.textContent))'))
-        g.js('()=>{document.getElementById("iaIn").value="On fait un échange ?";document.getElementById("iaForm").requestSubmit()}'); g.p.clock.run_for(800)
-        verif('chat IA : bouton pour accepter l\'échange', g.js('()=>!!document.querySelector("#iaAct button")'))
-        g.js('()=>document.querySelector("#iaAct button").click()'); g.p.clock.run_for(600)
+        # --- 4. échange avec un Voyageur (v2.8 : menu hors ligne) : un seul, pour toujours, avec l'animation câble Link
+        g.js('''()=>{const R=netR().v.margaux;R.met=1;R.troc=-1;window.__p0=S.party.map(m=>m.sp).join();window.__c=choose;window.__opts=[];window.__tr=0;
+          choose=async(n,t,o)=>{__opts.push(o.join("|"));const i=o.indexOf("⇄ Un échange");if(i>=0&&!__tr){__tr=1;return i}return o.indexOf("Au revoir")};runScript(()=>voyTalk("margaux"))}''')
+        g.attendre(DLG + '&&document.getElementById("pList").offsetParent!==null&&document.querySelectorAll("#pList .prow").length>1', 30)
+        verif('menu du Voyageur : « Un échange » tant qu’on n’a pas échangé', g.js('()=>__opts[0].includes("échange")'), g.js('()=>__opts'))
         g.js('()=>{const r=[...document.querySelectorAll("#pList .prow")];r[1].click()}'); g.p.clock.run_for(700)
-        verif('animation câble Link affichée pendant l\'échange', g.js('()=>document.getElementById("trOv").classList.contains("show")&&document.querySelectorAll("#trOv .gb").length===2'))
+        verif('animation câble Link affichée pendant l’échange', g.js('()=>document.getElementById("trOv").classList.contains("show")&&document.querySelectorAll("#trOv .gb").length===2'))
         g.attendre("!document.getElementById('trOv').classList.contains('show')&&" + DLG, 30)
-        g.attendre(g.libre(), 30)
-        verif('… l\'échange est fait (Drachon parti, nouveau Lumon reçu)', g.js('()=>S.party.map(m=>m.sp).join()!==window.__p0&&!S.party.some(m=>m.sp==="drachon")&&netR().v.margaux.troc!=null'), g.js('()=>S.party.map(m=>m.sp).join()'))
-        g.js('()=>{runScript(()=>voyTalk("margaux"))}'); g.attendre(CHAT, 30)
-        verif('… plus de bouton « Un échange ? » ensuite', g.js('()=>![...document.querySelectorAll("#iaChips button")].some(b=>/échange/.test(b.textContent))'))
-        g.js('()=>{document.getElementById("iaIn").value="Allez, un autre échange ?";document.getElementById("iaForm").requestSubmit()}'); g.p.clock.run_for(800)
-        verif('… et Margaux refuse un 2e échange', g.js('()=>!document.querySelector("#iaAct button")&&/déjà échangé/.test(document.getElementById("iaLog").textContent)'))
-        g.js('()=>document.getElementById("iaX").click()'); g.attendre(g.libre(), 20)
+        g.attendre(DLG + '&&' + g.libre(), 30)
+        verif('… l’échange est fait (Drachon parti, nouveau Lumon reçu)', g.js('()=>S.party.map(m=>m.sp).join()!==window.__p0&&!S.party.some(m=>m.sp==="drachon")&&netR().v.margaux.troc!=null'), g.js('()=>S.party.map(m=>m.sp).join()'))
+        g.js('()=>{__opts.length=0;runScript(()=>voyTalk("margaux"))}'); g.attendre(DLG + '&&' + g.libre(), 30)
+        verif('… plus de « Un échange » ensuite', g.js('()=>__opts.length>0&&!__opts.some(o=>o.includes("échange"))'), g.js('()=>__opts'))
+        g.js('()=>{choose=window.__c}')
 
         # --- 5. Grotte de Han : entrée, lanterne, braseros, Docteur Ossa, fossile
         g.js('()=>{S.party.forEach(m=>{m.lv=100;calc(m);m.hp=m.mhp});window.__auto=true;runScript(async()=>{await goMap(ROUTE7,17,2,"up")})}'); g.attendre(g.libre() + '&&cur===ROUTE7', 30)

@@ -90,4 +90,4 @@ async function flipBorne(){const f=flipS(),N='Jalal';
   if(L.length)await say(N,`${L.length>1?'Ouah, '+L.length+' captures':'Une capture'} ! ${L.join(', ')}.${ss.money?` Et ${ss.money} € pour tes tickets.`:''} Ça, c'est un sourire !`);
   else if(ss.rel)await say(N,`La machine a fait son quota pour aujourd'hui, mon frère : ${FLIP_JOUR} Lumons par jour, pas un de plus. Reviens demain !${ss.money?` Tiens, ${ss.money} € pour tes tickets.`:''}`);
   else await say(N,`Pas de capture cette fois… ${ss.money?`Tiens, ${ss.money} € pour tes tickets. `:''}Faut taper les Lumons plusieurs fois, hein, pas juste les caresser !`)}}
-function buildFlipper(){const m=SMILE;if(!m)return;flipBorne3d(m.group,m.ox+9,1);setSolid(m,9,1);m.signs['9,1']=flipBorne}
+function buildFlipper(){const m=SMILE;if(!m)return;flipBorne3d(m.group,m.ox+9,1.12);setSolid(m,9,1);m.signs['9,1']=flipBorne}

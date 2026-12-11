@@ -51,7 +51,7 @@ function buildLiegenoir(){
   NPC.lambert=npc(m,'lambert',5,2,'down',lambertTalk)}
  // la Cokerie : quatre fours (énigme des vannes) et deux gardes
  {const X=1620,m=COKERIE=room('cokerie',13,11,X,'D','#3a3430',()=>goMap(LIE,4,7,'down'));m.song='keto';
-  m.fours=[];const temps=COKE_T;for(let k=0;k<4;k++){const x=2+k*3,o=new THREE.Group();o.position.set(X+x,0,1);m.group.add(o);box(o,1.6,2,1,0,1,0,'#4a403a',{ol:.03});const fire=box(o,.9,.6,.08,0,.7,.52,'#ff7a1a',{emi:'#ff5a10',ol:false,cast:false});
+  m.fours=[];const temps=COKE_T;for(let k=0;k<4;k++){const x=2+k*3,o=new THREE.Group();o.position.set(X+Math.min(x,10.7),0,1);m.group.add(o);box(o,1.6,2,1,0,1,0,'#4a403a',{ol:.03});const fire=box(o,.9,.6,.08,0,.7,.52,'#ff7a1a',{emi:'#ff5a10',ol:false,cast:false});
    plane(o,.9,.3,0,1.6,.53,labelTex(temps[k]+' °C','#1a1414','#ffb030',256,96,56));const v=add(o,new THREE.TorusGeometry(.18,.05,6,14),'#d8232a',.55,1.1,.55,{ol:false});
    setSolid(m,x,1);m.signs[x+',1']=()=>vanne(k);m.fours.push({fire,v,x})}
   sg(m,6,6,"CONSIGNE DE SÉCURITÉ : pour arrêter la batterie de fours, on coupe TOUJOURS le four le plus FROID en premier, puis le suivant, et ainsi de suite. Le plus chaud en dernier. Sinon : BOUM.",false);

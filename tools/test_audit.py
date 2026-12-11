@@ -46,9 +46,9 @@ AUDIT = r"""([LSP,LIT])=>{const P=[];const pb=(k,t)=>P.push(k+' : '+t);
  const mvFx=typeof MOVEFX!=='undefined'?Object.keys(MV).filter(k=>!MOVEFX[k]):[];if(mvFx.length)pb('attaques sans effet visuel',mvFx.join());
  // Lumidex
  (DEX||[]).forEach(k=>{if(!SP[k])pb('Lumidex : espèce absente',k)});
- Object.keys(SP).filter(k=>!SP[k].gen&&!SP[k].fusion&&!SP[k].pre&&!(DEX||[]).includes(k)&&!(typeof DEX_UNIQ!=='undefined'&&DEX_UNIQ.includes&&DEX_UNIQ.includes(k))).forEach(k=>pb('espèce absente du Lumidex',k));
- Object.keys(SP).filter(k=>!SP[k].fusion&&!SP[k].pre&&!etyOf(k)).forEach(k=>pb('espèce sans étymologie (Lumidex)',k));
- Object.keys(SP).filter(k=>!MODELS[k]&&!(SP[k].G)).forEach(k=>pb('espèce sans modèle 3D',k));
+ Object.keys(SP).filter(k=>!SP[k].gen&&!SP[k].fusion&&!SP[k].pre&&!SP[k].mega&&!(DEX||[]).includes(k)&&!(typeof DEX_UNIQ!=='undefined'&&DEX_UNIQ.includes&&DEX_UNIQ.includes(k))).forEach(k=>pb('espèce absente du Lumidex',k));
+ Object.keys(SP).filter(k=>!SP[k].fusion&&!SP[k].pre&&!SP[k].mega&&!etyOf(k)).forEach(k=>pb('espèce sans étymologie (Lumidex)',k));
+ Object.keys(SP).filter(k=>!MODELS[k]&&!(SP[k].G)&&!SP[k].mega).forEach(k=>pb('espèce sans modèle 3D',k));
  // objets
  for(const [k,o] of Object.entries(ITEMS)){if(!o.n)pb('objet sans nom',k);if(!o.d)pb('objet sans description',k);if(!ICON[k])pb('objet sans icône',k)}
  Object.keys(ITEMS).forEach(k=>{try{pocketOf(k)}catch(e){pb('poche du sac',k)}});

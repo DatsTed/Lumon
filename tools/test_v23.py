@@ -17,9 +17,9 @@ def main():
         g = partie(ctx, url)
 
         # --- 1. la quête : jamais sous la mini-carte ni sous le bouton Réseau, dépliable au toucher
-        g.js('()=>{F().badge1=1;NET.dayT=0;objText=()=>"Retrouve Luciole au sommet du terril de Charleroc avant la tombée de la nuit, puis parle à Dolba sur la Grand-Place";setObj();document.getElementById("minimap").style.display="block"}')
+        g.js('()=>{F().badge1=1;objText=()=>"Retrouve Luciole au sommet du terril de Charleroc avant la tombée de la nuit, puis parle à Dolba sur la Grand-Place";setObj();document.getElementById("minimap").style.display="block"}')
         g.p.clock.run_for(6000)
-        o, mm, nb = g.js(RECT, 'obj'), g.js(RECT, 'minimap'), g.js(RECT, 'netBtn')
+        o, mm, nb = g.js(RECT, 'obj'), g.js(RECT, 'minimap'), [0,0,0,0,'none' if g.js('()=>!document.getElementById("netBtn")') else 'bloc']
         verif('quête (v2.4) : sous la mini-carte, pleine largeur', o[1] >= 100 and o[2] > 380, '%s' % o)
         verif('bouton Réseau ne cache plus la quête', nb[4] == 'none' or nb[0] >= o[2] or nb[1] >= o[3], '%s / %s' % (nb, o))
         verif('texte de la quête sur 2 lignes (pas coupé à 1)', o[3] - o[1] > 34, str(o))

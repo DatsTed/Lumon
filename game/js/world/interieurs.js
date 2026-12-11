@@ -39,14 +39,14 @@ function buildInterieursCharleroc(){
 function buildInterieursFin(){
  NWT=nwRoom('town',()=>goMap(TOWN,18,21,'down'));[ROUTE,ROUTE2,ROUTE3].forEach(ambushDecor);
  SHOP=room('shop',9,7,140,'W','#2a3a5a',()=>goMap(CHARL,22,9,'down'));
- {const m=SHOP,g=m.group;box(g,3,.9,.8,142,.55,2,'#3f7fd6',{ol:.03});box(g,3.2,.1,1,142,1.02,2,'#ffffff',{ol:.02});solidRect(m,1,2,3,1);
-  for(const sx of[145,147]){box(g,1.6,1.8,.5,sx,1,.75,'#8a5a32',{ol:.03});for(let r=0;r<3;r++)for(let b=0;b<4;b++)tp(g,b%2?CYL:BOXG,['#5a2e16','#f6c80f','#ffffff','#c07a3a'][(b+r)%4],sx-.55+b*.37,.5+r*.55,1.05,.13,.18,.13,{th:.015})}
+ {const m=SHOP,g=m.group;box(g,3,.9,.8,142,.55,2,'#3f7fd6',{ol:.03});box(g,3.05,.1,1,142,1.02,2,'#ffffff',{ol:.02});solidRect(m,1,2,3,1);
+  for(const sx of[144.55,146.6]){box(g,1.6,1.8,.5,sx,1,.75,'#8a5a32',{ol:.03});for(let r=0;r<3;r++)for(let b=0;b<4;b++)tp(g,b%2?CYL:BOXG,['#5a2e16','#f6c80f','#ffffff','#c07a3a'][(b+r)%4],sx-.55+b*.37,.5+r*.55,1.05,.13,.18,.13,{th:.015})}
   plane(g,2.4,.5,142,2.1,.42,labelTex('BOUTIQUE LUMI','#3f7fd6','#ffffff'));
   npc(m,'clerk',2,1,'down',shopMenu);for(let x=1;x<=3;x++)m.signs[x+',2']=shopMenu;
   m.signs['5,0']=m.signs['6,0']=m.signs['7,0']="Des pots de Sirop de Liège, des Lumisphères… et une boîte de pralines « réservée au patron ».";}
  GYM=room('gym',11,15,160,'D','#5a4a40',()=>goMap(CHARL,14,6,'down'),T=>{[[2,11],[8,11],[1,8],[3,8],[7,8],[9,8],[2,5],[8,5],[3,3],[7,3],[1,12],[9,12]].forEach(([x,z])=>T[z][x]='r')});
  {const m=GYM,g=m.group;box(g,3,.1,2,165,.15,1.5,'#3a3a42',{ol:.02});for(const x of[3,7]){add(g,new THREE.ConeGeometry(.42,1.2,8),'#3d3833',160+x,.7,12,{ol:.03});setSolid(m,x,12);m.signs[x+',12']="Arène de Charleroc. Maître de Guilde : Ginette. Vainqueurs : … (le nom de Dolba a été rayé.)"}
-  for(const s of[-1,1])tp(g,SPH,'#ff8a2c',165+s*2.5,1.6,-.3,.18,.18,.18,{emi:'#ff7a1a'});
+  for(const s of[-1,1])tp(g,SPH,'#ff8a2c',165+s*2.5,1.6,.58,.18,.18,.18,{emi:'#ff7a1a'});
   const marcel=npc(m,'miner',5,8,'down',async()=>say('Mineur Marcel',F().marcel?"Ginette t'attend au fond. Bonne chance, hein, t'en auras besoin !":"…"));
   m.trainers.push({c:marcel,range:3,flag:'marcel',name:'Mineur Marcel',key:'miner',smart:.35,mons:()=>[mkMon('scorion',8),mkMon('terrilou',8)],intro:"Personne n'approche la Reine des terrils sans passer par moi !",win:"Ouille… T'as la tête dure, toi. Comme un vrai Carolo !",reward:null});
   NPC.ginette=npc(m,'ginette',5,2,'down',ginetteTalk);}

@@ -91,9 +91,9 @@ def main():
 
         # --- 4. décors de combat
         r = g.js('''()=>{const out={};const saved=cur;const T=[["scene",{trainer:{key:"mcsambre"}},CHARL],["roche",{trainer:{key:"ginette"}},GYM],["eau",{},GYMA],["tenebres",{},GYML],["vol",{},GYMN],["plante",{},GYMBA],["spectre",{},GYMG],["electrik",{},GYMC],
-          ["feu",{trainer:{key:"nour"}},MAPS.nw_brux],["club",{},CLUB],["ligue",{},LIGUE],["grotte",{},GROTTE],["mer",{},MER],["ville",{},BRUX],["herbe",{},ROUTE]];
+          ["feu",{trainer:{key:"nour"}},MAPS.nw_brux],["club",{},CLUB],["ligue",{},LIGUE],["grotte",{},GROTTE],["mer",{},MER],["bruxellia",{},BRUX],["campagne",{},ROUTE]];
           for(const[exp,cfg,m]of T){cur=m;out[exp]=decorFor(cfg)}cur=saved;return out}''')
-        verif('décors : choisis d\'après le lieu et l\'adversaire (15 ambiances)', all(k == v for k, v in r.items()), str({k: v for k, v in r.items() if k != v}))
+        verif('décors : choisis d\'après le lieu et l\'adversaire (15 ambiances, v2.8 : un décor par ville et par route)', all(k == v for k, v in r.items()), str({k: v for k, v in r.items() if k != v}))
         r = g.js('()=>{const bad=[];for(const n of Object.keys(DECOB)){try{decorApply(n);if(n!=="herbe"&&(!DECO.groups[n]||!DECO.groups[n].visible))bad.push(n)}catch(e){bad.push(n+":"+e.message)}}decorApply("herbe");return bad}')
         verif('décors : chacun se construit et s\'affiche sans erreur', r == [], str(r))
         verif('décors : retour à la prairie d\'origine', g.js('()=>DECO.cur==="herbe"&&DECO.base.every(o=>o.visible)&&ARENA.ground.material===DECO.groundMat'))

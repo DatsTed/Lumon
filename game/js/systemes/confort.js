@@ -255,7 +255,7 @@ function margauxSpot(){const m=ROUTE,T=m.T;for(let z=38;z>=8;z--)for(let x=1;x<m
 {const vt=voyTalk;voyTalk=async function(k){const f=F();if(k==='margaux'&&!f.voyMet){f.voyMet=1;
   await say('Margaux',"Hé, toi ! Oui, toi, avec ton Lumon tout neuf. Moi c'est Margaux, de Charleroc. Je fais la route jusqu'à la Ligue d'Ardenval.");
   await say('Margaux',"On est trois à voyager comme ça : moi, Idriss le collectionneur et Elsa la photographe. On s'appelle les Voyageurs. On change de ville tous les jours.");
-  await say('Margaux',"Tu nous recroiseras. On parle, on se bat, on échange des Lumons… Quand t'auras ta première médaille, on te montrera le Réseau. En attendant : un petit duel pour voir ce que tu vaux ?")}
+  await say('Margaux',"Tu nous recroiseras. On parle, on se bat, on échange des Lumons… Quand t'auras ta première médaille, tu nous verras dans toutes les villes. En attendant : un petit duel pour voir ce que tu vaux ?")}
   return vt(k)}}
 
 // --- Labo ADN v2 : écran complet, grille des Lumons, arbre à branches dessinées, ADN, fusions possibles, simulateur

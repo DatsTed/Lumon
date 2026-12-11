@@ -8,7 +8,7 @@
 {const pl=pickList;pickList=function(...a){const p=pl.apply(this,a);p.then(()=>{const L=$('pList');if(L)L.classList.remove('tight')});return p}}
 
 // ---------- discussion avec les dresseurs IA : même fonctionnement, nouvelle fenêtre
-{const nc=netChat;netChat=function(o){const p=nc(o);try{const ov=$('iachat'),pn=ov&&ov.querySelector('.panel');if(pn){pn.classList.add('ic');
+if(typeof netChat==='function'){const nc=netChat;netChat=function(o){const p=nc(o);try{const ov=$('iachat'),pn=ov&&ov.querySelector('.panel');if(pn){pn.classList.add('ic');
   const k=Object.keys(VOY).find(k=>String(o.titre||'').startsWith(VOY[k].n)),v=k&&VOY[k],col=(v&&v.col)||'#3ef0ff';pn.style.setProperty('--ac',col);
   let img='';try{if(k&&CH[k])img=`<img src="${svgURI(chibi(CH[k]))}" alt="">`}catch(e){}
   const h=pn.querySelector('h3');if(h){const t=$('iaT'),nt=$('iaNote');const hd=document.createElement('div');hd.className='ichd';
@@ -33,6 +33,12 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'2.8',d:'11 décembre 2026',t:'Méga-Éclat',l:[
+  ['⚡','Méga-évolutions',"Avec le Bracelet d'Éclat de la Prof, la jauge d'Éclat se charge en combat : Laïkador, Cerbiscuit et les starters finaux méga-évoluent, en grande cinématique. Gare à Dolba à la Ligue…"],
+  ['🏞','Un décor par lieu',"22 nouveaux décors de combat : chaque route et chaque ville a le sien, avec la nuit, la pluie et la neige pendant le combat."],
+  ['💥','Du spectacle',"K.O. final au ralenti, célébration de victoire sous les confettis, montée de niveau en combat."],
+  ['🚶','Les Voyageurs se baladent',"Margaux, Idriss et Elsa marchent librement dans les villes. Le mode en ligne est mis de côté pour alléger le jeu."],
+  ['🪑','Intérieurs plus propres',"Les meubles ne rentrent plus dans les murs, et plus jamais de pluie dans les bâtiments (« À l'abri » sur l'horloge)."]]},
  {v:'2.7',d:'11 décembre 2026',t:'Le jeu en cinématiques',l:[
   ['⚡','Le réveil du Fusionneur',"Quand tu donnes la Lumisphère d'Éclat à la Prof : elle l'insère dans la machine, qui tousse, crachote… puis s'éveille dans une colonne de lumière."],
   ['★','Chaque quête a sa scène',"À chaque nouvelle quête, la caméra tourne autour de toi : quête accomplie barrée, nouvelle quête tamponnée. Les objets importants ont leur carte dorée."],

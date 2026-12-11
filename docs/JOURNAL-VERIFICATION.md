@@ -97,6 +97,18 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v2.8 (Méga-Éclat) — 2026-12-11
+
+- **Meubles dans les murs** (capture de Ted, boutique de Charleroc) : un script parcourt les 33 pièces en vrai rendu 3D et repère tout objet qui dépasse des murs de plus de 4 cm. Corrigés : étagères et comptoir de la boutique, sphères de l'arène, néon des Night White, four de la Cokerie, frigo de la coloc, tableaux du Gala, borne du flipper, rochers collés aux murs des arènes. Restent signalés, sans gêne : des halos de lumière (sprites) et la grotte (pas de vrais murs).
+- **Pluie à l'intérieur** (signalé de nouveau) : le test force la drache et entre dans **les 34 intérieurs** : pas de pluie, horloge « À l'abri ». L'horloge affichait « ☂ Il drache » même dedans, ce qui a pu faire croire à de la pluie. Si la pluie revient sur le téléphone : vider le cache de la PWA (ancienne version gardée).
+- **Voyageurs immobiles** : ils étaient placés devant la Maison des Lumons avec 2 cases de balade. Maintenant : un point de départ au hasard, puis des chemins calculés sur toute la ville (ni portes, ni panneaux, ni marches). Test : 13 à 30 cases parcourues en une minute.
+- **Mode en ligne retiré** : `reseau.js` et son test rangés dans `archives/en-ligne/` (avec la marche à suivre pour le remettre) ; Voyageurs gardés hors ligne avec un menu (duel, journée, échange unique, cadeau). Anciens tests adaptés (v2.3, v2.4, v2.5, v2.6).
+- **Méga-évolution** (vrai rendu 3D) : bouton, colonne de lumière, cocon blanc, Méga-Cerbiscuit paré (aura, cristaux, couronne, éclats en orbite), types et stats affichés ; la sauvegarde garde toujours la forme normale. Corrigé en cours de route : teinte trop forte (Lumon tout orange), caméra trop serrée après la transformation.
+- **K.O. final** : la caméra se plaçait derrière ton Lumon qui bouchait la vue ; maintenant plan de côté, à distance selon la taille du Lumon.
+- **Décors** : 22 décors rendus en vrai 3D à midi ; toits en losange remplacés par de vrais toits à deux pans, rocher de Namuroc redimensionné.
+- **Audit** : les formes Méga sont des espèces cachées (pas dans le Lumidex, modèle dérivé) : exclues de l'audit.
+- **Non vérifié** : toucher du bouton MÉGA sur téléphone, sons réels de la transformation, équilibrage de la jauge (environ 3 à 5 tours pour la remplir) et de la puissance des formes Méga, fluidité des décors sur téléphone.
+
 ## v2.7 (le jeu en cinématiques) — 2026-12-11
 
 - **Pluie dans les immeubles** (signalé par Ted) : la pluie suivait la caméra partout et le bruit de drache restait à 60 % à l'intérieur ; le Labo n'était pas compté comme intérieur. Corrigé : en intérieur, ni pluie, ni brume, ni ciel assombri, ni bruit, dès le changement de carte (`inDoorsNow`, qui réutilise `isIndoor` de `nuit.js`).

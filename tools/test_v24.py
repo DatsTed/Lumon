@@ -17,12 +17,12 @@ def main():
     with sync_playwright() as pw:
         b = pw.chromium.launch(); ctx = b.new_context(viewport={'width': 400, 'height': 800}, service_workers='block')
         g = partie(ctx, url)
-        g.js('()=>{window.__auto=false;S.party.length=0;for(const[sp,lv]of[["laikamobile",24],["chicorin",22],["frituron",30],["pralinou",18],["atomax",33],["drachon",15]])S.party.push(mkMon(sp,lv));refreshFollower();F().badge1=1;F().r2scene=1;F().younesMet=1;NET.dayT=0}')
+        g.js('()=>{window.__auto=false;S.party.length=0;for(const[sp,lv]of[["laikamobile",24],["chicorin",22],["frituron",30],["pralinou",18],["atomax",33],["drachon",15]])S.party.push(mkMon(sp,lv));refreshFollower();F().badge1=1;F().r2scene=1;F().younesMet=1}')
 
         # --- 1. quête sous la mini-carte, toucher = panneau de quêtes
         g.js('()=>{objText=()=>"Défie l\'arène de Charleroc (type Roche) : Dolba t\'attend au fond de la salle, derrière les rochers";setObj();document.getElementById("minimap").style.display="block"}')
         g.p.clock.run_for(5000)
-        o, mm, nb = g.js(RECT, 'obj'), g.js(RECT, 'minimap'), g.js(RECT, 'netBtn')
+        o, mm, nb = g.js(RECT, 'obj'), g.js(RECT, 'minimap'), [0,0,0,0,'none' if g.js('()=>!document.getElementById("netBtn")') else 'bloc']
         verif('quête sous la mini-carte (plus rien ne la cache)', o[1] >= mm[3] + 2 and o[2] > 380, '%s / %s' % (o, mm))
         verif('bouton Réseau en bas à droite, loin de la quête', nb[4] == 'none' or (nb[1] > 500 and nb[2] > 370), str(nb))
         g.js('()=>document.getElementById("obj").click()'); g.p.clock.run_for(400)

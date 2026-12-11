@@ -88,7 +88,7 @@ function buildRanch(){
  {const X=1830,m=COLOC=room('coloc',9,7,X,'W','#d8d0e0',()=>goMap(ROUTE3,12,8,'down')),g=m.group;m.song='hope';
   box(g,1.4,.45,2.2,X+1.5,.25,2.5,'#3a4a8a',{ol:.03});box(g,1.4,.2,.5,X+1.5,.55,1.6,'#f0f0f0',{ol:.02});solidRect(m,1,2,2,2);m.signs['1,2']=m.signs['2,2']=m.signs['1,3']=m.signs['2,3']=colocLit;
   add(g,new THREE.CylinderGeometry(.5,.45,.25,14),'#a04a2a',X+6.5,.18,4,{ol:.02});setSolid(m,6,4);m.signs['6,4']=colocPanier;
-  box(g,.8,1.7,.7,X+7.5,.85,1,'#e8e8ee',{ol:.03});box(g,.05,.5,.05,X+7.15,1.1,1.37,'#9aa0b8',{ol:false});setSolid(m,7,1);m.signs['7,1']=colocFrigo;
+  box(g,.8,1.7,.7,X+7.1,.85,1,'#e8e8ee',{ol:.03});box(g,.05,.5,.05,X+6.75,1.1,1.37,'#9aa0b8',{ol:false});setSolid(m,7,1);m.signs['7,1']=colocFrigo;
   pcTerminal(g,X+5,1);setSolid(m,5,1);m.signs['5,1']=pcMenu;plane(g,1.4,.8,X+3.5,1.7,.46,labelTex('ROLLS-ROYCE','#141416','#f6c80f',512,256,70))}
  // Route 3 : la porte de l'appart (devant le garage) ; la discussion du jour avec Alex
  ROUTE3.doors['12,7']=async()=>{if(S.bag.clescoloc)return goMap(COLOC,4,5,'up');await say('',"Une petite porte à côté du garage : « Appartement — privé ». Un paillasson : « Wagner Living ». C'est fermé à clé.")};

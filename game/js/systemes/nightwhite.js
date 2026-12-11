@@ -49,7 +49,7 @@ function nwShopMenu(k){const c=NWSHOP[k];return async()=>{const N=c.boss?c.cash+
   if(i<0)break;const x=ks[i];S.money-=pr(x);if(x==='pochette'){hide('pick');await nwPack(pr(x));continue}give(x);sfx(1568,.05,'square',.08)}
  await say(N,k==='jf'&&F().hired?"À plus, collègue ! Et ramène pas Laïka derrière le comptoir.":"Merci et bonne route ! Garde ton ticket, hein.")}}
 function nwRoom(k,exitFn){const c=NWSHOP[k],X=c.ox,m=room('nw_'+k,11,8,X,'N','#0e0e12',exitFn),g=m.group;m.nw=k;m.song='lift';
- box(g,9.8,.035,.04,X+5,2.62,.44,'#c8c8d0',{emi:'#6a6a74',cast:false});plane(g,2.6,.8,X+5.6,2.0,.46,nwLogo());
+ box(g,8.9,.035,.04,X+5,2.62,.44,'#c8c8d0',{emi:'#6a6a74',cast:false});plane(g,2.6,.8,X+5.6,2.0,.46,nwLogo());
  // tapis Night White à l'entrée (noir, liseré blanc, logo) et paillasson noir à la porte
  box(g,2.36,.03,.86,X+5,.115,5.6,'#f2f2f6',{cast:false,ol:false});{const tp0=plane(g,2.26,.76,X+5,.134,5.6,nwLogo());tp0.rotation.x=-PI/2}
  box(g,.98,.05,.76,X+5,.15,7,'#111116',{cast:false,ol:false});

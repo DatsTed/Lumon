@@ -99,7 +99,7 @@ def main():
 
         # --- 7. devlog
         g.js('()=>{localStorage.removeItem("lumons_devlog");runScript(devlogScreen)}'); g.p.clock.run_for(500)
-        verif('devlog : v2.7 en premier, sans défilement', g.js('()=>{const o=document.querySelector("#dlOv .panel");return LUMONS_VER==="2.7"&&/Lumons v2.7/.test(o.textContent)&&/Fusionneur/.test(o.textContent)&&o.scrollHeight<=o.clientHeight+2&&o.getBoundingClientRect().bottom<=innerHeight}'),
+        verif('devlog : dernière version en premier, sans défilement', g.js('()=>{const o=document.querySelector("#dlOv .panel");return new RegExp("Lumons v"+LUMONS_VER).test(o.textContent)&&o.scrollHeight<=o.clientHeight+2&&o.getBoundingClientRect().bottom<=innerHeight}'),
               str(g.js('()=>{const o=document.querySelector("#dlOv .panel"),r=o.getBoundingClientRect();return[o.scrollHeight,o.clientHeight,r.top,r.bottom,o.textContent.slice(0,200)]}')))
         g.js('()=>document.getElementById("dlX").click()'); g.p.clock.run_for(300)
         err = g.console + g.js('()=>__errs')

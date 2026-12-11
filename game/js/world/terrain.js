@@ -31,7 +31,7 @@ function terrain(m,T){const H=T.length,W=T[0].length,g=m.group,ox=m.ox,oz=m.oz;m
   col.offsetHSL(0,0,(hsh(x,z)-.5)*.05);const key=(t==='~'||t==='=')?'none':(GTEX[t]||'grass');(groups[key]=groups[key]||[]).push([ox+x,y,oz+z,col.clone()]);
   if('T~LrF'.includes(t))setSolid(m,x,z);
   if(t==='L'){add(g,new THREE.BoxGeometry(1.02,.26,.3),'#6a9a40',ox+x,.2,oz+z+.36,{ol:.02});add(g,new THREE.BoxGeometry(1.02,.06,.12),'#9a7a50',ox+x,.06,oz+z+.5,{cast:false})}
-  if(t==='r'){const s=.32+((x*5+z*3)%3)*.06;tp(g,DOD,(x+z)%2?'#8a8580':'#7a7570',ox+x,.1+s*.7,oz+z,s*1.25,s,s*1.15,{r:[x,z,0],th:.03})}
+  if(t==='r'){const s=.32+((x*5+z*3)%3)*.06;const dx=m.room?(x<=1?.22:x>=W-2?-.22:0):0;tp(g,DOD,(x+z)%2?'#8a8580':'#7a7570',ox+x+dx,.1+s*.7,oz+z,s*(m.room&&dx?1.05:1.25),s,s*1.15,{r:[x,z,0],th:.03})}
   if(t==='F'){box(g,.1,.55,.1,ox+x,.37,oz+z,'#f0f0f0',{ol:.015});box(g,1,.07,.05,ox+x,.5,oz+z,'#f0f0f0')}}
  for(const key in groups){const L=groups[key],mt=new THREE.MeshToonMaterial({gradientMap:GRAD});if(key!=='none')mt.map=groundTex(key);const im=new THREE.InstancedMesh(TILEG,mt,L.length);im.receiveShadow=true;
   L.forEach(([x,y,z,c],k)=>{dm.position.set(x,y,z);dm.rotation.y=key==='grass'?((x*7+z*3)%4)*PI/2:0;dm.updateMatrix();im.setMatrixAt(k,dm.matrix);im.setColorAt(k,c)});dm.rotation.y=0;im.instanceColor.needsUpdate=true;g.add(im)}

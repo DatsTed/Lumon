@@ -76,7 +76,7 @@ function buildFlandre(){
  {const X=2670,m=GALA=room('gala',13,13,X,'W','#2a2a30',()=>goMap(GAND,6,24,'down'));m.song='lift';
   box(m.group,4,.9,.8,X+6,.45,3,'#c9a14a',{ol:.03});for(const x of[5,6,7])setSolid(m,x,3);plane(m.group,4.4,.7,X+6,2.4,.46,labelTex('GALA DE LA LIGUE','#1a1a1e','#c9a14a',768,128,56));
   for(const[x,z]of[[2,6],[10,6],[3,9],[9,9]]){add(m.group,new THREE.CylinderGeometry(.45,.45,.75,12),'#f4f0e8',X+x,.4,z,{ol:.02});setSolid(m,x,z)}
-  m.tableaux=[];for(const[k,x]of[[0,1],[1,4],[2,8],[3,11]]){box(m.group,1.2,1,.08,X+x,1.6,.5,'#c9a14a',{ol:.02});box(m.group,1,.8,.09,X+x,1.6,.5,['#3a5a3a','#5a3a3a','#3a3a5a','#5a5a3a'][k],{ol:false});m.signs[x+',0']=()=>tableau(k)}
+  m.tableaux=[];for(const[k,x]of[[0,1],[1,4],[2,8],[3,11]]){const tx=X+Math.min(Math.max(x,1.12),10.88);box(m.group,1.2,1,.08,tx,1.6,.5,'#c9a14a',{ol:.02});box(m.group,1,.8,.09,tx,1.6,.5,['#3a5a3a','#5a3a3a','#3a3a5a','#5a5a3a'][k],{ol:false});m.signs[x+',0']=()=>tableau(k)}
   NPC.president=npc(m,'president',6,2,'down',presidentGala);for(const x of[5,6,7])m.signs[x+',3']=presidentGala;
   const bg=npc(m,'brutus',11,4,'left',async()=>F().brutus?say('Brutus, garde du corps',"…"):say('Brutus, garde du corps',"Circulez. Le Président ne signe pas d'autographes."));NPC.brutus=bg;
   wand(npc(m,'alias',3,7,'right',async()=>say('Alias, avocat',"Toi ici ? Moi, je suis invité. Je suis toujours invité. Les avocats sont comme les mouettes : là où il y a à manger.")));

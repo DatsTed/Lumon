@@ -215,6 +215,52 @@ def v21(g, out):
     g.js('()=>{const b=document.getElementById("abAuto");b.click()}'); g.p.clock.run_for(300); snap(g, out + '/v21_auto.png', 200)
 
 
+
+def v28deco(g, out):
+    """v2.8 : tous les décors de combat (un par route, ville, intérieur)."""
+    g.js('()=>{S.clock=12*60;window.__dw=dayWeather;dayWeather=()=>"clair";updateEnv();S.party[0].lv=30;calc(S.party[0]);S.party[0].hp=S.party[0].mhp;window.__auto=false;OPT.bauto=0;runScript(async()=>{await battle({wild:mkMon("pigeolet",4)})})}')
+    for _ in range(40):
+        g.p.clock.run_for(500)
+        if g.js('()=>!!document.getElementById("a2")'): break
+        g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+    noms = g.js('()=>["campagne","chaussee","garage","canal","industrie","vallee","neige","polder","dunes","fagne","ferme","ixellette","charleroc","bruxellia","jourdanfritte","port","liegenoir","namuroc","bastognac","gandoux","salle","gala"]')
+    for n in noms:
+        g.js('(n)=>{decorApply(n);B.camP=new V(300,3.6,9.5);B.camLk=new V(300,1.6,-4);document.getElementById("bMenu").style.display="none"}', n); snap(g, out + '/v28d_%s.png' % n, 900)
+    g.js('()=>{S.clock=23*60;dayWeather=()=>"drache";updateEnv();decorApply("campagne")}'); snap(g, out + '/v28d_nuit_pluie.png', 900)
+
+
+def v28mega(g, out):
+    """v2.8 : méga-évolution (cinématique image par image), K.O. final, victoire."""
+    g.js('()=>{S.clock=12*60;dayWeather=()=>"clair";updateEnv();S.party.length=0;const m=mkMon("cerbiscuit",40);S.party.push(m);S.bag.braceletEclat=1;window.__auto=false;OPT.bauto=0;const f=mkMon("pigeolet",30);f.spd=1;runScript(async()=>{await goMap(ROUTE,12,30,"up");await battle({wild:f})})}')
+    for _ in range(40):
+        g.p.clock.run_for(500)
+        if g.js('()=>!!document.getElementById("a1")&&document.getElementById("a1").offsetParent!==null'): break
+        g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+    g.js('()=>megaGain(100)'); snap(g, out + '/v28m_00_bouton.png', 300)
+    g.js('()=>document.getElementById("megaBtn").click()')
+    for i in range(1, 22):
+        g.p.clock.run_for(350)
+        g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block"&&window.__k++%3===2)d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}') if False else None
+        snap(g, out + '/v28m_%02d.png' % i)
+        g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+    g.js('()=>document.getElementById("a4").click()')
+    for _ in range(30):
+        g.p.clock.run_for(400); g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+        if g.js('()=>!B&&!busy'): break
+    g.js('()=>{window.__ko=0;const kf=koFinal;koFinal=async function(r){window.__ko=1;return kf(r)};const vp=victoryPose;victoryPose=async function(r){window.__ko=2;return vp(r)};S.party[0].lv=80;calc(S.party[0]);S.party[0].hp=S.party[0].mhp;OPT.bauto=1;OPT.bspd=1;runScript(async()=>{await battle({trainer:{name:"Rival Dolba",key:"nils",smart:.6,prize:300,mons:[mkMon("hautfourno",50)],win:"…",lose:"HA"}})})}')
+    n = 0; vu_m = 0
+    for _ in range(40):
+        g.p.clock.run_for(250)
+        if g.js('()=>!!B'): break
+    for _ in range(400):
+        g.p.clock.run_for(250)
+        st = g.js('()=>[window.__ko,!!B,B&&B.fMega?1:0,document.getElementById("megaOv").style.display]')
+        if st[3] == 'flex' and vu_m < 3: snap(g, out + '/v28m_dolba_%d.png' % vu_m); vu_m += 1
+        if st[0] >= 1 and n < 8: snap(g, out + '/v28m_ko_%d.png' % n); n += 1
+        if not st[1]: break
+        g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+
+
 GAL22 = r"""(sel)=>{if(B.pm)B.pm.g.visible=false;if(B.fm)B.fm.g.visible=false;document.getElementById('bhud').style.display='none';const grp=new THREE.Group();ARENA.group.add(grp);window.__grp=grp;
   sel.forEach((sp,i)=>{const r=monModel(sp);const row=Math.floor(i/4),col=i%4;r.g.position.set(297.4+col*1.75,.12,-1.6+row*1.75);r.g.rotation.y=.4;grp.add(r.g);
    const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex(SP[sp].n,'#0e0e12','#ffffff',512,128,64),depthTest:false}));lb.scale.set(1.3,.32,1);lb.position.set(r.g.position.x,1.9,r.g.position.z);grp.add(lb)});
