@@ -261,6 +261,26 @@ def v28mega(g, out):
         g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
 
 
+def v30(g, out):
+    """v3.0 : écran VS avant Ginette, « SUPER EFFICACE ! », tension à PV bas."""
+    D = "()=>{const d=document.getElementById('dlg');if(d.style.display==='block')d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}"
+    g.js('()=>{S.clock=12*60;dayWeather=()=>"clair";updateEnv();S.name="Ted";S.party.length=0;const m=mkMon("chicorin",14);S.party.push(m);window.__auto=false;OPT.bauto=0;runScript(async()=>{await goMap(GYM,5,9,"up");await battle({trainer:{name:"Ginette",key:"ginette",smart:.5,prize:100,mons:[mkMon("scorion",9)],win:"…",lose:"…"}})})}')
+    import time
+    for k, ms in enumerate([150, 300, 500, 900]):
+        g.p.clock.run_for(ms); time.sleep(.4); snap(g, out + '/v30_vs_%d.png' % k)
+    for _ in range(60):
+        g.p.clock.run_for(400); g.js(D)
+        if g.js('()=>!!document.getElementById("a1")&&document.getElementById("a1").offsetParent!==null'): break
+    g.js('()=>{hitNum(B.fm,"-24","#ffd84a")}')
+    for k in range(3):
+        g.p.clock.run_for(100); g.js('()=>document.getAnimations().forEach(a=>{if(a.effect&&a.effect.target&&a.effect.target.closest&&a.effect.target.closest("#epHit"))a.currentTime=350})'); time.sleep(.25); snap(g, out + '/v30_hit_%d.png' % k)
+    g.js('()=>{B.me.hp=Math.max(1,Math.round(B.me.mhp*.15));hud()}')
+    snap(g, out + '/v30_low.png', 600)
+    g.js('()=>{lienLaika(B.me)}')
+    for k in range(3):
+        g.p.clock.run_for(250); time.sleep(.25); snap(g, out + '/v30_lien_%d.png' % k)
+
+
 GAL22 = r"""(sel)=>{if(B.pm)B.pm.g.visible=false;if(B.fm)B.fm.g.visible=false;document.getElementById('bhud').style.display='none';const grp=new THREE.Group();ARENA.group.add(grp);window.__grp=grp;
   sel.forEach((sp,i)=>{const r=monModel(sp);const row=Math.floor(i/4),col=i%4;r.g.position.set(297.4+col*1.75,.12,-1.6+row*1.75);r.g.rotation.y=.4;grp.add(r.g);
    const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex(SP[sp].n,'#0e0e12','#ffffff',512,128,64),depthTest:false}));lb.scale.set(1.3,.32,1);lb.position.set(r.g.position.x,1.9,r.g.position.z);grp.add(lb)});

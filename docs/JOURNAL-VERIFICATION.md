@@ -97,6 +97,15 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v3.0 (L'Éclat ultime) — nuit du 11 au 12 décembre 2026
+
+- **Chasse aux bugs** : toute la batterie (25 tests, dont le bot bavard qui parle à tous les PNJ et lit tous les panneaux) relancée avant et après la v3.0. Deux échecs du chapitre 7 (Directrice, Prismalis) venaient de la charge de la machine (rendus 3D en parallèle) : le test repasse 35/35 seul. `test_v21` plantait sur le numéro de version « 2.8.1 » : corrigé.
+- **Écran titre** : le monde 3D n'avait jamais été visible derrière le titre (fond opaque, puis une règle CSS `!important` d'une ancienne version) ; il suivait aussi l'heure réelle (nuit noire à 3 h du matin) et la météo du jour 0 (drache). Maintenant : fin d'après-midi dorée, beau temps, caméra de cinéma qui survole Ixellette ; l'heure et la météo réelles reviennent dès qu'on joue. Le logo avait un « n » fantôme (dégradé sur des lettres animées) : corrigé.
+- **Écran VS** : vérifié en vrai 3D (Ginette, « Maîtresse d'arène · Roche », ton nom, tes médailles) ; pas d'écran VS pour un dresseur ordinaire.
+- **Le Lien de Laïka** : la logique est vérifiée (coup fatal → 1 PV, une seule fois par combat) ; le test avait d'abord trois défauts (adversaire qui ne frappait pas, attente terminée avant le combat, hasard non remplacé), corrigés.
+- **Tests** : `tools/test_v30.py` 17/17 ; captures en vrai 3D de l'écran titre (`tools/titre3d.py`), de l'écran VS et de la tension à PV bas.
+- **Non vérifié** : battements de cœur et sons du VS (vrais haut-parleurs), lisibilité de l'écran VS sur un vrai téléphone, fréquence du Lien (30 à 60 %) sur une longue partie. Les animations CSS (bannière « SUPER EFFICACE ! », cœur du Lien) ne s'animent pas dans le navigateur de capture : vérifiées par le test (affichage, texte), pas en image.
+
 ## v2.8.1 (mini-jeux réparés) — 2026-12-11
 
 - **Séquence ADN des fusions impossible** (signalé par Ted) : chaque toucher, et chaque seconde du chrono, remplaçait toute la fenêtre. L'animation d'ouverture rejouait (« la fenêtre s'ouvre et se ferme »), et un bouton remplacé entre l'appui et le relâchement du doigt ne reçoit pas le clic : la base tapée était perdue. Les anciens tests cliquaient instantanément et ne le voyaient pas.

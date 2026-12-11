@@ -33,6 +33,12 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'3.0',d:'12 décembre 2026',t:"L'Éclat ultime",l:[
+  ['🎬','Nouvel écran titre',"Le monde en 3D derrière, survolé à la caméra de cinéma, logo doré qui brille et éclats d'Éclat qui montent."],
+  ['⚡','Écran VS',"Avant chaque grand duel (arènes, Dolba, boss, Conseil des Quatre, Champion) : toi et ton adversaire face à face, éclair et « VS » qui claque."],
+  ['💥','Gros coups',"« SUPER EFFICACE ! » et « COUP CRITIQUE ! » en grand, avec zoom et secousse. Sous 25 % de PV : écran rouge et battements de cœur."],
+  ['♥','Le Lien de Laïka',"Une fois par combat, Laïka peut tenir bon à 1 PV pour toi au lieu de tomber K.O."],
+  ['🧹','Chasse aux bugs',"Toute la batterie de tests relancée (tous les PNJ, tous les chapitres, la fin) avant la nouvelle partie."]]},
  {v:'2.8.1',d:'11 décembre 2026',t:'Mini-jeux réparés',l:[
   ['🧬','Séquence ADN des fusions',"La fenêtre ne se ferme et ne se rouvre plus à chaque toucher, et chaque base tapée compte enfin, même avec un doigt lent."],
   ['🎮','Tous les mini-jeux',"Même correctif pour la grue du port, l'escalier de Bueren, la joute d'échasses et la pêche à la crevette : boutons stables, plus de touchers perdus."]]},

@@ -17,7 +17,7 @@ def main():
         b = pw.chromium.launch(); ctx = b.new_context(viewport={'width': 400, 'height': 800}, service_workers='block')
         g = partie(ctx, url)
         g.js(ESPION)
-        verif('version 2.1 ou plus', float(g.js('()=>LUMONS_VER')) >= 2.1)
+        verif('version 2.1 ou plus', tuple(int(x) for x in g.js('()=>LUMONS_VER').split('.')) >= (2, 1))
 
         # --- 1. combat auto ×3 : personne ne touche à rien, le combat se joue tout seul
         g.js(SOIN)
