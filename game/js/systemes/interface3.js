@@ -33,6 +33,10 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'3.0.1',d:'12 décembre 2026',t:'Sac et fiches',l:[
+  ['🎒','Le Sac répond de nouveau',"La carte dorée « Objet important » (le Bracelet d'Éclat…) restait invisible au milieu de l'écran et avalait les touchers : Sac, Lumons et Lumidex ne s'ouvraient plus. Réparé."],
+  ['📈','Évolutions sur les fiches',"La fiche d'un Lumon montre toute sa lignée avec les niveaux (Laïkamobile → N.16 Laïkador → N.36 …) et combien de niveaux il lui reste. Le Lumidex aussi."],
+  ['⚡','Méga indiquée',"Les Lumons qui peuvent méga-évoluer portent la mention ⚡ Méga."]]},
  {v:'3.0',d:'12 décembre 2026',t:"L'Éclat ultime",l:[
   ['🎬','Nouvel écran titre',"Le monde en 3D derrière, survolé à la caméra de cinéma, logo doré qui brille et éclats d'Éclat qui montent."],
   ['⚡','Écran VS',"Avant chaque grand duel (arènes, Dolba, boss, Conseil des Quatre, Champion) : toi et ton adversaire face à face, éclair et « VS » qui claque."],

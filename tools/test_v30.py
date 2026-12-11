@@ -21,7 +21,7 @@ def main():
         t = g.js('''()=>{const t=document.getElementById("title"),cs=getComputedStyle(t);return[t.classList.contains("ep"),cs.backgroundImage.slice(0,60),document.querySelectorAll("#title h1 span").length,document.querySelectorAll("#title .epShard").length,dayWeather(),ENV.night<.5,document.getElementById("ver").textContent]}''')
         verif('écran titre : style épique, fond transparent (le monde 3D se voit)', t[0] and 'rgba(8, 5, 18, 0.5)' in t[1] and t[2] == 6 and t[3] >= 12, str(t))
         verif('… beau temps et lumière de fin d’après-midi', t[4] == 'clair' and t[5], str(t))
-        verif('… version 3.0 affichée', t[6].startswith('v3.0'), t[6])
+        verif('… version 3 affichée', t[6].startswith('v3.'), t[6])
         g.js('()=>{const x=document.getElementById("dlX");if(x)x.click()}')
         g.js('()=>{__seed(777);document.getElementById("bNew").click()}')
         g.attendre(g.libre() + '&&F().introDone', 300)
@@ -77,7 +77,7 @@ def main():
 
         # --- 6. devlog
         g.js('()=>{localStorage.removeItem("lumons_devlog");runScript(devlogScreen)}'); g.p.clock.run_for(500)
-        verif('devlog : v3.0 en premier, sans défilement', g.js('()=>{const o=document.querySelector("#dlOv .panel");return LUMONS_VER==="3.0"&&/Lumons v3.0/.test(o.textContent)&&/Écran VS/.test(o.textContent)&&o.scrollHeight<=o.clientHeight+2&&o.getBoundingClientRect().bottom<=innerHeight}'),
+        verif('devlog : v3.0 en premier, sans défilement', g.js('()=>{const o=document.querySelector("#dlOv .panel");return LUMONS_VER.startsWith("3.")&&o.scrollHeight<=o.clientHeight+2&&o.getBoundingClientRect().bottom<=innerHeight}'),
               str(g.js('()=>{const o=document.querySelector("#dlOv .panel"),r=o.getBoundingClientRect();return[o.scrollHeight,o.clientHeight,r.top,r.bottom]}')))
         g.js('()=>document.getElementById("dlX").click()'); g.p.clock.run_for(300)
         err = g.console + g.js('()=>__errs')

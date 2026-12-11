@@ -111,6 +111,7 @@ ROLE = {
  'js/combat/decors2.js': "Décors de combat v2.8 : un décor par route et par ville (22 : campagne, canal, polders, dunes, Bruxellia, Namuroc…), nuit, pluie et neige pendant le combat.",
  'js/systemes/mega.js': "Méga-Éclat v2.8 : Bracelet d'Éclat, jauge d'Éclat en combat, bouton MÉGA, cinématique, 5 formes Méga (Laïkador, Cerbiscuit, starters finaux), Dolba et les boss méga-évoluent aussi ; retour à la normale après le combat.",
  'js/systemes/epique.js': "L'Éclat ultime v3.0 : écran titre épique (monde 3D derrière, logo animé, éclats), écran VS avant les grands duels, « SUPER EFFICACE ! » / « COUP CRITIQUE ! » en grand avec zoom, tension sous 25 % de PV (bord rouge, battements de cœur), le Lien de Laïka (tient bon à 1 PV une fois par combat).",
+ 'js/systemes/fiches.js': "v3.0.1 : chaîne d'évolution avec les niveaux sur la fiche du Lumon et dans le Lumidex (⚡ Méga), et correctif de la carte « Objet important » invisible qui bloquait les touchers (Sac).",
  'js/systemes/minijeux.js': "Mini-jeux au doigt v2.8.1 : la fenêtre des mini-jeux (ADN de la fusion, grue, escalier, joute, pêche) se met à jour sur place au lieu d'être reconstruite (plus de touchers perdus ni d'animation d'ouverture qui rejoue), mise en page figée.",
  'js/combat/spectacle.js': "Spectacle de combat v2.8 : K.O. final au ralenti, célébration de victoire sous les confettis, montée de niveau en combat.",
  'js/systemes/jour-nuit.js': "Ciel, heure (journée de 40 min), météo, `updateEnv`.",

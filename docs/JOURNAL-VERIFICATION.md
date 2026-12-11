@@ -97,6 +97,12 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v3.0.1 (Sac et fiches) — 12 décembre 2026
+
+- **Sac inaccessible** (signalé par Ted) : impossible à reproduire par le code (`bagScreen` s'ouvre), reproduit au vrai toucher : après la carte « Objet important », un clic sur la tuile Sac tombait sur la carte invisible (`elementFromPoint` → `#kcard`). Lumons et Lumidex étaient bloqués aussi. Après correctif : toutes les tuiles libres, le vrai toucher ouvre le sac (400×720 et 360×640). Aucune autre surcouche invisible du même genre trouvée dans le CSS.
+- **Fiches** : lignée et niveaux vérifiés sur Laïkamobile N.12 et Cerbiscuit ; tout tient sans défilement aux deux tailles (capture).
+- **Non vérifié** : sur ton téléphone réel (le correctif vise exactement ce cas, mais je ne l'ai pas touché avec un doigt).
+
 ## v3.0 (L'Éclat ultime) — nuit du 11 au 12 décembre 2026
 
 - **Chasse aux bugs** : toute la batterie (25 tests, dont le bot bavard qui parle à tous les PNJ et lit tous les panneaux) relancée avant et après la v3.0. Deux échecs du chapitre 7 (Directrice, Prismalis) venaient de la charge de la machine (rendus 3D en parallèle) : le test repasse 35/35 seul. `test_v21` plantait sur le numéro de version « 2.8.1 » : corrigé.
