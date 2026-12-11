@@ -1,7 +1,7 @@
 """Captures en VRAI rendu 3D (Three.js depuis le CDN, WebGL logiciel SwiftShader).
 Usage : python tools/vrai3d.py <scenario> [dossier_sortie]
 Scénarios : duo (combat 2 contre 2), interieur (maison la nuit), fusions (galerie de fusions), attaques (une capture par technique), liege (Liègenoir), ranch (Ranch du Pays de Herve), flipper (flipper du Smile and Eat), tour (toutes les villes et routes), ch67 (chapitres 6 et 7), couveuses, fin (chapitres 8 à 10)."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.stdout.reconfigure(encoding='utf-8')
+import time, os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.stdout.reconfigure(encoding='utf-8')
 import test as T
 from playwright.sync_api import sync_playwright
 
@@ -519,6 +519,39 @@ def v27(g, out):
     moment('g', 'await banner("Barrière ouverte !","test",2000)', [700, 1300])
     g.js('()=>{gotoMap(GAND,21,7,"up");refreshNPCs()}'); g.p.clock.run_for(800)
     moment('r', 'await banner("Le retable est complet !","test",2600)', [1500, 1600])
+
+
+
+def v31ma(g, out, especes=None):
+    """v3.1 : méga-attaques, image par image (une cinématique par Méga)."""
+    DLG = '()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}'
+    MENU = '()=>!!document.getElementById("a1")&&document.getElementById("a1").offsetParent!==null'
+    for sp in (especes or ['laikador', 'cerbiscuit', 'endivaure', 'hautfourno', 'krakamoule']):
+        g.js('(sp)=>{S.clock=12*60;dayWeather=()=>"clair";updateEnv();S.party.length=0;const m=mkMon(sp,45);S.party.push(m);S.bag.braceletEclat=1;window.__auto=false;OPT.bauto=0;const f=mkMon("pigeolet",40);f.spd=1;f.hp=f.mhp=999;runScript(async()=>{await goMap(ROUTE,12,30,"up");await battle({wild:f})})}', sp)
+        for _ in range(60):
+            g.p.clock.run_for(400)
+            if g.js(MENU): break
+            g.js(DLG)
+        g.js('()=>megaGain(100)'); g.p.clock.run_for(300)
+        g.js('()=>document.getElementById("megaBtn").click()')
+        for _ in range(80):
+            g.p.clock.run_for(400)
+            if g.js('()=>!!B.pMega&&B.me.moves.length===5&&document.getElementById("bMenu").style.visibility!=="hidden"&&document.getElementById("dlg").style.display!=="block"') and g.js(MENU): break
+            g.js(DLG)
+        g.js('()=>document.getElementById("a1").click()'); g.p.clock.run_for(300); time.sleep(.6)
+        snap(g, out + '/v31_%s_menu.png' % sp)
+        g.js('()=>document.querySelector(".mvb.mega").click()')
+        for _ in range(10):
+            g.p.clock.run_for(300)
+            if g.js('()=>document.getElementById("maOv").style.display==="block"'): break
+            g.js(DLG)
+        for i in range(18):
+            g.p.clock.run_for(200); time.sleep(.2); snap(g, out + '/v31_%s_%02d.png' % (sp, i))
+        g.js('()=>{window.__auto=true}')
+        g.js('()=>{const f=foeM();if(f)f.hp=1}')
+        for _ in range(60):
+            g.p.clock.run_for(400); g.js(DLG)
+            if g.js('()=>!B&&!busy'): break
 
 
 if __name__ == '__main__':

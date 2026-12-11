@@ -33,6 +33,10 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'3.1',d:'12 décembre 2026',t:'Méga-attaques et sac à dos',l:[
+  ['⚡','Méga-attaques',"Chaque Méga a son attaque signature, 2 fois par combat : Croc d'Éclipse, Trinité Ardente, Floraison Cristal, Coulée d'Acier, Raz-de-Nacre. Avec sa cinématique."],
+  ['🎒','Le sac à dos',"Au début, tu n'as qu'une ceinture à Lumisphères. À Charleroc, maman t'envoie son vieux sac à dos par la Lumi-Poste. Tu le portes sur le dos !"],
+  ['🧳','Un vrai sac à compartiments',"Rabat pour les objets importants, grande poche pour les soins, poche avant pour les snacks, filet à Lumisphères, étui à éclats. Touche une poche pour l'ouvrir."]]},
  {v:'3.0.1',d:'12 décembre 2026',t:'Sac et fiches',l:[
   ['🎒','Le Sac répond de nouveau',"La carte dorée « Objet important » (le Bracelet d'Éclat…) restait invisible au milieu de l'écran et avalait les touchers : Sac, Lumons et Lumidex ne s'ouvraient plus. Réparé."],
   ['📈','Évolutions sur les fiches',"La fiche d'un Lumon montre toute sa lignée avec les niveaux (Laïkamobile → N.16 Laïkador → N.36 …) et combien de niveaux il lui reste. Le Lumidex aussi."],

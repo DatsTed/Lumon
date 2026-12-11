@@ -97,6 +97,11 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v3.1 (Méga-attaques et sac à dos) — 12 décembre 2026
+
+- **Vérifié** : `tools/test_v31.py` 22/22 (méga-attaque ajoutée en 5e capacité avec 2 PP, bouton à côté de Retour, cinématique jouée et dégâts, PP décomptés, capacité retirée après le combat et absente de la sauvegarde, soin de Floraison Cristal, capacité apprise en Méga sans écraser la méga-attaque ; ceinture au début, bouton « Ceinture » en combat, livraison du sac à Charleroc, cinq compartiments, objet important non utilisable, Sirop utilisé depuis le sac ; tient sans défilement en 360×640 et 400×720). Captures de l'écran du sac et de la ceinture. Le premier passage en vrai 3D a montré une caméra trop proche à la charge et une bulle d'astuce par-dessus : corrigé.
+- **Pas vérifié** (poussé à la demande de Ted pour jouer tout de suite) : la batterie complète n'a pas été relancée ; la cinématique corrigée n'a pas encore été revue image par image en vrai 3D ; la livraison du sac par le Pigeolet et le sac sur le dos du héros n'ont pas été vus en vrai 3D ; sons ; au doigt sur téléphone.
+
 ## v3.0.1 (Sac et fiches) — 12 décembre 2026
 
 - **Sac inaccessible** (signalé par Ted) : impossible à reproduire par le code (`bagScreen` s'ouvre), reproduit au vrai toucher : après la carte « Objet important », un clic sur la tuile Sac tombait sur la carte invisible (`elementFromPoint` → `#kcard`). Lumons et Lumidex étaient bloqués aussi. Après correctif : toutes les tuiles libres, le vrai toucher ouvre le sac (400×720 et 360×640). Aucune autre surcouche invisible du même genre trouvée dans le CSS.

@@ -24,8 +24,8 @@ def main():
             libres = g.js('()=>[...document.querySelectorAll("#pList > *")].map(t=>{const r=t.getBoundingClientRect(),e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!e&&!e.closest("#kcard")})')
             verif('%dx%d : après la carte « Objet important », aucune tuile du menu n’est masquée' % (w, h), all(libres), str(libres))
             g.p.mouse.click(*g.js(TUILE % 1)); g.p.clock.run_for(800)
-            verif('… un vrai toucher sur « Sac » ouvre le sac', g.js('()=>/Sirop de Liège/.test(document.getElementById("pList").textContent)&&!!document.querySelector(".panel")'))
-            g.js('()=>document.getElementById("pBack").click()'); g.p.clock.run_for(600)
+            verif('… un vrai toucher sur « Sac » ouvre le sac', g.js('()=>document.getElementById("sacOv").classList.contains("show")&&/Sirop de Liège/.test(document.getElementById("sacOv").textContent+[...document.querySelectorAll("#sacOv .sacS[data-k]")].map(e=>ITEMS[e.dataset.k].n).join())'))
+            g.js('()=>document.getElementById("sacX").click()'); g.p.clock.run_for(600)
             # --- 2. la fiche du Lumon
             g.js('()=>{S.party.length=0;S.party.push(mkMon("laikamobile",12),mkMon("cerbiscuit",40),mkMon("endivaure",40));S.dex.seen.laikador=1;refreshFollower()}')
             g.p.mouse.click(*g.js(TUILE % 0)); g.p.clock.run_for(800)
