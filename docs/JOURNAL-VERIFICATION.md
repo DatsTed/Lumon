@@ -97,6 +97,38 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v3.3 (Le grand contrôle) — 12 décembre 2026
+
+Demande de Ted : « vérifie toutes les animations, toutes les cinématiques, tous les mouvements caméra, toutes les interfaces, tous les menus, tous les décors ».
+
+**Comment** : trois audits automatiques nouveaux, plus une visite en vrai 3D.
+- `tools/audit_anim.py` (vrai Three.js, rendu coupé) : les 66 techniques, les 5 méga-attaques, les poses de combat et 6 cinématiques du monde. Après chacune : objets 3D oubliés dans l'arène ou la scène, attaquant et cible revenus à leur place, à leur taille et visibles, caméra revenue, flash et surimpressions éteints, aucune erreur. **Résultat : 0 problème.**
+- `tools/audit_camera.py` (vrai Three.js) : dans les 20 lieux de la carte du monde, 5 cinématiques (arrivée, quête, chapitre, joie, nouveau Lumon), caméra suivie image par image (dans un mur ? joueur caché par le décor en fin de plan ?). **16 problèmes avant, 2 après correction.**
+- `tools/audit_menus.py` (360×640 et 412×915) : chaque tuile du menu, chaque onglet, et 9 écrans hors menu (boutique, PC, médailles, VS, sac, fiche, téléphone, starter, volumes). Relève défilement, débordement, texte coupé. **Aucun défilement nulle part.**
+- `tools/vrai3d.py tour` : 20 lieux en vrai 3D, aucune erreur ; `tools/vrai3d.py pluie` : pluie et arrivée à Charleroc.
+
+| # | Où | Bug | Statut |
+|---|----|-----|--------|
+| 1 | Caméra après un combat, après la galerie / le Lumidex | La cible de la caméra restait sur l'arène (x = 300) ou la galerie (x = 500) : la caméra traversait toute la carte pendant le fondu de retour. | **Corrigé** (`boucle.js` : recalage immédiat si l'écart dépasse 20). |
+| 2 | Scène « quête accomplie / nouvelle quête » | La caméra tournante passait dans les arbres, les haies et les murs dans 13 lieux sur 20 (seul le départ de l'arc était vérifié). | **Corrigé** : `cnSafeOrbit` vérifie tout l'arc (7 points), 16 départs, les 2 sens, et resserre le rayon s'il n'y a pas mieux. |
+| 3 | Arrivée dans une ville (Charleroc, Bruxellia) | Le plan final (4,8 m) pouvait finir dans une façade : on voyait un mur et un pigeon, pas le joueur. | **Corrigé** : angle final choisi dégagé. |
+| 4 | Scènes « joie » et « nouveau Lumon » | Caméra dans un mur (Bruxellia, Route 6). | **Corrigé** (contrôle à 3,3 m ; angle libre autour du Lumon et du joueur, rayon resserré sinon). |
+| 5 | Pluie | Invisible dans presque toutes les cartes : sa géométrie démarre à zéro, Three.js calculait une seule fois sa sphère englobante (un point à l'origine) et l'éliminait dès que l'origine sortait du champ. | **Corrigé** (`frustumCulled=false`, gouttes plus longues et plus claires). |
+| 6 | Cinématiques | Menu, étiquette Quête et joystick restaient affichés par-dessus les bandes noires. | **Corrigé** (s'effacent tant que les bandes sont là ; « Passer » reste). |
+| 7 | Menus ouverts, appel téléphonique | L'étiquette Quête flottait au-dessus de la boutique, du PC, de l'appel. | **Corrigé** (cachée quand le joueur n'a pas la main, sauf l'annonce d'une nouvelle quête). |
+| 8 | Notification + astuce + carte de quête | Empilées au même endroit (vu à Ixellette en vrai 3D). | **Corrigé** (décalées les unes sous les autres). |
+| 9 | Journal des quêtes, Labo ADN (360 px) | Le panneau dépassait de 8 px / 3 px de chaque côté (bordure en cuir en plus de la largeur). | **Corrigé** (`box-sizing` + largeur max = écran). |
+| 10 | Volumes, présentoir à médailles | Curseurs violets et bouton cyan, hors charte. | **Corrigé** (or et crème). |
+| 11 | Notes de version | Avec 4 entrées, le journal de développement débordait de 8 px (vu par test_v27). | **Corrigé** (textes raccourcis). |
+
+**Garde-fou commun** : dehors, tout plan de cinématique qui tombe dans une case occupée (arbre, haie, mur) monte au-dessus (3,6 m) puis redescend en douceur (`cnClamp`).
+
+**Restes connus (noté)** : scène « nouveau Lumon » à l'entrée de la Route 6 (couloir d'arbres : la caméra traverse un arbre pendant son glissement, ~1 s) ; scène de joie sur la Route 8 (le joueur passe ~1 s derrière un petit décor). À revoir avec de vraies mains.
+
+**Batterie** : toute la batterie verte. v30 voyait le même débordement des notes de version (corrigé, 17/17). v26, chapitre 6, test et histoire ont échoué une fois en parallèle (machine saturée par les rendus 3D : page qui ne charge pas à temps) et passent seuls (31/31, 35/35, 7/7, 20/20).
+
+**Pas vérifié** : toucher réel sur téléphone, son, rendu réel des polices et émojis sur téléphone, équilibrage.
+
 ## v3.2 (Cuir et toile) — 12 décembre 2026
 
 - **Vérifié** : captures de tous les menus en 400×720 (`tools/captures_menus.py`) avant et après la charte ; la carte en 400×720 et 360×640, le plan de ville, sans erreur console ; l'étiquette de quête (petite, grande 6 s quand l'objectif change, un toucher ouvre le journal) ; liaisons de la carte comparées aux vraies sorties `goMap` de toutes les cartes (2 liaisons fantômes retirées). Batterie complète verte (26 fichiers de test) : `test` 7/7 (game et dist), audit 3/3, histoire, chapitres 4 à 6, fin, combats, confort, flipper, mini-jeux, ranch, lot5, bavard, v21 à v31 et v301 tous OK. Régressions de la 3.1 trouvées et corrigées : la livraison du sac (déclenchée par la 1re médaille) occupait le jeu pendant les anciens tests v23 à v28, qui considèrent maintenant le sac déjà reçu ; test_v301 ouvre la pochette de la ceinture ; méga-attaques déclarées dans `MOVEFX`. test_v25 a échoué une fois avec 6 tests lancés en parallèle (combat trop lent), mais passe à 40/40 lancé seul.

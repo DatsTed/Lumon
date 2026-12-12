@@ -33,6 +33,11 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'3.3',d:'12 décembre 2026',t:'Le grand contrôle',l:[
+  ['🎬','Tout a été rejoué',"Chaque technique, méga-attaque et cinématique rejouée et contrôlée : caméra, Lumons et effets reviennent en place."],
+  ['🎥','Caméra plus sûre',"Elle ne traverse plus la carte après un combat, et ne passe plus dans les arbres ni les façades pendant les scènes."],
+  ['🧭','Écran plus propre',"Menu, quête et joystick s'effacent pendant les cinématiques et les menus ouverts. La pluie se voit enfin."],
+  ['🧵','Finitions de la charte',"Notifications et astuces ne se chevauchent plus, volumes et médailles aux couleurs du cuir, rien ne dépasse sur petit écran."]]},
  {v:'3.2',d:'12 décembre 2026',t:'Cuir et toile',l:[
   ['🧵','Une vraie charte graphique',"Tous les menus prennent le style du sac : cuir brun, toile tissée, coutures en pointillé, boutons dorés. Menu, équipe, fiches, Lumidex, options, quêtes, sauvegardes, dialogues et combat."],
   ['📜','Quête plus discrète',"L'objectif ne reste plus affiché en grand : c'est une petite étiquette « Quête » sous le Menu. Il s'affiche en entier quelques secondes quand il change. Touche l'étiquette pour le journal."],

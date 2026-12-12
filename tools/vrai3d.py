@@ -22,7 +22,7 @@ def lancer(pw, url):
         time.sleep(.2); g.p.clock.run_for(100)
     g.js('()=>{__seed(777);document.getElementById("bNew").click()}')
     g.attendre(g.libre() + '&&F().introDone', 300)
-    g.js('()=>{F().starter=0;S.party.length||S.party.push(mkMon("laika",20))}')
+    g.js('()=>{F().starter=0;S.party.length||S.party.push(mkMon("laikador",20))}')
     return b, g
 
 def snap(g, path, ms=0):
@@ -552,6 +552,17 @@ def v31ma(g, out, especes=None):
         for _ in range(60):
             g.p.clock.run_for(400); g.js(DLG)
             if g.js('()=>!B&&!busy'): break
+
+
+def pluie(g, out):
+    """v3.3 : la pluie visible partout (avant : coupée par la sphère englobante hors de l'origine) + caméra d'arrivée à Charleroc."""
+    g.js('()=>{dayWeather=()=>"drache";S.clock=12*60;updateEnv()}')
+    for k in ('r4', 'li', 'ch'):
+        g.js('(k)=>{const [id,x,z]=WMTP[k];runScript(async()=>{await goMap(MAPS[id],x,z,"up")})}', k); g.p.clock.run_for(1600); g.js('()=>updateEnv()')
+        snap(g, out + '/pluie_%s.png' % k, 700)
+    g.js('()=>{F().cnSeen={};runScript(async()=>{await arrivalCine(3000)})}')
+    for i in range(6):
+        g.p.clock.run_for(600); snap(g, out + '/arrivee_ch_%d.png' % i)
 
 
 if __name__ == '__main__':

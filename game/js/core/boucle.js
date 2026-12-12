@@ -19,7 +19,7 @@ function loopB(t){const dt=Math.min(.05,(t-last)/1000);last=t;const ts=t/1000;
   wanderTick(dt);updActBubble(ts);
   TEMPS.forEach(c=>c.update(dt,ts));
   player.update(dt,ts);rideTick(dt,ts);if(follower)follower.update(dt,ts);cur.npcs.forEach(n=>n.update(dt,ts));
-  if(camMode==='follow'){const p=player.g.position;camTarget.lerp(new V(p.x,0,p.z),1-Math.pow(.002,dt));camera.position.copy(camTarget).add(OFF);camera.lookAt(camTarget.x,.6,camTarget.z)}
+  if(camMode==='follow'){const p=player.g.position;if(Math.abs(camTarget.x-p.x)+Math.abs(camTarget.z-p.z)>20)camTarget.set(p.x,0,p.z);else camTarget.lerp(new V(p.x,0,p.z),1-Math.pow(.002,dt));camera.position.copy(camTarget).add(OFF);camera.lookAt(camTarget.x,.6,camTarget.z)}
   else if(camMode==='cine'&&CINE){const k=1-Math.pow(CINE.sm,dt);if(CINE.track){const q=CINE.track.g.position;CINE.tp.set(q.x+CINE.off.x,CINE.off.y,q.z+CINE.off.z);CINE.tl.set(q.x,CINE.ly,q.z)}camera.position.lerp(CINE.tp,k);CINE.cl.lerp(CINE.tl,k);camera.lookAt(CINE.cl)}
  }else if(TOWN)TOWN.npcs.forEach(n=>n.update(dt,ts));
  if(camMode!=='battle'&&camera.view&&camera.view.enabled)camera.clearViewOffset();

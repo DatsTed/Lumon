@@ -33,8 +33,9 @@
 .fxsb,.tm-bar,.fxxb{background:#1a0f07!important}
 
 /* ---- boutons : or pour l'action principale, cuir pour le reste ---- */
-.btn{background:linear-gradient(180deg,#ffe066,#e0a020)!important;color:#2a1406!important;border:2px solid #7a4a08!important;
+#bcase button.ok,.btn{background:linear-gradient(180deg,#ffe066,#e0a020)!important;color:#2a1406!important;border:2px solid #7a4a08!important;
  box-shadow:0 4px 0 #6a3e06,0 6px 12px rgba(0,0,0,.4)!important;text-shadow:0 1px 0 rgba(255,255,255,.35)!important;font-weight:800!important}
+#bcase button.ok{border-radius:12px!important}
 .btn.alt{background:linear-gradient(180deg,#6a4628,#3e2818)!important;color:#ffd9a0!important;border:2px solid var(--bord2)!important;
  box-shadow:0 4px 0 #1a0e06,inset 0 1px 0 rgba(255,220,170,.18)!important;text-shadow:0 1px 0 #1a0e06!important}
 .btn:active{transform:translateY(3px)}.btn:disabled{filter:grayscale(.7);opacity:.55}
@@ -85,6 +86,24 @@
 /* ---- boutons du monde, bulles, toasts ---- */
 #menuBtn,#mute{background:linear-gradient(180deg,#6a4628,#3e2818)!important;color:#ffd84a!important;border:2px solid var(--bord2)!important;box-shadow:0 3px 0 #1a0e06,0 4px 10px rgba(0,0,0,.4)!important;text-shadow:0 1px 0 #1a0e06!important;outline:1px dashed var(--couture);outline-offset:-5px}
 html body #toast,html body #hint{background:var(--tissu),linear-gradient(180deg,#43301e,#24170e)!important;color:var(--creme)!important;border:2px solid var(--or2)!important;box-shadow:0 8px 20px rgba(0,0,0,.55)!important}
+/* v3.3 : toast, astuce et carte de quête ne s'empilent plus au même endroit */
+html body #toast,html body #hint{transition:opacity .3s,transform .3s,top .3s!important}
+html body:has(#toast.on) #hint{top:calc(228px + env(safe-area-inset-top))!important}
+html body:has(#qcard.on) #toast{top:calc(15vh + 205px + env(safe-area-inset-top))!important}
+html body:has(#qcard.on) #hint{top:calc(15vh + 205px + env(safe-area-inset-top))!important}
+html body:has(#qcard.on):has(#toast.on) #hint{top:calc(15vh + 272px + env(safe-area-inset-top))!important}
+/* v3.3 : la bordure en cuir ne fait plus déborder les panneaux sur petit téléphone (journal des quêtes, Labo ADN…) */
+html body .panel.qp,html body .panel.adnL{box-sizing:border-box;max-width:calc(100vw - 8px)}
+/* v3.3 : pendant une cinématique (bandes noires), le décor de jeu s'efface : menu, quête, son, joystick */
+html body #menuBtn,html body #obj,html body #mute,html body #joy,html body #btnA{transition:opacity .35s}
+html body:has(#lbox.on) :is(#menuBtn,#obj,#mute,#joy,#btnA){opacity:0!important;pointer-events:none!important}
+/* v3.3 : l'étiquette « Quête » ne flotte plus au-dessus d'un menu ouvert (boutique, PC, fiches…) quand le joueur n'a pas la main */
+html body:has(#ctrl.off) #obj:not(.grand){opacity:0!important;pointer-events:none!important}
+html body:has(#phone) #obj{opacity:0!important;pointer-events:none!important}
+/* v3.3 : réglage des volumes aux couleurs de la charte (curseurs dorés, valeurs crème) */
+#volOv input[type=range]{accent-color:#e0b44a!important}
+#volOv [style*="color:#3a6ab8"]{color:#ffd84a!important}
+#volOv [style*="color:#7a6a8a"]{color:#cdb48a!important}
 
 /* ---- la quête en cours : une petite étiquette, grande seulement quand elle change ---- */
 #obj{transition:max-width .35s ease,padding .3s ease,opacity .3s;background:linear-gradient(180deg,#6a4628,#3e2818)!important;border:2px solid var(--bord2)!important;color:#ffd9a0!important;

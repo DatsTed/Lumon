@@ -19,7 +19,9 @@ function cnRing(par,col,r0,r1,op){const m=new THREE.Mesh(new THREE.RingGeometry(
 function cw(ms){return new Promise(r=>{if(CN.skip)return r();const t0=performance.now();(function f(){if(CN.skip||performance.now()-t0>=ms)return r();requestAnimationFrame(f)})()})}
 function ctw(ms,fn){return new Promise(r=>{const t0=performance.now();(function f(){const k=CN.skip?1:Math.min(1,(performance.now()-t0)/ms);try{fn(k)}catch(e){console.error('cinématique',e);r();return}if(k<1)requestAnimationFrame(f);else r()})()})}
 // en intérieur, la caméra reste dans la pièce (jamais derrière un mur)
-function cnClamp(p){try{if(cur&&isIndoor(cur)){p=[Math.min(Math.max(p[0],cur.ox+.6),cur.ox+cur.W-1.6),Math.min(p[1],2.5),Math.min(Math.max(p[2],cur.oz+.35),cur.oz+cur.H-.8)]}}catch(e){}return p}
+function cnClamp(p){try{if(cur&&isIndoor(cur)){p=[Math.min(Math.max(p[0],cur.ox+.6),cur.ox+cur.W-1.6),Math.min(p[1],2.5),Math.min(Math.max(p[2],cur.oz+.35),cur.oz+cur.H-.8)]}
+ /* v3.3 : dehors, un plan qui tombe dans un arbre, une haie ou un mur passe au-dessus (garde-fou commun à toutes les scènes) */
+ else if(cur){const need=(p[1]<3.6&&cnSolidAt(p[0],p[2]))?3.6-p[1]:0;CN.lift=Math.max(need,(CN.lift||0)*.9);if(CN.lift>.01)p=[p[0],p[1]+CN.lift,p[2]]}}catch(e){}return p}
 function cnPose(p,l){if(!CINE)return;p=cnClamp(p);CINE.track=null;CINE.sm=1e-6;CINE.tp.set(p[0],p[1],p[2]);CINE.tl.set(l[0],l[1],l[2]);camera.position.copy(CINE.tp);CINE.cl.copy(CINE.tl);camera.lookAt(CINE.cl)}
 function cnGlide(p,l,sm=.25){if(!CINE)return;p=cnClamp(p);CINE.track=null;CINE.sm=sm;CINE.tp.set(p[0],p[1],p[2]);CINE.tl.set(l[0],l[1],l[2])}
 function cnNoise(d,v=.2,freq=600,type='lowpass'){if(!AC||!sfxG)return;try{const t=AC.currentTime,s=AC.createBufferSource();s.buffer=noiseBuf();const f=AC.createBiquadFilter();f.type=type;f.frequency.value=freq;const g=AC.createGain();
@@ -59,7 +61,7 @@ async function cnRun(fn,o={}){if(CN.run||CINE||camMode!=='follow'||B||!player||!
  CN.run=true;const wasBusy=busy;busy=true;try{setCtrl(false)}catch(e){}player.walking=false;player.running=false;if(follower)follower.walking=false;
  const env0=HEMIL?HEMIL.intensity:null;
  try{cineOn();cnSkipOn(o.full);await fn()}catch(e){console.error('cinématique',e)}
- finally{cnSkipOff();cnClear();if(CN.restore){try{CN.restore()}catch(e){}CN.restore=null}SHK=0;if(env0!=null&&HEMIL)HEMIL.intensity=env0;try{if(CINE)cineOff()}catch(e){camMode='follow';CINE=null}CN.skip=false;busy=wasBusy;
+ finally{cnSkipOff();cnClear();CN.lift=0;if(CN.restore){try{CN.restore()}catch(e){}CN.restore=null}SHK=0;if(env0!=null&&HEMIL)HEMIL.intensity=env0;try{if(CINE)cineOff()}catch(e){camMode='follow';CINE=null}CN.skip=false;busy=wasBusy;
   if(!wasBusy){try{setCtrl(true)}catch(e){}for(const k in held)held[k]=false;window.resetJoy&&resetJoy()}CN.run=false}
  return true}
 // ---------- angle de caméra dégagé (pas dans un mur, un arbre, une maison) ----------
@@ -67,7 +69,11 @@ function cnSolidAt(wx,wz){try{const m=cur,x=Math.round(wx-m.ox),z=Math.round(wz-
 function cnFreeLen(c,a,r){for(let d=.7;d<=r+.01;d+=.35){if(cnSolidAt(c.x+Math.cos(a)*d,c.z+Math.sin(a)*d))return Math.max(0,d-.45)}return r}
 function cnBestAng(c,a0,r){let best=a0,bl=-1;for(let i=0;i<17;i++){const a=a0+(i%2?1:-1)*Math.ceil(i/2)*PI/8,l=cnFreeLen(c,a,r);if(l>=r)return a;if(l>bl){bl=l;best=a}}return best}
 // orbite dégagée : départ libre, sens de rotation vers le côté le plus libre
-function cnSafeOrbit(c,a0,sweep,r){const aS=cnBestAng(c,a0,r),fw=cnFreeLen(c,aS+sweep,r)+cnFreeLen(c,aS+sweep/2,r),bw=cnFreeLen(c,aS-sweep,r)+cnFreeLen(c,aS-sweep/2,r);return[aS,fw>=bw?aS+sweep:aS-sweep]}
+// v3.3 : tout l'arc est vérifié (7 points), dans les deux sens et pour 16 départs ; renvoie aussi le rayon sûr (3e valeur)
+function cnArcFree(c,aS,sweep,r){let mn=r;for(let i=0;i<=6;i++)mn=Math.min(mn,cnFreeLen(c,aS+sweep*i/6,r));return mn}
+function cnSafeOrbit(c,a0,sweep,r){let best=[a0,a0+sweep],bl=-1;
+ for(let i=0;i<16;i++){const aS=a0+(i%2?1:-1)*Math.ceil(i/2)*PI/8;for(const sw of[sweep,-sweep]){const l=cnArcFree(c,aS,sw,r);if(l>bl+.05){bl=l;best=[aS,aS+sw]}if(l>=r)return[aS,aS+sw,r]}}
+ return[best[0],best[1],Math.max(1.6,bl)]}
 // ---------- caméra qui tourne autour d'un point ----------
 function cnOrbit(c,ms,a0,a1,r0,r1,h0,h1,ly=.85){return ctw(ms,k=>{const e=ease(k),a=a0+(a1-a0)*e,r=r0+(r1-r0)*e,h=h0+(h1-h0)*e;cnPose([c.x+Math.cos(a)*r,h,c.z+Math.sin(a)*r],[c.x,ly,c.z])})}
 function cnDirAng(c){const[dx,dz]=DV[c.dir]||[0,1];return Math.atan2(-dz,-dx)} // angle « derrière » le personnage
@@ -169,7 +175,7 @@ async function questCine(done,next){return cnRun(async()=>{let q=cnWorld(player)
  if(giver){const gq=cnWorld(giver);q=new V((q.x+gq.x)/2,0,(q.z+gq.z)/2);a0=Math.atan2(gq.z-cnWorld(player).z,gq.x-cnWorld(player).x)+PI/2;try{giver.face(dirTo(giver,player.x,player.z))}catch(e){}}
  qcardShow(done,next);if(done){sfx(784,.1,'triangle',.08);sfx(1046,.18,'triangle',.08)}setTimeout(()=>{sfx(196,.1,'square',.12);cnNoise(.12,.15,400);sfx(659,.25,'triangle',.08);sfx(988,.3,'triangle',.07)},900);
  if(follower)setTimeout(()=>{follower.face(player.dir);cnHop(follower,.2,300)},1000);
- const[o1,o2]=cnSafeOrbit(q,a0-.6,1.2,4.4);await cnOrbit(q,3000,o1,o2,4.6,3.6,2.6,1.9,.9)},{full:true})}
+ const[o1,o2,rs]=cnSafeOrbit(q,a0-.6,1.2,4.8),k=Math.min(1,rs/4.8);await cnOrbit(q,3000,o1,o2,4.6*k,3.6*k,2.6,1.9,.9)},{full:true})}
 {const so=setObj;setObj=function(){const r=so.apply(this,arguments);try{if(!S||!S.flags)return r;const t=objText()||'';
   if(CN.objS!==S){CN.objS=S;CN.lastObj=t;return r}
   if(cnQKey(t)!==cnQKey(CN.lastObj)){if(CN.lastObj&&t){const pend=CN.q.find(x=>x.type==='quest');if(pend)pend.next=t;else CN.q.push({type:'quest',done:CN.lastObj,next:t})}CN.lastObj=t}}catch(e){}return r}}
@@ -194,14 +200,15 @@ const CN_JOY=/^(Lumidex obtenu|PC de stockage débloqué|Route 2 ouverte|Test r�
 // arrivée dans un lieu : survol
 async function arrivalCine(ms){return cnRun(async()=>{const q=cnWorld(player);
  if(isIndoor(cur)){const a0=cnBestAng(q,cnDirAng(player),3.4);await ctw(ms,k=>{const e=ease(k),a=a0-1.1+e*1.4;cnPose([q.x+Math.cos(a)*3.6,2.3-e*.4,q.z+Math.sin(a)*3.6],[q.x,.9,q.z])});return}
- const a0=cnDirAng(player)+.9;sfx(392,.3,'sine',.05);
+ // v3.3 : le plan final (4,8 m du joueur) est choisi dégagé : plus de caméra dans une façade à l'arrivée
+ const aE=cnBestAng(q,cnDirAng(player)+.9-1.25,5.4),a0=aE+1.25;sfx(392,.3,'sine',.05);
  await ctw(ms,k=>{const e=ease(k),a=a0-e*1.25,r=17-e*12.2,h=15-e*11.8;cnPose([q.x+Math.cos(a)*r,h,q.z+Math.sin(a)*r],[q.x,.8+(1-e)*1.5,q.z])})},{full:true})}
 // fin de chapitre : grue qui s'élève
 async function chapterCine(ms){return cnRun(async()=>{const q=cnWorld(player),a0=cnDirAng(player);cnChord([60,64,67,72],2.4,.09);
  if(follower)follower.face(player.dir);const aC=cnBestAng(q,a0+.35,3.5);await ctw(ms,k=>{const e=ease(k),a=aC+e*.5,r=3+e*(isIndoor(cur)?1.5:7),h=1.5+e*(isIndoor(cur)?.9:9);cnPose([q.x+Math.cos(a)*r,h,q.z+Math.sin(a)*r],[q.x,.9,q.z])})},{full:true})}
 // saut de joie face caméra
 async function joyCine(ms){return cnRun(async()=>{const q=cnWorld(player),G=cnGroup();
- CN.dir0=player.dir;{const D={right:[1,0],left:[-1,0],down:[0,1],up:[0,-1]};let bd=player.dir,bl=-1;for(const d of[player.dir,'down','right','left','up']){const[dx,dz]=D[d],l=cnFreeLen(q,Math.atan2(dz,dx),2.5);if(l>bl+.3){bl=l;bd=d}}player.dir=bd}
+ CN.dir0=player.dir;{const D={right:[1,0],left:[-1,0],down:[0,1],up:[0,-1]};let bd=player.dir,bl=-1;for(const d of[player.dir,'down','right','left','up']){const[dx,dz]=D[d],l=cnFreeLen(q,Math.atan2(dz,dx),3.3);if(l>bl+.3){bl=l;bd=d}}player.dir=bd}
  const f=cnFront(player,3,1.5);
  cnPose([f[0]*1+.0,f[1],f[2]],[q.x,.85,q.z]);const p0=[f[0],f[1],f[2]];cnGlide([q.x+(f[0]-q.x)*.75,1.2,q.z+(f[2]-q.z)*.75],[q.x,.95,q.z],.3);
  const prev=player.dir;player.face(prev);if(follower)follower.face(player.dir);
@@ -216,11 +223,11 @@ async function monReveal(sp,ms,egg){return cnRun(async()=>{const q=cnWorld(playe
   for(let i=0;i<6;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),new THREE.MeshToonMaterial({color:['#ff8a5c','#5ab8ff','#7fd06a'][i%3],gradientMap:GRAD}));const a=i/6*PI*2;d.position.set(Math.cos(a)*.22,(i%2?.1:-.08),Math.sin(a)*.22);body.add(d)}}
  else if(sp){try{mon=monModel(sp);body=mon.g;G.add(body)}catch(e){body=null}}
  const sc=egg?1:1.05*(sp?mscale(sp):1);if(body){body.position.set(px,egg?.45:.1,pz);body.scale.setScalar(.01);body.rotation.y=Math.atan2(q.x-px,q.z-pz)}
- const mid={x:(q.x+px)/2,z:(q.z+pz)/2},a=cnBestAng(mid,Math.atan2(pz-q.z,px-q.x)+PI/2,3.3);cnPose([(q.x+px)/2+Math.cos(a)*3.2,1.6,(q.z+pz)/2+Math.sin(a)*3.2],[(q.x+px)/2,.8,(q.z+pz)/2]);
+ const mid={x:(q.x+px)/2,z:(q.z+pz)/2},[a,ks]=(()=>{const a0=Math.atan2(pz-q.z,px-q.x)+PI/2,P={x:px,z:pz};let b=a0,bl=-1;for(let i=0;i<16;i++){const a=a0+(i%2?1:-1)*Math.ceil(i/2)*PI/8,l=Math.min(cnFreeLen(mid,a,3.3)/3.3,cnFreeLen(P,a,2.3)/2.3);if(l>=1)return[a,1];if(l>bl){bl=l;b=a}}return[b,Math.max(.5,bl)]})();cnPose([(q.x+px)/2+Math.cos(a)*3.2*ks,1.6+(1-ks)*5,(q.z+pz)/2+Math.sin(a)*3.2*ks],[(q.x+px)/2,.8,(q.z+pz)/2]);
  cnSweep(200,1200,1.1,.06,'sine');
  await ctw(900,k=>{col.material.opacity=k*.38;col.scale.x=col.scale.z=.3+k*.7;ring.material.opacity=k*.8;ring.scale.setScalar(1+k*2)});
  flashScr('#ffffff',400,.45);for(const n of[523,659,784,1046])sfx(n,.25,'triangle',.08);
- cnGlide([px+Math.cos(a)*2.1,1.15,pz+Math.sin(a)*2.1],[px,.65,pz],.3);
+ cnGlide([px+Math.cos(a)*2.1*ks,1.15+(1-ks)*4.4,pz+Math.sin(a)*2.1*ks],[px,.65,pz],.3);
  await Promise.all([sparkBurst(G,px,.8,pz,egg?'#ffe27a':'#7fe8ff',30,2.2,1100),ctw(1000,k=>{if(body){const e=k<.7?k/.7*1.15:1.15-(k-.7)/.3*.15;body.scale.setScalar(sc*e);body.rotation.y+=.05}col.material.opacity=.38*(1-k*.55)})]);
  if(!egg&&sp){for(const n of[880,1175,988])setTimeout(()=>sfx(n,.08,'square',.06),n/3)}if(follower){follower.face(player.dir);cnHop(follower,.25,320)}
  await cw(Math.max(900,ms-1900));await ctw(500,k=>{col.material.opacity=.17*(1-k);ring.material.opacity=.8*(1-k);if(body)body.scale.setScalar(sc*(1-k*.98))});
