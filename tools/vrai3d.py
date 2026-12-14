@@ -565,6 +565,20 @@ def pluie(g, out):
         g.p.clock.run_for(600); snap(g, out + '/arrivee_ch_%d.png' % i)
 
 
+def evo(g, out):
+    """v3.3.1 : évolution après un combat (avant : question posée sous l'écran noir)."""
+    DLG = '()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}'
+    g.js('()=>{F().sac=1;S.clock=12*60;dayWeather=()=>"clair";updateEnv();S.party.length=0;const m=mkMon("chicorin",15);m.xp=16**3-1;m.moves.sort((a,b)=>(MV[b.id].p||0)-(MV[a.id].p||0));S.party.push(m);window.__m=m;refreshFollower();window.__auto=true;window.__choix=[0,0,0];OPT.bauto=0;const f=mkMon("pigeolet",14);f.hp=1;runScript(async()=>{await goMap(ROUTE,12,30,"up");await battle({wild:f})})}')
+    n = 0
+    for i in range(160):
+        g.p.clock.run_for(400)
+        st = g.js('()=>[!!B,(document.getElementById("dtx").textContent||"").slice(0,40),+(document.getElementById("fade").style.opacity||0),camMode,__m.sp]')
+        if not st[0] and (('évolu' in st[1]) or st[3] == 'gallery' or st[4] != 'chicorin') and n < 14:
+            snap(g, out + '/evo_%02d.png' % n); n += 1
+        if st[4] != 'chicorin' and not st[0] and g.js('()=>' + g.libre().replace('&&document', '&&document')): break
+    snap(g, out + '/evo_fin.png', 800)
+
+
 if __name__ == '__main__':
     sc = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('TEMP', '.')
     os.makedirs(out, exist_ok=True)

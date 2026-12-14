@@ -33,6 +33,8 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'3.3.1',d:'14 décembre 2026',t:'Évolution visible',l:[
+  ['🌱',"Plus d'écran noir à l'évolution","Après un combat, la question « … est prêt à évoluer » était posée sous l'écran noir : on ne voyait rien. L'écran se rallume maintenant avant la question."]]},
  {v:'3.3',d:'12 décembre 2026',t:'Le grand contrôle',l:[
   ['🎬','Tout a été rejoué',"Chaque technique, méga-attaque et cinématique rejouée et contrôlée : caméra, Lumons et effets reviennent en place."],
   ['🎥','Caméra plus sûre',"Elle ne traverse plus la carte après un combat, et ne passe plus dans les arbres ni les façades pendant les scènes."],

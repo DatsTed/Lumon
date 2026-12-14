@@ -194,6 +194,8 @@ function hushLine(){try{if((OPT.vx|0)===2&&window.speechSynthesis)speechSynthesi
 // --- confirmation avant chaque évolution (refusée : redemandée au niveau suivant)
 checkEvos=async function(){for(const m of S.party){const e=SP[m.sp].evo;if(!(e&&m.lv>=e[0]&&m.hp>0)||m.evoNo===m.lv)continue;
   const to=SP[e[1]]&&S.dex.seen[e[1]]?SP[e[1]].n:'une nouvelle forme';
+  // v3.3.1 : après un combat, l'écran est encore au noir (#fade passe au-dessus du dialogue) : on le rallume avant de demander
+  if(+($('fade').style.opacity||0)>0)await fadeIn();
   const c=await choose('',`Hein ? ${nm(m)} est prêt à évoluer en ${to} ! Tu le laisses évoluer ?`,['Oui, évolue !','Non, pas maintenant']);
   if(c===1){m.evoNo=m.lv;sfx(392,.15,'triangle',.1);await say('',`${nm(m)} reste comme il est. Il te redemandera au prochain niveau.`);continue}
   await evolve(m,e[1])}};

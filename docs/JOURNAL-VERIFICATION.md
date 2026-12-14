@@ -97,6 +97,16 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v3.3.1 (Évolution visible) — 14 décembre 2026
+
+Signalé par Ted (capture : écran entièrement noir) : « des écrans noirs quand un monstre évolue après un combat ».
+
+| # | Où | Bug | Statut |
+|---|----|-----|--------|
+| 1 | Fin de combat → évolution | La fin de combat fond l'écran au noir, puis lance `checkEvos` avant de le rallumer. Depuis la v2.2, `checkEvos` pose d'abord « … est prêt à évoluer, tu le laisses évoluer ? » ; or le voile `#fade` (z-index 40) est au-dessus du dialogue (30). Question invisible, jeu en attente sous le noir. Même chose pour la réponse au refus. Les tests ne le voyaient pas : ils répondent sans regarder l'écran. | **Corrigé** : l'écran se rallume avant la question (`confort.js`). |
+
+**Vérifié** : `tools/test_v331.py` 7/7. Il échoue sans le correctif (voile à 100 % au moment de la question et du refus) et passe avec : question visible, évolution faite, retour au monde rallumé, refus visible. Recherche dans tout le code d'autres dialogues lancés juste après un fondu au noir : aucun.
+
 ## v3.3 (Le grand contrôle) — 12 décembre 2026
 
 Demande de Ted : « vérifie toutes les animations, toutes les cinématiques, tous les mouvements caméra, toutes les interfaces, tous les menus, tous les décors ».
