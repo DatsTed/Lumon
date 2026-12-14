@@ -145,7 +145,7 @@ function buildFlandre(){
    intro:"Des pirates à bord ! Tous à vos postes !",win:"On coule… enfin, pas le bateau. Moi.",reward:['supersirop',2]});
   NPC.visser=npc(m,'visser',6,2,'down',visserScene)}
  // ---------- la Ligue d'Ardenval (Bruxellia)
- {const X=2940,W=11,H=27,m=LIGUE=room('ligue',W,H,X,'K','#1c1c22',()=>goMap(BRUX,24,20,'down'));m.song='gymb';
+ {const X=2940,W=11,H=27,m=LIGUE=room('ligue',W,H,X,'K','#1c1c22',()=>goMap(ALLEE,7,7,'down'));m.song='gymb';
   m.grilles=[];const Zs=[19,14,9,4];Zs.forEach((z,k)=>{for(let x=1;x<W-1;x++)setSolid(m,x,z);for(let x=1;x<W-1;x++)if(x!==5)box(m.group,1,1.6,.3,X+x,.8,z,'#2a2a34',{ol:.02});
    const gr=new THREE.Group();gr.position.set(X+5,0,z);m.group.add(gr);for(let i=-2;i<=2;i++)box(gr,.06,1.6,.06,i*.2,.8,0,'#c9a14a',{ol:false});m.grilles.push(gr)});
   const SEATS=[[21,'godelieve','#5fae3a'],[16,'ronny','#c9a24a'],[11,'ingrid','#7fe0e8'],[6,'masque','#a04ae8']];

@@ -8,13 +8,8 @@ function receiveMon(m){if(S.party.length<6){S.party.push(m);refreshFollower();re
 async function pcMenu(){const f=F(),N='PC de stockage Wagner';sfx(880,.06,'square',.06);sfx(1320,.08,'square',.06);
  if(!f.pcWagner){await say('',`Le PC de la Maison des Lumons. Un logo clignote : « WAGNER STORAGE · bientôt disponible ». ${boxOf().length?`Il garde déjà ${boxOf().length} Lumon${boxOf().length>1?'s':''} en sécurité pour toi.`:''}`);return}
  await say(N,`Connexion au PC de stockage d'Alex Wagner… ${boxOf().length} Lumon${boxOf().length>1?'s':''} rangé${boxOf().length>1?'s':''}.`,{auto:700,fast:true});
- for(;;){const c=await pickList(`PC Wagner · équipe ${S.party.length}/6 · PC ${boxOf().length}`,[{html:'<span class="grow"><b>Retirer un Lumon</b> — du PC vers ton équipe</span>',dis:!boxOf().length},{html:'<span class="grow"><b>Déposer un Lumon</b> — de ton équipe vers le PC</span>',dis:S.party.length<=1},{html:'<span class="grow"><b>Échanger</b> — un Lumon du PC contre un de ton équipe</span>',dis:!boxOf().length}]);
-  if(c<0)break;
-  if(c===0){if(S.party.length>=6){await say(N,"Ton équipe est pleine. Utilise « Échanger » ou dépose d'abord un Lumon.");continue}const j=await pickList('Retirer quel Lumon ?',boxOf().map(m=>({html:partyRow(m)})));if(j<0)continue;const[m]=boxOf().splice(j,1);S.party.push(m);toast('team',`${nm(m)} rejoint ton équipe`)}
-  if(c===1){const j=await pickList('Déposer quel Lumon ?',S.party.map(m=>({html:partyRow(m),dis:SP[m.sp].unique&&m===S.party.find(x=>SP[x.sp].unique)&&m.sp.startsWith('laik')})));if(j<0)continue;if(S.party[j].sp.startsWith('laik')){await say(N,"Laïka refuse catégoriquement d'entrer dans un PC. Elle te regarde comme si tu l'avais trahie.");continue}const[m]=S.party.splice(j,1);boxOf().push(m);toast('team',`${nm(m)} est rangé au PC`)}
-  if(c===2){const j=await pickList('Prendre quel Lumon du PC ?',boxOf().map(m=>({html:partyRow(m)})));if(j<0)continue;const k=await pickList('En échange de quel Lumon ?',S.party.map(m=>({html:partyRow(m),dis:m.sp.startsWith('laik')})));if(k<0)continue;
-   const a=boxOf()[j];boxOf()[j]=S.party[k];S.party[k]=a;toast('team',`${nm(a)} rejoint ton équipe`)}
-  refreshFollower();saveGame()}
+ // v3.4 : écran de boîtes (pcboites.js) : équipe + boîtes de 30 + fiche du Lumon
+ await pcBoxScreen();refreshFollower();saveGame();
  await say(N,"Déconnexion. « Wagner Storage : vos Lumons, notre fierté. » … C'est Alex qui a écrit ce slogan, ça se sent.",{auto:900,fast:true})}
 
 ITEMS.colisprof={n:'Colis de la Prof',d:"Un colis bien ficelé, avec « FRAGILE — Prof. Verhaegen » écrit au marqueur. Quelque chose de rond bouge dedans.",price:0,quest:1};

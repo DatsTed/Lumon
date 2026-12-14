@@ -33,6 +33,12 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'3.4',d:'14 décembre 2026',t:'Grandeur',l:[
+  ['🗄️','Nouveau PC en boîtes',"Ton équipe à gauche, des boîtes de 30 cases, et la fiche lisible du Lumon touché : stats, caractère, potentiel, attaques. On déplace d'un toucher."],
+  ['🏛️','Bruxellia agrandie',"La capitale s'étend vers le sud : Palais de justice visitable (échafaudé !), place de l'Atomilum, échoppes. La Ligue est au bout de l'Allée des Champions."],
+  ['🎯','Coup parfait',"Quand tu attaques, tape au moment où l'anneau touche le cercle doré : dégâts bonus et enchaînements. Jamais en combat auto."],
+  ['🧬','Fusions plus belles',"On reconnaît les deux parents, le dos prend la couleur du second, et un cristal d'Éclat flotte au-dessus de la tête."],
+  ['🍟','Jourdanfritte et Méga',"La barrière de la Route 5 ne se contourne plus, une porte n'est plus bouchée par un buisson, et la Méga-évolution se voit en grand."]]},
  {v:'3.3.1',d:'14 décembre 2026',t:'Évolution visible',l:[
   ['🌱',"Plus d'écran noir à l'évolution","Après un combat, la question « … est prêt à évoluer » était posée sous l'écran noir : on ne voyait rien. L'écran se rallume maintenant avant la question."]]},
  {v:'3.3',d:'12 décembre 2026',t:'Le grand contrôle',l:[

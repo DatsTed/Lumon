@@ -70,10 +70,10 @@ def main():
         ok = combat('F().ch9done', '()=>{runScript(async()=>{await goMap(NAVIRE,6,3,"up");await visserScene()})}', 'Visser')
         verif('Visser -> bons de livraison, fin du chapitre 9', ok and g.js('()=>S.bag.preuves===1&&objText().includes("Nour")'), g.js('()=>objText()'))
         # --- chapitre 10
-        g.js('()=>{runScript(async()=>{await goMap(BRUX,24,20,"up");await ligueEntree()})}'); g.attendre(g.libre(), 60)
-        verif('Ligue fermée avec 7 médailles', g.js('()=>cur===BRUX&&nbMedailles()===7'))
+        g.js('()=>{runScript(async()=>{await goMap(ALLEE,7,6,"up");await ligueEntree()})}'); g.attendre(g.libre(), 60)
+        verif('Ligue fermée avec 7 médailles', g.js('()=>cur===ALLEE&&nbMedailles()===7'))
         verif('Nour, maître de l’arène de Bruxellia : Médaille Manneken', combat('F().badge8', '()=>{runScript(async()=>{await goMap(NWB,5,4,"up");await nwShopMenu("brux")()})}', 'Nour') and g.js('()=>nbMedailles()===8'))
-        ok = combat('F().ligue&&cur===LIGUE', '()=>{runScript(async()=>{await goMap(BRUX,24,20,"up");await ligueEntree()})}', 'Dolba')
+        ok = combat('F().ligue&&cur===LIGUE', '()=>{runScript(async()=>{await goMap(ALLEE,7,6,"up");await ligueEntree()})}', 'Dolba')
         verif('Dolba tient sa promesse, puis la Ligue s’ouvre', ok and g.js('()=>F().dolbaFin===1'), g.js('()=>objText()'))
         g.js('()=>{S.party.forEach(m=>m.hp=1);runScript(ligueSoin)}'); g.attendre(g.libre(), 60)
         verif('Ligue : l’infirmière soigne', g.js('()=>S.party.every(m=>m.hp===m.mhp)'))

@@ -97,6 +97,28 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v3.4 (Grandeur) — 15 décembre 2026
+
+Demande de Ted (2 captures d'un écran de boîtes) : PC inspiré des boîtes, lisible côté stats ; Jourdanfritte (barrière trop avancée, buisson devant une porte) ; Méga plus large ; Bruxellia (le Palais de justice cache l'entrée et le chemin de la Maison des Lumons), ville agrandie, Ligue à l'écart avec une allée digne d'une fin de jeu ; combat plus vivant ; fusions ; clins d'œil.
+
+| # | Où | Bug ou demande | Statut |
+|---|----|-----|--------|
+| 1 | Jourdanfritte | La barrière « travaux » bloquait la colonne x=23, mais la colonne x=24 restait libre : on passait derrière par le bas ou le haut. | **corrigé** : barrière sur toute la colonne de sortie (z 11 à 15), avec poteaux. Test : route 5 inaccessible barrière fermée, accessible ouverte. |
+| 2 | Jourdanfritte (et 4 autres cartes) | Les buissons de décor sont tirés au hasard (`terrain.js`) : l'un tombait juste devant la porte du bas à droite. | **corrigé partout** : au chargement, tout buisson collé à une porte est retiré (5 trouvés : jf ×3, ranch, côte). Test : aucune porte bouchée dans tout le jeu. |
+| 3 | Bruxellia | Le Palais de justice, haut, se plaçait entre la caméra et la Maison des Lumons. | **corrigé** : ville de 26 à 38 rangées, Palais reculé au sud-ouest (visitable), allée dégagée vers la Maison. |
+| 4 | Ligue | La Ligue était un bâtiment parmi d'autres en ville. | **fait** : nouvelle carte « Allée des Champions » (portique, bannières, statue, braseros), la Ligue au bout. Sortie de la Ligue → l'allée. |
+| 5 | Méga-évolution | Le cadrage mesurait la hauteur du Lumon avec les effets (colonne de lumière, éclats) : en élargissant, le Lumon devenait minuscule au loin. | **corrigé** : plan « grandeur » mesuré sur le modèle seul, caméra basse (contre-plongée), à ~6 m. Vu en vrai 3D. |
+| 6 | PC | Liste de choix en 3 menus successifs. | **refait** : écran de boîtes (équipe, 30 cases, fiche, déplacer, filtre, tri), portrait et paysage, sans défilement. |
+| 7 | Combat auto en pause | Le « coup parfait » ne doit pas apparaître quand l'auto joue, mais doit apparaître quand l'auto est en pause (Lumon jamais capturé : c'est toi qui joues). | **réglé** dans la condition. |
+| 8 | Fusions | Chaque partie venait d'un parent au hasard : une fusion pouvait ressembler à un seul parent. | **corrigé** : chaque parent donne au moins 2 parties visibles (test sur 20 fusions : 0 échec). |
+
+**Vérifié** :
+- `tools/test_v34.py` 32/32 : Jourdanfritte, portes, Bruxellia (Maison, Night White, Palais, Allée, routes 3 et 4 atteignables depuis l'entrée sud), allers-retours Bruxellia ↔ Allée ↔ Palais ↔ Route 2, PC (ouverture, 6 + 30 cases, pas de défilement en 360×640, boîte 2, Laïka refuse, dépôt, échange, filtre, fermeture), fusions, coup parfait (anneau, PARFAIT au bon moment, jamais quand l'auto joue).
+- Vrai 3D (`tools/vrai3d.py v34`, `v34b`, `v34c`, `v34d`) : Bruxellia (Maison, sud, Palais, Atomilum, boulevard), Allée (portique, statue, Ligue), intérieur du Palais, Jourdanfritte, PC en portrait et paysage, séquence Méga, fusions de face et de dos. Aucune erreur.
+- Batterie complète, tout vert : test 7/7, audit 3/3, histoire 20/20, ch4 21/21, ch5 25/25, ch6 35/35, combats 11/11, confort OK, flipper 24/24, minijeux 10/10, ranch 12/12, fin 36/36, lot5 41/41, v21 28/28, v22 30/30, v23 26/26, v24 33/33, v25 40/40, v26 31/31, v27 27/27, v28 25/25, v30 17/17, v301 16/16, v31 22/22, v331 7/7, bavard 11/11. Tests adaptés : `test_chapitre4` (dépôt au PC par l'écran de boîtes), `test_fin` (après le refus de la Ligue on reste dans l'Allée), `test_bavard` et `test.py` (le bot ferme l'écran du PC). v22 et v28 ont échoué une fois en parallèle (lenteur) et passent seuls.
+
+**Pas vérifié** : le coup parfait au doigt sur téléphone (le rythme de l'anneau), le rendu réel sur téléphone, l'équilibrage des bonus (+15/+20 %), et les autres villes (non agrandies dans cette version).
+
 ## v3.3.1 (Évolution visible) — 14 décembre 2026
 
 Signalé par Ted (capture : écran entièrement noir) : « des écrans noirs quand un monstre évolue après un combat ».

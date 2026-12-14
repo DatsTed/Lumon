@@ -6,7 +6,7 @@ function buildRoute2(){
   pathLine(T,[[11,39],[11,30],[5,30],[5,20],[16,20],[16,8],[11,8],[11,0]],3);[[3,22],[18,16],[9,33],[13,4]].forEach(([x,z])=>{if(T[z][x]==='.')T[z][x]='f'});
   terrain(m,T);sg(m,13,37,"Route 2 — Charleroc ↑ Bruxellia, plein nord. La brume de Snow s'est levée : bonne route, dresseur !",true);sg(m,13,2,"↑ Bruxellia, la capitale. Night White · Maison des Lumons · Ligue d'Ardenval",true);
   item(m,3,36,'supersirop',1,'r2i1');item(m,18,3,'lumisphere',3,'r2i2');item(m,4,11,'zisoa',1,'r2i3');
-  for(let x=10;x<=12;x++){m.steps[x+','+(H-1)]=()=>goMap(CHARL,19,3,'down');m.steps[x+',0']=()=>goMap(BRUX,14,24,'up')}arrows(m,[[10,0],[11,0],[12,0]],'up');arrows(m,[[10,39],[11,39],[12,39]],'down');
+  for(let x=10;x<=12;x++){m.steps[x+','+(H-1)]=()=>goMap(CHARL,19,3,'down');m.steps[x+',0']=()=>goMap(BRUX,14,36,'up')}arrows(m,[[10,0],[11,0],[12,0]],'up');arrows(m,[[10,39],[11,39],[12,39]],'down');
   m.grassRate=.12;m.wildAt=wildNight(z=>z<20?[['pigeolet',12,14,30],['hannetonne',12,14,25],['terrilou',13,15,25],['gaufrelin',12,13,20]]:[['pigeolet',10,12,35],['gaufrelin',10,12,30],['hannetonne',10,13,25],['terrilou',11,13,10]]);
   const theo=npc(m,'scout',8,25,'left',async()=>say('Scout Théo',F().theo?"Les scouts de Bruxellia, on est les meilleurs ! Enfin… après toi.":"…"));
   m.trainers.push({c:theo,range:3,flag:'theo',name:'Scout Théo',key:'scout',smart:.3,mons:()=>[mkMon('pigeolet',12),mkMon('hannetonne',13)],intro:"Hé ! T'as une médaille de Charleroc ? Montre-moi ce que vaut le Pays Noir !",win:"Waw… Le Pays Noir, ça rigole pas !",reward:['sirop',2]});

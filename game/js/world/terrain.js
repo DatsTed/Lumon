@@ -43,7 +43,7 @@ function terrain(m,T){const H=T.length,W=T[0].length,g=m.group,ox=m.ox,oz=m.oz;m
  if(tufts.length){const im=new THREE.InstancedMesh(new THREE.ConeGeometry(.05,.22,3),tmat('#3f8a30'),tufts.length*3);let k=0;tufts.forEach(([x,z])=>{for(let j=0;j<3;j++){dm.position.set(ox+x-.3+hsh(x,z,j+5)*.6,.2,oz+z-.3+hsh(z,x,j+7)*.6);dm.rotation.set(0,j,(j-1)*.25);dm.updateMatrix();im.setMatrixAt(k++,dm.matrix)}});dm.rotation.set(0,0,0);g.add(im)}
  peb.forEach(([x,z])=>tp(g,DOD,'#9a958e',ox+x-.25+hsh(x,z,8)*.5,.14,oz+z-.25+hsh(x,z,9)*.5,.09,.06,.08,{th:.015,r:[x,z,0]}));
  mush.forEach(([x,z])=>{const px=ox+x-.2+hsh(x,z,4)*.4,pz=oz+z-.2+hsh(x,z,6)*.4;tp(g,CYL,'#f3ead8',px,.17,pz,.035,.12,.035,{th:.01});tp(g,HEMI,'#d8232a',px,.22,pz,.11,.08,.11,{th:.015});tp(g,SPH,'#ffffff',px+.04,.27,pz+.03,.018,.012,.018,{ol:false})});
- bush.forEach(([x,z])=>{const px=ox+x,pz=oz+z;for(let j=0;j<3;j++)tp(g,SPH,j%2?'#3f8f35':'#4a9e3c',px+(j-1)*.22,.25+(j%2)*.08,pz-.05,.24,.2,.22,{th:.025});setSolid(m,x,z)});
+ bush.forEach(([x,z])=>{const px=ox+x,pz=oz+z,L=(m.bushM||(m.bushM={}))[x+','+z]=[];for(let j=0;j<3;j++)L.push(tp(g,SPH,j%2?'#3f8f35':'#4a9e3c',px+(j-1)*.22,.25+(j%2)*.08,pz-.05,.24,.2,.22,{th:.025}));setSolid(m,x,z)});
  if(water.length){const wm=new THREE.MeshToonMaterial({color:'#4aa3e0',gradientMap:GRAD,transparent:true,opacity:.88,emissive:'#2a6aa0',emissiveIntensity:.25});
   const wi=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-PI/2),wm,water.length);water.forEach(([x,z],k)=>{dm.position.set(ox+x,-.05,oz+z);dm.updateMatrix();wi.setMatrixAt(k,dm.matrix)});g.add(wi);
   m.anim.push(t=>wm.emissiveIntensity=.22+Math.sin(t*1.6)*.06);

@@ -579,6 +579,80 @@ def evo(g, out):
     snap(g, out + '/evo_fin.png', 800)
 
 
+def v34(g, out):
+    """v3.4 : Bruxellia agrandie, Palais de justice, Allée des Champions, Jourdanfritte, PC en boîtes, Méga plus large."""
+    g.js('()=>{S.clock=12*60;dayWeather=()=>"clair";updateEnv();F().brux=1;F().alias=1;F().allee=1;F().pcWagner=1}')
+    for nom, js in [('brux_maison', 'goMap(BRUX,6,15,"up")'), ('brux_sud', 'goMap(BRUX,14,33,"up")'), ('brux_palais', 'goMap(BRUX,7,31,"up")'), ('brux_atomilum', 'goMap(BRUX,19,27,"up")'),
+                    ('brux_boulevard', 'goMap(BRUX,25,29,"right")'), ('allee_entree', 'goMap(ALLEE,7,37,"up")'), ('allee_statue', 'goMap(ALLEE,7,23,"up")'), ('allee_ligue', 'goMap(ALLEE,7,9,"up")'),
+                    ('palais_int', 'goMap(PALAIS,6,9,"up")'), ('jf_barriere', 'goMap(JF,21,13,"right")'), ('jf_porte', 'goMap(JF,20,20,"up")')]:
+        g.js('()=>{runScript(async()=>{await %s})}' % js); g.p.clock.run_for(1800); snap(g, out + '/v34_%s.png' % nom, 600)
+    g.js('()=>{S.party.length=0;S.box=[];for(const s of["laikador","chicorin","witloof","pigeolet","cerbiscuit"])S.party.push(mkMon(s,12+S.party.length*3));for(let i=0;i<22;i++)S.box.push(mkMon(DEX[(i*3)%40],5+i));refreshFollower();window.__auto=false;runScript(async()=>{await pcMenu()})}')
+    for _ in range(10):
+        g.p.clock.run_for(500); g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+    snap(g, out + '/v34_pc.png', 1500)
+    g.js('()=>{const c=s=>document.querySelector("#pcbOv "+s).click();c(".pcbGrid .pcbC[data-i=\'4\']")}'); snap(g, out + '/v34_pc_fiche.png', 1200)
+    g.p.set_viewport_size({'width': 800, 'height': 400}); snap(g, out + '/v34_pc_paysage.png', 1200); g.p.set_viewport_size({'width': 400, 'height': 800})
+    g.js('()=>{document.getElementById("pcX").click();window.__auto=true}'); g.p.clock.run_for(2000)
+    # Méga : plan large
+    g.js('()=>{S.party.length=0;const m=mkMon("cerbiscuit",40);S.party.push(m);S.bag.braceletEclat=1;window.__auto=false;OPT.bauto=0;const f=mkMon("pigeolet",30);f.spd=1;runScript(async()=>{await goMap(ROUTE,12,30,"up");await battle({wild:f})})}')
+    for _ in range(40):
+        g.p.clock.run_for(500)
+        if g.js('()=>!!document.getElementById("a1")&&document.getElementById("a1").offsetParent!==null'): break
+        g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+    g.js('()=>megaGain(100)'); g.js('()=>document.getElementById("megaBtn").click()')
+    for i in range(16):
+        g.p.clock.run_for(400); snap(g, out + '/v34_mega_%02d.png' % i)
+        g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+
+
+def v34b(g, out):
+    """v3.4 (2e passe) : dômes du Palais et de la Ligue, plan Méga resserré, fusions avec marque d'Éclat."""
+    g.js('()=>{S.clock=12*60;dayWeather=()=>"clair";updateEnv();F().brux=1;F().alias=1;F().allee=1}')
+    for nom, js in [('palais', 'goMap(BRUX,6,32,"up")'), ('ligue', 'goMap(ALLEE,7,10,"up")')]:
+        g.js('()=>{runScript(async()=>{await %s})}' % js); g.p.clock.run_for(1800); snap(g, out + '/v34b_%s.png' % nom, 600)
+    g.js('()=>{S.party.length=0;const m=mkMon("cerbiscuit",40);S.party.push(m);S.bag.braceletEclat=1;window.__auto=false;OPT.bauto=0;const f=mkMon("pigeolet",30);f.spd=1;runScript(async()=>{await goMap(ROUTE,12,30,"up");await battle({wild:f})})}')
+    for _ in range(40):
+        g.p.clock.run_for(500)
+        if g.js('()=>!!document.getElementById("a1")&&document.getElementById("a1").offsetParent!==null'): break
+        g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+    g.js('()=>megaGain(100)'); g.js('()=>document.getElementById("megaBtn").click()')
+    for i in range(12):
+        g.p.clock.run_for(400); snap(g, out + '/v34b_mega_%02d.png' % i)
+        g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+    g.js('()=>{OPT.bauto=1;window.__auto=true}')
+    for _ in range(200):
+        g.p.clock.run_for(300)
+        if g.js('()=>!B&&!busy'): break
+    fusions(g, out)
+
+
+def v34c(g, out):
+    """v3.4 : plan « grandeur » de la Méga (mesure + captures)."""
+    g.js('()=>{S.clock=12*60;dayWeather=()=>"clair";updateEnv();S.party.length=0;const m=mkMon("cerbiscuit",40);S.party.push(m);S.bag.braceletEclat=1;window.__auto=false;OPT.bauto=0;const f=mkMon("pigeolet",30);f.spd=1;runScript(async()=>{await goMap(ROUTE,12,30,"up");await battle({wild:f})})}')
+    for _ in range(40):
+        g.p.clock.run_for(500)
+        if g.js('()=>!!document.getElementById("a1")&&document.getElementById("a1").offsetParent!==null'): break
+        g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+    g.js('()=>megaGain(100)'); g.js('()=>document.getElementById("megaBtn").click()')
+    for i in range(10):
+        g.p.clock.run_for(450); snap(g, out + '/v34c_mega_%02d.png' % i)
+        g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+    print('caméra méga :', g.js('()=>window.__megaCam'))
+
+def v34d(g, out):
+    """v3.4 : fusions (parents reconnaissables, dos bicolore, marque d'Éclat) vues de face et de dos."""
+    g.js('()=>{S.clock=12*60;dayWeather=()=>"clair";updateEnv();window.__auto=false;OPT.bauto=0;const P=[["chicorin","charbonnet"],["moulinet","pigeolet"],["charbonnet","moulinet"]];window.__fz=P.map(([a,b])=>fuse(mkMon(a,20),mkMon(b,20)));runScript(async()=>{await goMap(ROUTE,12,30,"up");await battle({wild:__fz[0]})})}')
+    for _ in range(40):
+        g.p.clock.run_for(500)
+        if g.js('()=>!!document.getElementById("a1")&&document.getElementById("a1").offsetParent!==null'): break
+        g.js('()=>{const d=document.getElementById("dlg");if(d.style.display==="block")d.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}))}')
+    for k in range(3):
+        g.js("""(k)=>{const r=B.fm;const m=__fz[k];const nr=monModel(m.sp);nr.g.position.copy(r.g.position);nr.g.rotation.y=r.g.rotation.y;r.g.parent.add(nr.g);r.g.visible=false;if(window.__last)__last.visible=false;window.__last=nr.g;
+          const P=nr.g.position;camMode='free';camera.position.set(P.x+2.2,1.3,P.z+2.6);camera.lookAt(P.x,.6,P.z)}""", k)
+        snap(g, out + '/v34d_fusion_%d_face.png' % k, 600)
+        g.js('()=>{const P=__last.position;camera.position.set(P.x-2.2,1.4,P.z-2.6);camera.lookAt(P.x,.6,P.z)}'); snap(g, out + '/v34d_fusion_%d_dos.png' % k, 400)
+    print('fusions :', g.js('()=>__fz.map(m=>SP[m.sp].n+" "+JSON.stringify([SP[m.sp].G.body,SP[m.sp].G.fa,SP[m.sp].G.fb]))'))
+
 if __name__ == '__main__':
     sc = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('TEMP', '.')
     os.makedirs(out, exist_ok=True)

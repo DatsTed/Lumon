@@ -18,7 +18,10 @@ function buildJourdanfritte(){
   sg(m,4,12,"Jourdanfritte — « La place où les frites sont reines. » Night White · Smile and Eat · Friterie de la Place",true);
   for(let z=10;z<=12;z++)m.steps['0,'+z]=()=>goMap(ROUTE3,30,9,'left');
   for(let z=12;z<=14;z++)m.steps[(W-1)+','+z]=()=>goMap(ROUTE5,1,8,'right');arrows(m,[[W-1,12],[W-1,13],[W-1,14]],'right');
-  {const gate=box(g,.16,.16,3.2,m.ox+23.5,.8,m.oz+13,'#d8232a',{ol:.02});m.anim.push(()=>{const c=!F().ch4done;gate.visible=c;for(let z=12;z<=14;z++)setSolid(m,23,z,c?1:0)});
+  {/* v3.4 : la barrière ferme toute la colonne x=24 (z 11 à 15) : avant, on passait derrière elle par la colonne libre */
+   const gate=new THREE.Group();g.add(gate);box(gate,.16,.16,5.1,m.ox+24,.85,m.oz+13,'#d8232a',{ol:.02});box(gate,.12,.12,5.1,m.ox+24,.45,m.oz+13,'#ffffff',{ol:.02});
+   for(const dz of[-2.4,0,2.4])box(gate,.14,1,.14,m.ox+24,.5,m.oz+13+dz,'#3a3a40',{ol:.02});
+   m.anim.push(()=>{const c=!F().ch4done;gate.visible=c;const est=cur===m&&player&&player.g.position.x-m.ox>23.6;for(let z=11;z<=15;z++)setSolid(m,24,z,c&&!est?1:0)});
    sg(m,22,11,"Route 5 → Liègenoir. (Barrière : « Route fermée — travaux », signé « la Commune ». Quelqu'un a ajouté : « travaux de quoi ? »)",false)}arrows(m,[[0,10],[0,11],[0,12]],'left');
   wand(npc(m,'miner',11,12,'down',async()=>{if(await huile('roger'))return;await say('Monsieur Roger',"Ça fait quarante ans que je mange mes frites sur cette place. Le secret ? Toujours manger debout. Les frites, ça se mange debout.")}));
   wand(npc(m,'kid',16,13,'left',async()=>{if(await huile('ines'))return;await say('Petite Inès',"Jalal, du Smile and Eat, il a les plus beaux cheveux du monde. Il dit que c'est grâce à l'huile d'olive.")}));

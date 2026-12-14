@@ -60,7 +60,7 @@ async function useMove(side,mi){const a=side==='p'?B.me:foeM(),d=side==='p'?foeM
  if(v.p){if(OPT.anim)await cineAttack(side,ar,dr,()=>vfxAttack(v.t,ar,dr,effOf(v.t,typesOf(d)),mid));else await tween(160,k=>ar.g.position.y=ar.base.y+Math.sin(k*PI)*.2);
   const e=effOf(v.t,typesOf(d));if(e===0){await msg(`Ça n'affecte pas ${label(side==='p'?'f':'p')}…`);return}
   const A=a.atk*stg(as.atk)*(a.status==='brn'?.5:1),D=d.def*stg(ds.def),crit=rnd()<critRate(a,v);let dmg=Math.floor(Math.floor(Math.floor(2*a.lv/5+2)*v.p*A/D)/50)+2;
-  dmg=Math.max(1,Math.floor(dmg*(typesOf(a).includes(v.t)?1.5:1)*e*(crit?1.5:1)*(.85+rnd()*.15)));
+  dmg=Math.max(1,Math.floor(dmg*(typesOf(a).includes(v.t)?1.5:1)*e*(crit?1.5:1)*(.85+rnd()*.15)*(side==='p'&&B.qmul?B.qmul:1)));
   if(SP[d.sp].unique&&d===B.me&&(d.fr||0)>=180&&dmg>=d.hp&&d.hp>1&&rnd()<.25){dmg=d.hp-1;B.endure=1}
   d.hp=Math.max(0,d.hp-dmg);hitNum(dr,'-'+dmg,e>1?'#ffd84a':crit?'#ff3b5c':'#ffffff');await hitFx(dr);hud();await sleep(300);if(B.endure){B.endure=0;await msg(`${nm(d)} tient bon pour toi ! Votre lien est trop fort.`)}
   if(crit){camShake(320,.18);burstAt(dr.base.clone().setY(1),'star',14,1.4,.4,500);await msg("Coup critique !")}if(e>1)await msg("C'est super efficace !");else if(e<1)await msg("Ce n'est pas très efficace…");

@@ -63,6 +63,10 @@ function megaOverlay(txt,sub,col){const o=$('megaOv');o.style.setProperty('--mc'
 // plan de côté (perpendiculaire à l'axe des deux Lumons) : l'adversaire ne bouche jamais la vue
 function megaShot(P,oth,r,k){const Q=oth?oth.base:new V(P.x,0,P.z+4),d=new V(Q.x-P.x,0,Q.z-P.z).normalize(),h=Math.max(.8,new THREE.Box3().setFromObject(r.g).getSize(new V()).y),R=(2+h*1.4)*k;
  return[new V(P.x-d.z*R-d.x*R*.25,.5+h*.75,P.z+d.x*R-d.z*R*.25),P.clone().setY(h*.5)]}
+// v3.4 : plan « grandeur » du rugissement : un peu plus large que le plan de transformation, caméra basse qui regarde vers le haut.
+// La hauteur est mesurée sur le modèle seul (r.inner) : les effets (colonne de lumière, éclats) faussaient le cadrage.
+function megaShotGrand(P,oth,r){const Q=oth?oth.base:new V(P.x,0,P.z+4),d=new V(Q.x-P.x,0,Q.z-P.z).normalize(),h=Math.min(4,Math.max(.8,new THREE.Box3().setFromObject(r.inner||r.g).getSize(new V()).y)),R=2.2+h*1.9;
+ return[new V(P.x-d.z*R-d.x*R*.3,.35,P.z+d.x*R-d.z*R*.3),P.clone().setY(h*.62)]}
 async function megaEvolve(side){const m=side==='p'?B.me:foeM(),r0=side==='p'?B.pm:B.fm,M=MEGA[m.sp],oth=side==='p'?B.fm:B.pm;if(!M||!r0)return false;
  const menu=$('bMenu');if(menu)menu.style.visibility='hidden';$('megaBtn').style.display='none';const old=nm(m),P=r0.base.clone(),col=M.col;
  if(side==='p')B.pMega=1;else B.fMega=1;try{$('hint').classList.remove('on')}catch(e){}
@@ -89,13 +93,16 @@ async function megaEvolve(side){const m=side==='p'?B.me:foeM(),r0=side==='p'?B.p
   // 4. éclatement
   const shards=[];for(let k=0;k<18;k++){const s=tp(fx,new THREE.OctahedronGeometry(1),k%2?'#ffffff':col,P.x,.8,P.z,.12,.2,.12,{ol:false,emi:col});s.v=new V(Math.cos(k*.35*PI)*(2+Math.random()*2),2+Math.random()*3,Math.sin(k*.35*PI)*(2+Math.random()*2));shards.push(s)}
   const wave=tp(fx,TOR,col,P.x,.15,P.z,.5,.5,.5,{r:[PI/2,0,0],ol:false,m:new THREE.MeshBasicMaterial({color:col,transparent:true})});
+  // v3.4 : plan large en contre-plongée pour sentir la taille de la forme Méga (Ted : « dézoome, sensation de grandeur »)
   if(OPT.anim){const[C,L]=megaShot(P,oth,r,1.5);camGo(C,L,800,0)}
   try{fanfare()}catch(e){}sfx(160,.6,'sawtooth',.18);for(const n of[523,659,784,1046,1318])megaTone(n,.4,'triangle',.07,(n-523)/2600);
   await tween(900,k=>{coc.material.opacity=.95*(1-k);coc.scale.setScalar(1.4+k*1.6);r.g.scale.setScalar(r.sc*Math.min(1,ease(k)*1.12));pil.material.opacity=.45*(1-k);
    wave.scale.setScalar(.5+k*6);wave.material.opacity=1-k;shards.forEach(s=>{s.position.addScaledVector(s.v,.016);s.v.y-=.09;s.rotation.x+=.2;s.rotation.y+=.15})});
   r.g.scale.setScalar(r.sc);
   // 5. rugissement
-  try{cryPlay&&cryPlay(m.sp)}catch(e){}sfx(110,.5,'square',.12);await tween(500,k=>{r.g.position.y=r.base.y+Math.sin(k*PI)*.35});
+  try{cryPlay&&cryPlay(m.sp)}catch(e){}sfx(110,.5,'square',.12);
+  if(OPT.anim){const[C,L]=megaShotGrand(P,oth,r);window.__megaCam=[+C.distanceTo(P).toFixed(2),+C.y.toFixed(2),+L.y.toFixed(2)];camGo(C,L,1500,0);camShake(450,.18)}
+  await tween(500,k=>{r.g.position.y=r.base.y+Math.sin(k*PI)*.35});await sleep(OPT.anim?700:0);
   hud();if(side==='p')megaGauge();
   await msg(`${old} méga-évolue en ${M.n} !`);
   if(M.t.join()!==SP[m._spBase].t.join())await msg(`${M.n} est maintenant de type ${M.t.join(' et ')} !`);

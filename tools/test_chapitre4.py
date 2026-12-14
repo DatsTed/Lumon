@@ -66,11 +66,11 @@ def main():
         verif('grue du port + Snow et MC Sambre en 2 contre 2 -> fin du chapitre 4', ok and g.js('()=>F().grue&&window.__slots>=4&&S.bag.masterlumi>=1'), g.js('()=>objText()+" | duo:"+window.__slots'))
         verif('défaite à Anversaille -> Maison des Lumons d’Anversaille', g.js('()=>respawnCentre(ROUTE4)===CENTREA&&respawnCentre(ANV)===CENTREA'))
         # --- PC Wagner : déposer / retirer
-        g.js('()=>{window.__b0=S.box.length;window.__p0=S.party.length;window.__choix=[];runScript(async()=>{await goMap(CENTREA,4,4,"up");await pcMenu()})}')
-        g.p.clock.run_for(3000)
-        g.js('''()=>{window.__auto=false;let step=0;window.__pcb=setInterval(()=>{const d=document.getElementById('dlg');if(d.style.display==='block'){d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return}
-          if(!document.getElementById('pick').classList.contains('show'))return;const rows=[...document.querySelectorAll('#pList .prow:not(.dis)')];
-          if(step===0){rows[1].click();step=1}else if(step===1){rows[rows.length-1].click();step=2}else{document.getElementById('pBack').click()}},250)}''')
+        g.js('()=>{window.__auto=false;window.__b0=S.box.length;window.__p0=S.party.length;window.__choix=[];runScript(async()=>{await goMap(CENTREA,4,4,"up");await pcMenu()})}')
+        g.js('''()=>{let step=0;window.__pcb=setInterval(()=>{const d=document.getElementById('dlg');if(d.style.display==='block'){d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return}
+          const O=document.getElementById('pcbOv');if(!O||!O.classList.contains('show'))return;const c=s=>O.querySelector(s).click();
+          // v3.4 : écran de boîtes : on touche le dernier Lumon de l'équipe, « Déplacer », puis une case vide de la boîte, et on ferme
+          if(step===0){c('.pcbTeam .pcbC[data-i="'+(S.party.length-1)+'"]');c('#pcbMove');c('.pcbGrid .pcbC.vide');step=1}else{c('#pcX')}},250)}''')
         ok = g.attendre(g.libre() + '&&S.box.length===window.__b0+1', 120)
         g.js('()=>{clearInterval(window.__pcb);window.__auto=true}')
         verif('PC Wagner : déposer un Lumon', ok, g.js('()=>S.party.length+" / "+S.box.length'))
