@@ -97,6 +97,23 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v4.1 (Maneblussers) — 15 décembre 2026
+
+Suite de la nuit de travail : la Route 4 s'agrandit.
+
+| # | Où | Bug ou demande | Statut |
+|---|----|-----|--------|
+| 1 | Route 4 | Rien à côté de la route, après le pont-levis. | **fait** : Malines (Grand-Place, tour Saint-Rombaut, caserne, école de carillon, Opsinjoorke) et la quête « Les Éteigneurs de Lune ». |
+| 2 | Malines, de nuit (vrai 3D) | Deux lunes dans le ciel : la lune du jeu (`jour-nuit.js`) et celle de la quête. | **corrigé** : la lune de la quête ne s'affiche que de jour ; de nuit, c'est la vraie lune du ciel. La caméra de la révélation regarde dans sa direction, et les nuages sont posés sur cette ligne : la lune apparaît pile au-dessus de la tour, de jour comme de nuit (vérifié en image). |
+| 3 | Cinématique | Le premier plan coupait la brigade au pied de la tour. | **corrigé** : plan plus large. |
+
+**Vérifié** :
+- `tools/test_v41.py` 20/20 : accès (depuis le nord du canal), aucune porte bouchée, branchements, « feu » visible et lune cachée avant la quête (vrais booléens), les trois tâches (dont la mauvaise note au carillon, qui ne donne pas l'échelle), cinématique, feu éteint, nuages cachés, figurants partis, succès, journal, aucune erreur JS.
+- Vrai 3D (`tools/vrai3d.py v41`, `v41b`, `v41c`) : sortie ouest de la Route 4, Grand-Place de nuit, tour et lueur, Opsinjoorke, cinématique, et le ciel de la révélation de nuit et de jour (une seule lune, au-dessus de la tour). Aucune erreur JS.
+- Batterie : test 7/7 (nouvelle partie et version empaquetée), v40 26/26, v35 66/66, histoire 20/20, ranch 12/12, bavard 11/11 (aucun blocage, Malines comprise).
+
+**Pas vérifié** : l'échelle et les seaux en plein mouvement en image (l'outil de capture va trop vite pour ces tweens : la logique est vue par le test) ; le toucher sur téléphone ; le son.
+
 ## v4.0 (Le cheval Bayard) — 15 décembre 2026
 
 Suite de la nuit de travail : la Route 6 s'agrandit, et une incohérence de la v3.7 est corrigée.

@@ -713,6 +713,39 @@ def v36c(g, out):
     for k in range(10):
         g.p.clock.run_for(900); time.sleep(.2); snap(g, out + '/v36c_dynamo_%d.png' % k)
 
+def v41(g, out):
+    """v4.1 : Malines (Grand-Place, tour Saint-Rombaut, Opsinjoorke) et la légende des éteigneurs de lune."""
+    import time
+    def vue(code, nom, ms=1800):
+        g.js('()=>{window.__auto=false;runScript(async()=>{%s})}' % code); g.p.clock.run_for(ms); time.sleep(.3); snap(g, out + '/v41_' + nom + '.png')
+    g.js('()=>{S.clock=21*60;dayWeather=()=>"clair";updateEnv();window.__auto=false}')
+    vue('await goMap(ROUTE4,3,11,"left")', 'route4_ouest', 2500)
+    vue('await goMap(MALINES,21,10,"left")', 'place', 2500)
+    vue('await goMap(MALINES,10,7,"up")', 'tour', 2200)
+    vue('await goMap(MALINES,19,14,"up")', 'opsinjoorke', 2000)
+    g.js('()=>{camMode="free";const X=MALINES.ox;camera.position.set(X+14,9,20);camera.lookAt(X+10,7,3)}'); vue('await goMap(MALINES,14,12,"up");camMode="free";camera.position.set(MALINES.ox+14,9,20);camera.lookAt(MALINES.ox+10,7,3)', 'tour_feu', 1200)
+    g.js('()=>{camMode="follow";const f=F();f.mlQ=2;f.mlA=f.mlB=f.mlC=1;window.__auto=false;runScript(async()=>{await goMap(MALINES,12,8,"up");await jefTalk()})}')
+    for k in range(40):
+        g.p.clock.run_for(450); time.sleep(.15); snap(g, out + '/v41_fin_%02d.png' % k)
+
+def v41b(g, out):
+    """v4.1 : la cinématique des éteigneurs de lune seule."""
+    import time
+    g.js('()=>{S.clock=21*60;dayWeather=()=>"clair";updateEnv();const f=F();f.mlQ=2;f.mlA=f.mlB=f.mlC=1;window.__auto=false;runScript(async()=>{await goMap(MALINES,12,8,"up");await jefTalk()})}')
+    for k in range(36):
+        g.p.clock.run_for(450); time.sleep(.15); snap(g, out + '/v41b_%02d.png' % k)
+
+def v41c(g, out):
+    """v4.1 : le ciel de Malines après la quête (lune seule ?)."""
+    import time
+    g.js('()=>{S.clock=21*60;dayWeather=()=>"clair";updateEnv();F().mlQ=3;window.__auto=false;runScript(async()=>{await goMap(MALINES,14,12,"up")})}')
+    g.p.clock.run_for(2500); time.sleep(.3)
+    g.js('()=>{camMode="free";const X=MALINES.ox;camera.position.set(X+15.4,6.6,14.4);camera.lookAt(X+9.5,13.5,2.5)}'); snap(g, out + '/v41c_ciel.png', 800)
+    print('lune ciel (écran) :', g.js('()=>{const v=ENV.moon.position.clone().project(camera);return [ENV.moon.visible,+v.x.toFixed(2),+v.y.toFixed(2),[ENV.moon.position.x-camera.position.x,ENV.moon.position.z-camera.position.z].map(n=>+n.toFixed(0))]}'))
+    g.js('()=>{S.clock=13*60;updateEnv()}'); g.p.clock.run_for(600); g.js('()=>{const X=MALINES.ox;camera.position.set(X+15.4,6.6,14.4);camera.lookAt(X+9.5,13.5,2.5)}'); snap(g, out + '/v41c_jour.png', 800)
+    print(g.js('()=>[F().mlQ,MALINES.revele,MALINES.nuages.map(n=>n.visible),MALINES.group.visible,MAPS.malines===MALINES,Object.values(MAPS).filter(m=>m.id==="malines").length]'))
+    print(g.js('()=>{let e=null;try{MALINES.anim.forEach((f,i)=>{try{f(1,.016)}catch(x){e=[i,String(x)]}})}catch(x){};return [e,MALINES.nuages.map(n=>n.visible)]}'))
+
 def v40b(g, out):
     """v4.0 : le bond de Bayardin seul (images rapprochées)."""
     import time

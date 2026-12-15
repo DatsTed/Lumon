@@ -2,8 +2,8 @@
    Le canal et le pont de l'éclusier Marcel (énigme), la rencontre avec Luciole (son secret), dresseurs, herbes hautes. */
 let ROUTE4=null;
 function buildRoute4(){
- {const W=22,H=40,m=ROUTE4=makeMap('route4',W,H,1300,0,'route'),g=m.group,T=grid(W,H);treesRim(T,W,H,(x,z)=>x>=10&&x<=12&&(z===0||z===H-1));
-  for(let z=0;z<H;z++){T[z][1]='T';T[z][W-2]='T'}
+ {const W=22,H=40,m=ROUTE4=makeMap('route4',W,H,1300,0,'route'),g=m.group,T=grid(W,H);treesRim(T,W,H,(x,z)=>(x>=10&&x<=12&&(z===0||z===H-1))||(x===0&&z>=10&&z<=12));
+  for(let z=0;z<H;z++){T[z][1]='T';T[z][W-2]='T'}rect(T,0,10,4,12,'#');
   rect(T,2,22,19,23,'~');rect(T,2,30,8,36,'g');rect(T,13,8,19,13,'g');rect(T,3,9,8,14,'g');rect(T,14,31,19,35,'g');
   pathLine(T,[[11,39],[11,28],[16,28],[16,16],[6,16],[6,6],[11,6],[11,0]],3);
   [[4,26],[18,25],[9,19],[13,3],[4,3],[18,38],[3,39]].forEach(([x,z])=>{if(T[z]&&T[z][x]==='.')T[z][x]='T'});[[3,18],[19,18],[9,34],[14,5]].forEach(([x,z])=>{if(T[z][x]==='.')T[z][x]='f'});

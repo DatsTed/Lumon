@@ -33,6 +33,8 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'4.1',d:'15 décembre 2026',t:'Maneblussers',l:[
+  ['🌕','Route 4 : Malines',"Après le pont-levis, un chemin part vers l'ouest : la Grand-Place, la tour Saint-Rombaut et ses cadrans géants, l'école de carillon, l'Opsinjoorke qui vole dans son drap. Quête : le sommet de la tour rougeoie, « Au feu ! »… À toi de rassembler la brigade."]]},
  {v:'4.0',d:'15 décembre 2026',t:'Le cheval Bayard',l:[
   ['🎷','Route 6 : Dinant',"Un chemin part vers l'est, au bord de la Meuse : le pont aux saxophones géants, la collégiale et son bulbe, la citadelle et ses 408 marches, la maison de Monsieur Sax, le Rocher Bayard. Quête : retrouve les quatre fers de Bayard… et vois le cheval de la légende franchir la Meuse."],
   ['🦇','Grottes de Remouchamps',"Les grottes de la v3.7, à l'ouest de la Route 7, portaient le même nom que la Grotte de Han, juste à côté. Elles s'appellent maintenant les grottes de Remouchamps, avec leur Cathédrale et le Rubicon, la plus longue rivière souterraine qu'on visite en barque."]]},
