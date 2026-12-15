@@ -97,6 +97,28 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v3.5 (Cœur de ville) — 15 décembre 2026
+
+Demande de Ted (nuit de travail, 4 photos de Pokédex) : agrandir villes et routes, bâtiments explorables, quêtes cohérentes avec cinématiques, menus au design cohérent avec leur catégorie (Lumidex façon Pokédex), œufs, ranch et reproduction avec une interface claire, finaliser sans bug.
+
+| # | Où | Bug ou demande | Statut |
+|---|----|-----|--------|
+| 1 | Lumidex | Fiche dans un panneau du bas. | **refait** : appareil rouge (lentille, voyants, écran 3D, pages INFO/STATS/NOM, habitat, croix), portrait et paysage, texte qui rétrécit au lieu de défiler. |
+| 2 | Lumidex (1er essai) | Le haut de l'appareil était opaque (on ne voyait pas le Lumon), l'appareil trop étroit (`.ov` centre ses enfants), le paysage cassé, le joystick par-dessus. | **corrigé** (vu en vrai 3D) : écran transparent, appareil pleine largeur, deux volets en paysage, caméra reculée (zoom 0,8 remis à 1 en sortant), joystick masqué. |
+| 3 | Ranch | Menus successifs (enclos, couveuse) peu lisibles. | **refait** : tableau de l'élevage sur un écran (enclos, entente, prochain œuf, couveuse, œufs, objets), choix en tuiles. |
+| 4 | Menus | Tout en cuir. | **fait** : un habillage par catégorie (équipe, options, succès, boutiques, labo, couveuse, journal) ; le sac (cuir), la carte (parchemin) et le Lumidex gardent le leur. |
+| 5 | Fiche d'un Lumon | Ouverte depuis l'équipe, elle gardait l'habillage « équipe » et débordait (test v3.0.1). | **corrigé** : la fiche remet le cuir, les panneaux ADN prennent le labo. |
+| 6 | Villes | Charleroc, Anversaille et Gandoux sans lieux à visiter. | **fait** : Bois du Cazier (Charleroc est), Quartier du Diamant (Anversaille ouest), Beffroi de Gandoux (qui n'était qu'un décor traversable : il est maintenant solide, avec une porte). |
+| 7 | Quête du Sonneur | Perdre le combat validait quand même la quête. | **corrigé** : la quête n'est validée qu'en cas de victoire ou de capture. |
+| 8 | Éclosion | Un œuf blanc qui tremble puis un flash. | **refait** : couleurs du type, fissures, halo, poussée de caméra, coquille qui éclate, confettis, bébé qui rebondit. |
+
+**Vérifié** :
+- `tools/test_v35.py` 66/66 : Lumidex (ouverture, fiche, pages, ◀ ▶, pas de défilement, fermeture, galerie hors Lumidex inchangée, compteur de la liste, habitat), tableau de l'élevage (tient en 360×640 et en 800×400, confier en tuiles avec Laïka grisée, entente, pommes, couveuse, œuf ramassé, éclosion depuis le tableau, reprendre), accès à tous les nouveaux lieux, aucune porte bouchée, les trois quêtes jouées de bout en bout (dont les mauvaises réponses), journal.
+- Vrai 3D (`tools/vrai3d.py v35ldx`, `v35q`, `v35h`) : Lumidex portrait, paysage, 360 px ; Bois du Cazier (rue, chevalement vu d'en haut, musée et cage, galerie), Quartier et Tour du Diamant, salle des marchés, coffre, beffroi de Gandoux, carillon, balcon, cinématique du mémorial ; éclosion image par image. Aucune erreur JS.
+- Batterie complète, tout vert : test 7/7 (nouvelle partie et version empaquetée), audit 3/3, histoire 20/20, ch4 21/21, ch5 25/25, ch6 35/35, combats 11/11, confort OK, flipper 24/24, minijeux 10/10, ranch 12/12, fin 36/36, lot5 41/41, v21 28/28, v22 30/30, v23 26/26, v24 33/33, v25 40/40, v26 31/31, v27 27/27, v28 25/25, v30 17/17, v301 16/16, v31 22/22, v331 7/7, v34 32/32. Ch5 (24/25) et v301 (15/16) avaient échoué une fois sous charge : relancés seuls, verts (v301 après la correction n° 5).
+
+**Pas vérifié** : le toucher sur téléphone (croix du Lumidex, glissé, tuiles du Ranch, cloches), le rendu réel sur téléphone, l'équilibrage des combats de quête (Bling, le Sonneur, le pilleur de cuivre : niveaux calés sur ton meilleur Lumon), le son des cloches. Les autres villes et les routes ne sont pas encore agrandies.
+
 ## v3.4 (Grandeur) — 15 décembre 2026
 
 Demande de Ted (2 captures d'un écran de boîtes) : PC inspiré des boîtes, lisible côté stats ; Jourdanfritte (barrière trop avancée, buisson devant une porte) ; Méga plus large ; Bruxellia (le Palais de justice cache l'entrée et le chemin de la Maison des Lumons), ville agrandie, Ligue à l'écart avec une allée digne d'une fin de jeu ; combat plus vivant ; fusions ; clins d'œil.

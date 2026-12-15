@@ -689,6 +689,13 @@ def v35q(g, out):
     for k in range(6):
         g.p.clock.run_for(1400); time.sleep(.2); snap(g, out + '/v35q_memorial_%d.png' % k)
 
+def v35h(g, out):
+    """v3.5 : éclosion (fissures, coquille qui éclate, bébé qui rebondit)."""
+    import time
+    g.js('()=>{S.clock=12*60;updateEnv();if(S.party.length>=6)S.party.length=5;const e=mkEgg("charbonnet");e.left=0;S.eggs=[e];window.__auto=true;runScript(async()=>{await hatch(e)})}')
+    for k in range(30):
+        g.p.clock.run_for(160); snap(g, out + '/v35h_%02d.png' % k)
+
 if __name__ == '__main__':
     sc = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('TEMP', '.')
     os.makedirs(out, exist_ok=True)

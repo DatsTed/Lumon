@@ -70,7 +70,7 @@ function worldMap(){return new Promise(r=>{const here=WMN.findIndex(n=>n.maps&&n
    cityView(MAPS[mid],n.n)};
   $('wmClose').textContent='Fermer';$('wmClose').onclick=()=>{hide('wmap');r()}};
  const POI={town:[[7,5,'Labo de la Prof'],[4,19,'Chez maman et tante Doudoune'],[18,19,'Night White'],[18,4,'Maison de Dolba'],[10,15,'Friterie Fernand'],[20,9,'Beffroi'],[14,13,'Fontaine'],[14,1,'↑ Route 1']],
-  charl:[[6,6,'Maison des Lumons'],[22,7,'Boutique Lumi'],[14,3,'Arène'],[2,10,'Friterie Josette'],[25,13,'Scène Kéto'],[19,1,'↑ Route 2'],[14,24,'↓ Route 1'],[5,2,'Vieux terril']],
+  charl:[[6,6,'Maison des Lumons'],[22,7,'Boutique Lumi'],[14,3,'Arène'],[2,10,'Friterie Josette'],[25,13,'Scène Kéto'],[19,1,'↑ Route 2'],[14,24,'↓ Route 1'],[5,2,'Vieux terril'],[27,12,'→ Bois du Cazier']],
   route2:[[11,38,'↓ Charleroc'],[11,1,'↑ Bruxellia'],[16,34,'Étang']],brux:[[15,3,'Hôtel de ville'],[5,10,'Maison des Lumons'],[23,9,'Night White (Nour)'],[6,27,'Palais de justice'],[21,23,'Atomilum'],[27,29,'→ Ligue'],[15,10,'Manneken-Lumon'],[14,36,'↓ Route 2'],[28,12,'→ Route 3']],
   route3:[[12,6,'Garage Wagner'],[1,9,'← Bruxellia'],[30,9,'Jourdanfritte →']],jf:[[9,2,'Night White (Amin)'],[16,3,'Smile and Eat'],[12,17,'Friterie'],[21,9,'Maison des Lumons'],[1,11,'← Route 3']],
   route:[[11,1,'Barrière de la mine'],[19,24,'Étang du Moulin'],[11,0,'↑ Charleroc'],[11,46,'↓ Ixellette']]};

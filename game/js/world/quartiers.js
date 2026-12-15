@@ -193,7 +193,7 @@ async function diamFenetre(){const f=F();if(!f.diamQ)return say('',"Une fenêtre
  if(f.diamQ===3&&!S.bag.coeurescaut){if(!alive().length)return say('',"Tes Lumons sont épuisés. Va les soigner avant de grimper sur le toit !");
   await say('',"Tu enjambes la fenêtre. Le vent du port te gifle. Là-haut, sur la corniche, Bling te regarde, le diamant dans le bec.");
   await say('Laveur de vitres Tom',"Je suis monté aussi ! Bling n'écoute plus rien quand il a un truc brillant. Il faut le battre, sinon il lâchera jamais. Désolé !");
-  const L=qLv(-1),w=mkMon('pigeolet',L);const r=await battle({trainer:{name:'Tom et Bling, le Pigeolet voleur',key:'boy',smart:.6,prize:0,mons:[w,mkMon('colomboss',L+1)]},music:'boss'});
+  const L=qLv(-3),w=mkMon('pigeolet',L);const r=await battle({trainer:{name:'Tom et Bling, le Pigeolet voleur',key:'boy',smart:.6,prize:0,mons:[w,mkMon('colomboss',L+1)]},music:'boss'});
   if(r==='win'){give('coeurescaut');if(DIAM.nest)DIAM.nest.visible=false;if(DIAM.bling)DIAM.bling.g.visible=false;await say('',"Bling lâche le diamant et file rejoindre son nid vide en boudant. Le Cœur de l'Escaut est à toi… enfin, à Moshe.")}
   else await say('',"Bling t'a eu. Il roucoule de fierté. Va te soigner et réessaie.");return}
  return say('',"La fenêtre donne sur le toit. Bling n'y est plus.")}
@@ -231,7 +231,7 @@ function buildBeffroi(){
   sg(m,5,4,"Registre des sonneurs : « Achille Van Damme, sonneur de 1861 à 1888. Il jouait chaque soir le Chant des Dormeurs, pour que les morts de la peste dorment en paix. »",false)}
  {const X=7900,m=BEF3=room('bef3',11,8,X,'W','#4a3a2a',()=>goMap(BEF2,7,2,'down'));m.bells=[];
   box(m.group,9,.2,.2,X+5,2.6,2,'#3a2a1a');
-  BELLS.forEach(([n,f],k)=>{const x=1+k*2,bg=new THREE.Group();bg.position.set(X+x,0,2);m.group.add(bg);const b=tp(bg,CONE,'#c8962a',0,1.9,0,.32+k*.03,.55,.32+k*.03,{th:.02});
+  BELLS.forEach(([n,f],k)=>{const x=1+k*2,bg=new THREE.Group();bg.position.set(X+x,0,2);m.group.add(bg);const b=new THREE.Group();b.position.y=2.35;bg.add(b);const r0=.32+k*.03;tp(b,CYL,'#c8962a',0,-.32,0,r0*.75,.5,r0*.75,{th:.02});tp(b,HEMI,'#d8a63a',0,-.1,0,r0*.75,.3,r0*.75,{th:.02});add(b,new THREE.TorusGeometry(r0*.82,.05,6,16),'#a8761a',0,-.58,0,{ol:false}).rotation.x=PI/2;tp(b,SPH,'#6a4a1a',0,-.66,0,.07,.07,.07);
    tp(bg,SPH,'#8a5a1a',0,1.55,0,.08,.08,.08);plane(m.group,.6,.3,X+x,.9,2.4,labelTex(n,'#2a1a0a','#ffe9a8',128,64,40));m.bells.push(b);setSolid(m,x,2);m.signs[x+',2']=()=>befBell(k)});
   m.steps['5,7']=()=>goMap(BEF2,7,2,'down');ring(m,9,5,()=>goMap(BEF4,4,5,'up'),'↑ Balcon');
   sg(m,1,5,"Le carillon. Cinq cloches de la Grande Sonnerie : DO, RÉ, MI, FA, SOL. Touche une cloche pour la sonner.",false)}
@@ -263,7 +263,7 @@ async function befSonneur(){const f=F(),m=BEF3,X=m.ox;
   await say('Le Sonneur',"Achille, mon maître, est parti il y a longtemps. Moi, je suis resté. Je jouais la mélodie… mais j'avais oublié la fin. Ça me rendait fou.",{auto:3400});
   await say('Le Sonneur',"Tu me l'as rendue. Maintenant, je peux dormir. Mais avant… montre-moi que tu es digne de garder le beffroi.",{auto:3000})});
  if(!alive().length){await say('',"Tes Lumons sont épuisés ! Le Sonneur attendra : reviens sonner les cloches quand ils iront mieux.");return}
- const w=mkMon('gravenspectre',qLv(-1));w.iv=w.iv.map(v=>Math.max(v,18));calc(w);w.hp=w.mhp;if(!w.moves.some(x=>x.id==='carillon')&&MV.carillon){if(w.moves.length>=4)w.moves.pop();w.moves.unshift({id:'carillon',pp:MV.carillon.pp})}
+ const w=mkMon('gravenspectre',qLv(-3));w.iv=w.iv.map(v=>Math.max(v,18));calc(w);w.hp=w.mhp;if(!w.moves.some(x=>x.id==='carillon')&&MV.carillon){if(w.moves.length>=4)w.moves.pop();w.moves.unshift({id:'carillon',pp:MV.carillon.pp})}
  S.dex.seen.gravenspectre=1;const r=await battle({wild:w,music:'boss'});if(m.ghost){m.group.remove(m.ghost.g);disposeModel&&disposeModel(m.ghost);m.ghost=null}
  if(r==='lose')return;
  if(r==='caught')await say('',"Le Sonneur se laisse entrer dans la Lumisphère. Il connaît le Carillon du beffroi : il le jouera pour toi, juste, cette fois.");
@@ -286,7 +286,7 @@ function qdLinks(){
  // Anversaille : la rue de l'ouest mène au Quartier du Diamant
  if(ANV){ANV.steps['0,14']=()=>goMap(DIAM,20,8,'left');sg(ANV,1,13,"← QUARTIER DU DIAMANT · Tour du Diamant",false)}
  // Gandoux : le beffroi s'ouvre
- if(GAND){solidRect(GAND,27,8,2,2);GAND.doors['27,9']=GAND.doors['28,9']=async()=>{sfx(392,.6,'triangle',.06);await goMap(BEF1,4,6,'up')};
+ if(GAND){solidRect(GAND,27,8,2,2);{const X=GAND.ox+27.5,Z=GAND.oz+9.42;box(GAND.group,.8,1.2,.08,X,.6,Z,'#4a2a1a',{ol:.02});tp(GAND.group,HEMI,'#4a2a1a',X,1.2,Z,.4,.3,.04);tp(GAND.group,SPH,'#f6c80f',X+.25,.6,Z+.05,.04,.04,.04)}GAND.doors['27,9']=GAND.doors['28,9']=async()=>{sfx(392,.6,'triangle',.06);await goMap(BEF1,4,6,'up')};
   if(!GAND.signs['26,10'])sg(GAND,26,10,"LE BEFFROI — Montée libre. 366 marches. Le carillon joue à chaque heure… et, paraît-il, à minuit.",false)}}
 {const j0=journal;journal=function(){const Q=j0(),f=F(),st=(done,txt,sub)=>({html:`<span class="grow">${done?'✅':'▫️'} <b>${txt}</b><br><small>${sub}</small></span>`}),add=[];
  if(f.cazQ)add.push(st(f.cazQ===3,'La lampe de Giuseppe',f.cazQ===3?'La lampe brille au mémorial du Bois du Cazier.':f.cazQ===2?'Rapporte la lampe à Pépé Vito, au mémorial du Bois du Cazier.':'Descends dans la galerie Sainte-Barbe (cage du musée) et trouve la niche de sainte Barbe.'));

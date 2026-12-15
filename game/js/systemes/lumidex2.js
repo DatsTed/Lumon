@@ -14,10 +14,13 @@ function ldxEnsure(){let d=$('ldxDev');if(d)return d;d=document.createElement('d
    <div class="ldxKeys"><button id="ldxVoice" class="ldxRound y" aria-label="voix">🔊</button><button id="ldxX" class="ldxClose">FERMER</button></div></div></div>`;
  document.body.appendChild(d);return d}
 function ldxFit(el){let fs=13.5;if(!el.clientHeight){requestAnimationFrame(()=>el.clientHeight&&ldxFit(el));return}el.style.fontSize=fs+'px';while(el.scrollHeight>el.clientHeight+1&&fs>9){fs-=.5;el.style.fontSize=fs+'px'}}
+let LDX_HAB=null;function ldxHabitat(sp){if(!LDX_HAB){LDX_HAB={};for(const m of Object.values(MAPS)){if(!m.wildAt)continue;let L=[];for(const z of[1,Math.floor(m.H/2),m.H-2]){try{L=L.concat(m.wildAt(z)||[])}catch(e){}}
+  for(const w of L){if(!w||!w[0])continue;const n=typeof placeName==='function'?placeName(m.id):m.id;(LDX_HAB[w[0]]=LDX_HAB[w[0]]||new Set()).add(n)}}}
+ const H=LDX_HAB[sp];return H?[...H].slice(0,3).join(', '):''}
 function ldxPage(){const sp=LDX.L[LDX.i],s=SP[sp],T=$('ldxTxt');ensureLore(sp);
  document.querySelectorAll('#ldxDev .ldxTabs button').forEach(b=>b.classList.toggle('on',+b.dataset.t===LDX.tab));
  if(LDX.tab===0){const ev=s.evo?(SP[s.evo[1]]?`Évolue en <b>${SP[s.evo[1]].n}</b> au niveau ${s.evo[0]}.`:`Peut évoluer au niveau ${s.evo[0]}… mais en quoi ? Mystère.`):'';
-  const pre=Object.keys(SP).find(k=>SP[k].evo&&SP[k].evo[1]===sp);T.innerHTML=`<p>${s.d||''}</p>${pre?`<p class="dim">Évolution de ${SP[pre].n}.</p>`:''}${ev?`<p>${ev}</p>`:''}${s.fusion?`<p class="dim">Fusion de ${s.fusion.map(x=>SP[x]?SP[x].n:x).join(' et ')}.</p>`:''}`}
+  const pre=Object.keys(SP).find(k=>SP[k].evo&&SP[k].evo[1]===sp);const hb=S.dex.caught[sp]||S.dex.seen[sp]?ldxHabitat(sp):'';T.innerHTML=`<p>${s.d||''}</p>${hb?`<p class="dim">📍 Habitat : ${hb}</p>`:''}${pre?`<p class="dim">Évolution de ${SP[pre].n}.</p>`:''}${ev?`<p>${ev}</p>`:''}${s.fusion?`<p class="dim">Fusion de ${s.fusion.map(x=>SP[x]?SP[x].n:x).join(' et ')}.</p>`:''}`}
  else if(LDX.tab===1){const N=['PV','Attaque','Défense','Vitesse'],b=s.b||[0,0,0,0],tot=b.reduce((x,y)=>x+y,0);
   T.innerHTML=`<div class="ldxSt">${b.map((v,k)=>`<span>${N[k]}</span><div class="ldxBarS"><i style="width:${Math.min(100,v/1.6)}%"></i></div><b>${v}</b>`).join('')}</div>
    <p class="dim">Total ${tot} · ${S.dex.caught[sp]?'Capturé ✔':S.dex.seen[sp]?'Vu, pas encore capturé':'Inconnu'}${typeof stageOf==='function'?' · '+(['1re forme','2e forme','forme ultime'][stageOf(sp)]||''):''}</p>`}

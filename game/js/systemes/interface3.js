@@ -33,6 +33,14 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'3.5',d:'15 décembre 2026',t:'Cœur de ville',l:[
+  ['📕','Le Lumidex, un vrai appareil',"Coque rouge, lentille bleue, écran où le Lumon tourne en 3D, pages INFO, STATS, NOM et l'habitat. La croix fait défiler, glisse du doigt aussi."],
+  ['🐄',"Tableau de l'élevage","Au Ranch, tout sur un écran : les deux enclos, l'entente en cœurs, la barre du prochain œuf, la couveuse et tes œufs. Confier se fait en tuiles."],
+  ['🎨','Un style par menu',"L'équipe en bleu ceinture, les options en boîtier, le journal en carnet à spirale, les succès en vitrine, une enseigne par boutique."],
+  ['⛏️','Charleroc : le Bois du Cazier',"À l'est, le musée de la mine, la descente en cage, la galerie Sainte-Barbe et le mémorial. Quête : la lampe de Giuseppe."],
+  ['💎','Anversaille : le Quartier du Diamant',"À l'ouest, la Tour du Diamant sur trois étages. Quête : qui a volé le Cœur de l'Escaut ? Interroge, cherche les indices, accuse."],
+  ['🔔','Gandoux : le Beffroi',"Le beffroi se visite enfin : archives, carillon, balcon avec vue sur la ville. Quête : le carillon fantôme."],
+  ['🥚','Éclosions',"L'œuf prend les couleurs du type, se fissure, la caméra s'approche, la coquille éclate et le bébé rebondit."]]},
  {v:'3.4',d:'14 décembre 2026',t:'Grandeur',l:[
   ['🗄️','Nouveau PC en boîtes',"Ton équipe à gauche, des boîtes de 30 cases, et la fiche lisible du Lumon touché : stats, caractère, potentiel, attaques. On déplace d'un toucher."],
   ['🏛️','Bruxellia agrandie',"La capitale s'étend vers le sud : Palais de justice visitable (échafaudé !), place de l'Atomilum, échoppes. La Ligue est au bout de l'Allée des Champions."],

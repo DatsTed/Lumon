@@ -20,6 +20,9 @@ function skinOf(t){t=String(t||'');
  if(/Labo ADN|^Fusionneur|^Premier parent|^Arbre de quel|\+ …$/.test(t))return['labo'];
  if(/^Couveuse|œuf (reprendre|déposer)/.test(t))return['ferme'];
  return[''];}
+// les écrans qui dessinent directement dans le panneau : la fiche garde le cuir, les panneaux ADN prennent le labo
+{const ss=statScreen;statScreen=function(...a){const P=$('pick');if(P){P.dataset.skin='';P.dataset.shop=''}return ss.apply(this,a)}}
+if(typeof adnPanel==='function'){const ap=adnPanel;adnPanel=function(...a){const P=$('pick');if(P){P.dataset.skin='labo';P.dataset.shop=''}return ap.apply(this,a)}}
 {const pk=pickList;pickList=function(t,...a){const P=$('pick');if(P){const[s,v]=skinOf(t);P.dataset.skin=s;P.dataset.shop=v||''}return pk.call(this,t,...a)}}
 {const st=document.createElement('style');st.id='habillage';st.textContent=`
 html body #pick[data-skin] .panel{position:relative}

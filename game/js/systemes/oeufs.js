@@ -29,8 +29,22 @@ function breedTick(){const P=S.pension;if(!P||P.mons.length<2)return;P.steps++;P
 async function eggTick(){if(!S.eggs||!S.eggs.length)return;for(const e of S.eggs)e.left=Math.max(0,e.left-(laika()&&(laika().fr||0)>=200?2:1));const e=S.eggs.find(x=>x.left<=0);if(e&&!busy)await runScript(()=>hatch(e))}
 async function hatch(e){if(S.party.length>=6){if(!e.warned){e.warned=1;await say('',"Ton œuf bouge… mais ton équipe est pleine ! Libère une place pour qu'il puisse éclore.")}e.left=1;return}
  S.eggs=S.eggs.filter(x=>x!==e);await say('',"Oh ? Ton œuf bouge !");await fadeOut();viewSpecies(e.sp);galModel.g.visible=false;const G=GAL.group,egg=new THREE.Group();egg.position.set(500,.1,0);G.add(egg);
- tp(egg,SPH,'#fbf6ea',0,.75,0,.55,.7,.55);[[-.2,.9,.45,'#a04ae8'],[.25,.6,.48,'#3ef0ff'],[0,1.15,.35,'#ffd84a']].forEach(([x,y,z,c])=>tp(egg,SPH,c,x,y,z,.12,.12,.05,{ol:false}));$('fade').style.opacity=0;await sleep(300);
- for(let k=0;k<3;k++){sfx(300+k*80,.1,'triangle',.12);await tween(500,q=>egg.rotation.z=Math.sin(q*PI*4)*.25*(k+1)/3);await sleep(250)}
- flashScr('#ffffff',600,1);sfx(1046,.15);sfx(1318,.3);G.remove(egg);galModel.g.visible=true;
+ /* v3.5 : l'œuf aux couleurs du type, fissures, poussée de caméra, coquille qui éclate, confettis, bébé qui rebondit */
+ const ty=(SP[e.sp]||{t:['Normal']}).t,c1=TC[ty[0]]||'#a04ae8',c2=TC[ty[1]||ty[0]]||'#3ef0ff';
+ const top=new THREE.Group(),bot=new THREE.Group();egg.add(top,bot);tp(bot,HEMI,'#fbf6ea',0,.75,0,.55,.7,.55,{r:[PI,0,0]});tp(top,HEMI,'#fbf6ea',0,.75,0,.55,.7,.55);
+ [[-.22,.95,.44,c1,top],[.26,.62,.47,c2,bot],[0,1.22,.3,c1,top],[-.3,.5,.4,c2,bot],[.36,1.0,.3,'#ffd84a',top]].forEach(([x,y,z,c,p])=>tp(p,SPH,c,x,y,z,.12,.12,.05,{ol:false}));
+ const halo=tp(egg,SPH,'#fff4c0',0,.75,0,.62,.78,.62,{ol:false});halo.material.transparent=true;halo.material.opacity=0;halo.material.depthWrite=false;
+ const cracks=[];for(let k=0;k<7;k++){const cr=box(egg,.03,.16+(k%3)*.05,.02,-.25+k*.08,.72+((k*37)%5-2)*.05,.54-Math.abs(-.25+k*.08)*.25,'#3a2a1a',{ol:false,cast:false});cr.rotation.z=(k%2?.6:-.6);cr.visible=false;cracks.push(cr)}
+ $('fade').style.opacity=0;await sleep(300);const gz0=GZ;
+ for(let k=0;k<4;k++){sfx(300+k*80,.1,'triangle',.12);const a=.12+k*.08;await tween(480-k*40,q=>{egg.rotation.z=Math.sin(q*PI*4)*a;GZ=gz0+(k+q)/4*.55});
+  sfx(1700+k*200,.04,'square',.05);for(const cr of cracks.slice(0,2+k*2))cr.visible=true;halo.material.opacity=.12+k*.12;if(k>1)camShake(160,.04);await sleep(260-k*40)}
+ sfx(880,.35,'sine',.08);await tween(380,q=>{halo.material.opacity=.5+q*.5;halo.scale.setScalar(1+q*.25)});
+ flashScr('#ffffff',600,1);sfx(1046,.15);sfx(1318,.3);sfx(1568,.4,'triangle',.08);halo.visible=false;cracks.forEach(c=>c.visible=false);
+ const conf=[];for(let k=0;k<16;k++){const b=box(G,.07,.07,.02,500,.9,0,['#ff5a6a','#ffd84a','#3ef0ff','#7fffb0',c1,c2][k%6],{ol:false,cast:false});b.userData.v=[Math.cos(k*.39)*1.6,2.2+(k%4)*.5,Math.sin(k*.39)*.6];conf.push(b)}
+ galModel.g.visible=true;const s0=galModel.g.scale.x;galModel.g.scale.setScalar(.01);
+ await tween(700,q=>{top.position.y=q*1.4;top.position.x=q*.5;top.rotation.z=-q*1.6;bot.position.y=-q*.25;bot.scale.setScalar(1-q*.4);
+  conf.forEach(b=>{const v=b.userData.v;b.position.set(500+v[0]*q,.9+v[1]*q-4.9*q*q,v[2]*q);b.rotation.set(q*9,q*7,0)});
+  const o=q<.7?q/.7*1.18:1.18-(q-.7)/.3*.18;galModel.g.scale.setScalar(s0*o);galModel.g.position.y=.1+Math.sin(q*PI)*.35;GZ=gz0+.55*(1-q)});
+ G.remove(egg);conf.forEach(b=>G.remove(b));galModel.g.position.y=.1;galModel.g.scale.setScalar(s0);GZ=gz0;
  const m=mkMon(e.sp,1);m.lv=1;m.xp=1;if(e.iv)m.iv=e.iv;if(e.nat!=null)m.nat=e.nat;if(e.shiny){m.shiny=1;shinyfy(galModel)}calc(m);m.hp=m.mhp;m.fromEgg=1;S.party.push(m);S.dex.seen[m.sp]=S.dex.caught[m.sp]=1;
  await banner('L\'œuf a éclos !',`${SP[m.sp].n}${m.shiny?' ✦ shiny':''} rejoint ton équipe !`,2200);await say(SP[m.sp].n,CRY[m.sp]||'…');unlock('egg');await fadeOut();closeView();refreshFollower();await fadeIn()}
