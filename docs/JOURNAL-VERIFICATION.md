@@ -97,6 +97,22 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v3.8 (Meyboom) — 15 décembre 2026
+
+Suite de la nuit de travail : Bruxellia s'agrandit.
+
+| # | Où | Bug ou demande | Statut |
+|---|----|-----|--------|
+| 1 | Bruxellia | Rien à l'ouest du Palais de justice. | **fait** : les Marolles (marché aux puces du Jeu de Balle, café, friterie, ascenseur du Palais) et la quête « Le Meyboom ». |
+| 2 | Quête du Meyboom (1er essai) | Le combat contre les étudiants de Louvain (3 Lumons au niveau de ton meilleur moins 3) a été perdu par le bot avec une équipe de 4 Lumons de niveau 62. | **adouci** : 2 Lumons, niveau moins 5. |
+
+**Vérifié** :
+- `tools/test_v38.py` 14/14 : accès (depuis l'entrée sud de Bruxellia), aucune porte bouchée, les trois porteurs, combat, plantation (l'arbre se dresse et libère le passage), les étudiants repartent, journal, aucune erreur JS.
+- Vrai 3D (`tools/vrai3d.py v38`, `v38b`) : la descente depuis le parvis, la place et ses étals, vue d'en haut, l'arrivée des Louvanistes, le combat, la plantation. Aucune erreur JS.
+- Batterie : test 7/7 (nouvelle partie et version empaquetée), v34 32/32, histoire 20/20, v37 11/11, bavard 11/11 (aucun blocage, Jos et les porteurs compris).
+
+**Pas vérifié** : le toucher sur téléphone, l'équilibrage du combat contre les Louvanistes, le son.
+
 ## v3.7 (Sous la roche) — 15 décembre 2026
 
 Suite de la nuit de travail : agrandir aussi les routes et ajouter des grottes.

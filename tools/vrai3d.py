@@ -713,6 +713,32 @@ def v36c(g, out):
     for k in range(10):
         g.p.clock.run_for(900); time.sleep(.2); snap(g, out + '/v36c_dynamo_%d.png' % k)
 
+def v38(g, out):
+    """v3.8 : les Marolles (Jeu de Balle, ascenseur) et la plantation du Meyboom."""
+    import time
+    def vue(code, nom, ms=1800):
+        g.js('()=>{window.__auto=false;runScript(async()=>{%s})}' % code); g.p.clock.run_for(ms); time.sleep(.3); snap(g, out + '/v38_' + nom + '.png')
+    g.js('()=>{S.clock=12*60;dayWeather=()=>"clair";updateEnv();window.__auto=false}')
+    vue('await goMap(BRUX,3,30,"left")', 'brux_ouest', 2500)
+    vue('await goMap(MAROL,12,10,"up")', 'place', 2500)
+    g.js('()=>{camMode="free";const X=MAROL.ox;camera.position.set(X+13,10,20);camera.lookAt(X+12,0,7)}'); snap(g, out + '/v38_haut.png', 800)
+    g.js('()=>{camMode="follow";S.party.length=0;for(const sp of ["laikador","krakamoule","hautfourno","gravenspectre"])S.party.push(mkMon(sp,62));OPT.bauto=1;const f=F();f.mbQ=2;f.mbA=f.mbB=f.mbC=1;window.__auto=true;runScript(async()=>{await goMap(MAROL,8,10,"up");await josTalk()})}')
+    for k in range(10):
+        g.p.clock.run_for(900); time.sleep(.2); snap(g, out + '/v38_louvain_%02d.png' % k)
+    g.js('()=>{const t=Date.now();return 1}')
+    for k in range(40):
+        if g.js('()=>!B'): break
+        g.p.clock.run_for(3000)
+    for k in range(10):
+        g.p.clock.run_for(800); time.sleep(.2); snap(g, out + '/v38_meyboom_%02d.png' % k)
+
+def v38b(g, out):
+    """v3.8 : la plantation du Meyboom (combat sauté pour la capture)."""
+    import time
+    g.js('()=>{S.clock=12*60;dayWeather=()=>"clair";updateEnv();battle=async()=>"win";const f=F();f.mbQ=2;f.mbA=f.mbB=f.mbC=1;window.__auto=true;runScript(async()=>{await goMap(MAROL,8,10,"up");await josTalk()})}')
+    for k in range(16):
+        g.p.clock.run_for(700); time.sleep(.2); snap(g, out + '/v38b_%02d.png' % k)
+
 def v37(g, out):
     """v3.7 : les grottes de Han (galeries, Dôme, barque et canon)."""
     import time

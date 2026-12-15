@@ -4,11 +4,11 @@ function buildBruxellia(){
    Le Palais de justice recule au sud-ouest (il cachait l'entrée et le chemin de la Maison des Lumons) et se visite.
    La Ligue quitte la ville : on y va par le boulevard de l'est puis l'Allée des Champions (carte « allee »). */
  {const W=30,H=38,m=BRUX=makeMap('brux',W,H,760,0,'town'),g=m.group,T=grid(W,H);
-  treesRim(T,W,H,(x,z)=>(z===H-1&&x>=13&&x<=15)||(x===W-1&&z===12)||(z===0&&(x===8||x===9))||(x===0&&z>=13&&z<=14)||(x===W-1&&z>=28&&z<=30));
+  treesRim(T,W,H,(x,z)=>(z===H-1&&x>=13&&x<=15)||(x===W-1&&z===12)||(z===0&&(x===8||x===9))||(x===0&&z>=13&&z<=14)||(x===W-1&&z>=28&&z<=30)||(x===0&&z>=30&&z<=31));
   rect(T,8,0,9,6,'#');rect(T,13,14,15,H-1,'#');rect(T,9,7,21,13,'c');rect(T,5,13,8,13,'c');rect(T,21,12,29,12,'#');rect(T,6,20,24,20,'#');rect(T,9,6,21,6,'c');rect(T,0,13,4,14,'#');
   rect(T,5,14,6,19,'c');                            // allée dégagée vers la Maison des Lumons
   rect(T,16,28,29,30,'#');rect(T,16,29,29,29,'c');  // boulevard de l'Allée des Champions
-  rect(T,3,30,12,31,'c');                           // parvis du Palais de justice
+  rect(T,0,30,12,31,'c');                           // parvis du Palais de justice (et la descente vers les Marolles)
   rect(T,17,21,25,26,'c');                          // place de l'Atomilum
   [[2,7],[27,7],[2,23],[27,23],[10,22],[1,14],[28,16],[2,34],[6,35],[10,34],[27,33],[11,25],[1,27]].forEach(([x,z])=>T[z][x]='T');
   [[11,15],[17,15],[10,17],[18,17],[3,14],[26,14],[2,17],[3,18],[8,16],[9,18],[7,34],[8,33],[3,33],[17,35],[25,35]].forEach(([x,z])=>{if(T[z][x]==='.')T[z][x]='f'});

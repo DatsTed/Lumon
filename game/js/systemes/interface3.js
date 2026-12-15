@@ -33,6 +33,8 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'3.8',d:'15 décembre 2026',t:'Meyboom',l:[
+  ['🌳','Bruxellia : les Marolles',"Sous le Palais de justice, descends vers l'ouest : la place du Jeu de Balle et son marché aux puces, les cafés, l'ascenseur. Quête : planter le Meyboom avant que les étudiants de Louvain ne le volent."]]},
  {v:'3.7',d:'15 décembre 2026',t:'Sous la roche',l:[
   ['🦇','Route 7 : les grottes de Han',"Un sentier part vers l'ouest : galeries en labyrinthe, la salle du Dôme et son spectacle de lumières, la rivière souterraine. Quête : Noah s'est perdu, et on ressort en barque… avec le canon de la sortie."]]},
  {v:'3.6',d:'15 décembre 2026',t:'Légendes',l:[
