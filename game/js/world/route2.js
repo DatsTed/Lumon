@@ -1,6 +1,6 @@
 function buildRoute2(){
  /* ---- Route 2 ---- */
- {const W=22,H=40,m=ROUTE2=makeMap('route2',W,H,700,0,'route'),T=grid(W,H);treesRim(T,W,H,(x,z)=>x>=10&&x<=12&&(z===0||z===H-1));for(let z=0;z<H;z++){T[z][1]='T';T[z][W-2]='T'}
+ {const W=22,H=40,m=ROUTE2=makeMap('route2',W,H,700,0,'route'),T=grid(W,H);treesRim(T,W,H,(x,z)=>(x>=10&&x<=12&&(z===0||z===H-1))||(x===W-1&&z>=17&&z<=19));for(let z=0;z<H;z++){T[z][1]='T';T[z][W-2]='T'}rect(T,17,17,21,19,'#');
   [[4,4],[8,6],[18,12],[3,18],[19,22],[8,27],[15,31],[4,35],[17,37],[7,2],[14,15]].forEach(([x,z])=>T[z][x]='T');
   rect(T,2,32,8,37,'g');rect(T,13,24,19,29,'g');rect(T,2,10,9,16,'g');rect(T,16,2,19,6,'g');ellipse(T,16,34,2.5,2,'~');
   pathLine(T,[[11,39],[11,30],[5,30],[5,20],[16,20],[16,8],[11,8],[11,0]],3);[[3,22],[18,16],[9,33],[13,4]].forEach(([x,z])=>{if(T[z][x]==='.')T[z][x]='f'});

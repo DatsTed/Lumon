@@ -97,6 +97,24 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v3.9 (Requiem) — 15 décembre 2026
+
+Suite de la nuit de travail : la Route 2 s'agrandit.
+
+| # | Où | Bug ou demande | Statut |
+|---|----|-----|--------|
+| 1 | Route 2 | Une route droite sans rien à côté. | **fait** : l'abbaye de Villerès (ruines cisterciennes) et la quête « Le chant de Frère Anselme ». |
+| 2 | Nef (vrai 3D, 1er essai) | Le mur sud de la nef (jusqu'à 2,8 m) cachait le joueur avec la caméra qui suit, et la caméra du requiem se plaçait dans ce mur. | **corrigé** : mur sud en ruine basse (1 m au plus), caméra du requiem dans la nef. |
+| 3 | Requiem | Après s'être élevé, le fantôme réapparaissait un instant à sa place pendant la dernière phrase. | **corrigé** : la quête est validée avant de le remettre en place. |
+| 4 | Requiem (vrai 3D) | Les trois lueurs autour du moine restaient visibles après son départ : Three.js ne cache un objet que si `visible === false`, et le code lui donnait `0`. | **corrigé** (`!!`) ; le test vérifie maintenant `visible === false`. Les autres quartiers ont été relus : ils donnent tous un vrai booléen. |
+
+**Vérifié** :
+- `tools/test_v39.py` 17/17 : accès (dont la tombe de l'abbé dans la crypte), aucune porte bouchée, branchements, fantôme sans ombre, les trois pages (dont le choix de la berceuse), combat du gardien, requiem, journal, aucune erreur JS.
+- Vrai 3D (`tools/vrai3d.py v39`) : sortie est de la Route 2, façade, nef, cloître et puits, réfectoire, crypte, vue d'en haut, requiem (rosace, rayons, le moine qui s'élève). Le fantôme est bien translucide (37 matériaux à 55 % d'opacité). Requiem suivi pas à pas : la quête se termine, le moine disparaît. Aucune erreur JS.
+- Batterie : test 7/7 (nouvelle partie et version empaquetée), v38 14/14, ch5 25/25, combats 11/11, bavard 11/11 (aucun blocage, Frère Anselme compris).
+
+**Pas vérifié** : le chant grégorien sur un vrai haut-parleur, le toucher sur téléphone, l'équilibrage du Gravenspectre gardien.
+
 ## v3.8 (Meyboom) — 15 décembre 2026
 
 Suite de la nuit de travail : Bruxellia s'agrandit.

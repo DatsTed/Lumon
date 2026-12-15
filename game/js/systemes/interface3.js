@@ -33,6 +33,8 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'3.9',d:'15 décembre 2026',t:'Requiem',l:[
+  ['⛪','Route 2 : l\'abbaye de Villerès',"Un chemin part vers l'est : les ruines d'une abbaye cistercienne, sa nef sans toit et sa rosace, le cloître, le réfectoire, la crypte des abbés. Quête : rends son chant à Frère Anselme, le moine fantôme."]]},
  {v:'3.8',d:'15 décembre 2026',t:'Meyboom',l:[
   ['🌳','Bruxellia : les Marolles',"Sous le Palais de justice, descends vers l'ouest : la place du Jeu de Balle et son marché aux puces, les cafés, l'ascenseur. Quête : planter le Meyboom avant que les étudiants de Louvain ne le volent."]]},
  {v:'3.7',d:'15 décembre 2026',t:'Sous la roche',l:[

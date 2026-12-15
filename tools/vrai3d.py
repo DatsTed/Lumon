@@ -713,6 +713,24 @@ def v36c(g, out):
     for k in range(10):
         g.p.clock.run_for(900); time.sleep(.2); snap(g, out + '/v36c_dynamo_%d.png' % k)
 
+def v39(g, out):
+    """v3.9 : l'abbaye de Villerès (nef, rosace, cloître, réfectoire, crypte) et le requiem de Frère Anselme."""
+    import time
+    def vue(code, nom, ms=1800):
+        g.js('()=>{window.__auto=false;runScript(async()=>{%s})}' % code); g.p.clock.run_for(ms); time.sleep(.3); snap(g, out + '/v39_' + nom + '.png')
+    g.js('()=>{S.clock=17*60;dayWeather=()=>"clair";updateEnv();window.__auto=false}')
+    vue('await goMap(ROUTE2,17,18,"right")', 'route2_est', 2500)
+    vue('await goMap(RUINE,4,5,"right")', 'facade', 2500)
+    vue('await goMap(RUINE,16,5,"right")', 'nef_anselme', 2200)
+    print('fantôme :', g.js('()=>{const a=RUINE.anselme;return [a.mats.length,a.mats.length&&a.mats[0].opacity,a.mats.length&&a.mats[0].transparent]}'))
+    vue('await goMap(RUINE,13,11,"down")', 'cloitre')
+    vue('await goMap(RUINE,4,14,"up")', 'refectoire')
+    vue('await goMap(CRYPTE,6,5,"up")', 'crypte', 2200)
+    g.js('()=>{camMode="free";const X=RUINE.ox;camera.position.set(X+13,15,22);camera.lookAt(X+13,0,9)}'); vue('await goMap(RUINE,13,11,"down");camMode="free";camera.position.set(RUINE.ox+13,15,22);camera.lookAt(RUINE.ox+13,0,9)', 'haut', 1200)
+    g.js('()=>{camMode="follow";battle=async()=>"win";const f=F();f.abQ=2;f.abP1=f.abP2=f.abP3=1;window.__auto=true;runScript(async()=>{await goMap(RUINE,18,5,"right");await anselmeTalk()})}')
+    for k in range(24):
+        g.p.clock.run_for(380); time.sleep(.2); snap(g, out + '/v39_requiem_%02d.png' % k)
+
 def v38(g, out):
     """v3.8 : les Marolles (Jeu de Balle, ascenseur) et la plantation du Meyboom."""
     import time
