@@ -653,6 +653,42 @@ def v34d(g, out):
         g.js('()=>{const P=__last.position;camera.position.set(P.x-2.2,1.4,P.z-2.6);camera.lookAt(P.x,.6,P.z)}'); snap(g, out + '/v34d_fusion_%d_dos.png' % k, 400)
     print('fusions :', g.js('()=>__fz.map(m=>SP[m.sp].n+" "+JSON.stringify([SP[m.sp].G.body,SP[m.sp].G.fa,SP[m.sp].G.fb]))'))
 
+def v35ldx(g, out):
+    """v3.5 : Lumidex façon appareil (liste, fiche portrait, pages, paysage)."""
+    g.js('()=>{S.clock=12*60;updateEnv();for(const sp of DEX.slice(0,24)){S.dex.seen[sp]=1}for(const sp of DEX.slice(0,12))S.dex.caught[sp]=1;window.__auto=false;runScript(async()=>{await pickList("Lumidex d\'Ardenval — touche un Lumon",galList().map((sp,i)=>({dis:!S.dex.seen[sp],html:sp})))})}')
+    snap(g, out + '/v35_ldx_liste.png', 2500)
+    g.js('()=>{document.getElementById("pBack").click();runScript(async()=>{await gallery(3,galList().filter(x=>S.dex.seen[x]),true)})}')
+    snap(g, out + '/v35_ldx_info.png', 2500)
+    g.js('()=>document.getElementById("ldxD").click()'); snap(g, out + '/v35_ldx_stats.png', 800)
+    g.js('()=>document.getElementById("ldxD").click()'); snap(g, out + '/v35_ldx_nom.png', 800)
+    g.js('()=>{document.getElementById("ldxR").click();document.getElementById("ldxR").click()}'); snap(g, out + '/v35_ldx_suivant.png', 1200)
+    g.p.set_viewport_size({'width': 800, 'height': 400}); snap(g, out + '/v35_ldx_paysage.png', 1500)
+    g.p.set_viewport_size({'width': 360, 'height': 640}); snap(g, out + '/v35_ldx_360.png', 1500)
+    print('défilement :', g.js('()=>{const t=document.getElementById("ldxTxt");return [t.scrollHeight,t.clientHeight,t.style.fontSize]}'))
+
+def v35q(g, out):
+    """v3.5 : les nouveaux quartiers (Bois du Cazier, Quartier du Diamant, Beffroi de Gandoux)."""
+    import time
+    def vue(code, nom, ms=1800):
+        g.js('()=>{window.__auto=false;runScript(async()=>{%s})}' % code); g.p.clock.run_for(ms); time.sleep(.3); snap(g, out + '/v35q_' + nom + '.png')
+    g.js('()=>{S.clock=12*60;dayWeather=()=>"clair";updateEnv();window.__auto=false}')
+    vue('await goMap(CAZIER,8,10,"up")', 'cazier_rue', 3000)
+    g.js('()=>{camMode="free";const X=CAZIER.ox;camera.position.set(X+3,9,17);camera.lookAt(X+13,1,6)}'); snap(g, out + '/v35q_cazier_haut.png', 800)
+    g.js('()=>{camMode="follow"}')
+    vue('await goMap(CAZMUS,5,6,"up")', 'musee')
+    vue('await goMap(CAZGAL,7,10,"up")', 'galerie')
+    vue('await goMap(DIAM,15,9,"up")', 'diamant_rue', 2500)
+    g.js('()=>{camMode="free";const X=DIAM.ox;camera.position.set(X+16,5,16);camera.lookAt(X+10,5,2)}'); snap(g, out + '/v35q_diamant_tour.png', 800)
+    g.js('()=>{camMode="follow"}')
+    vue('await goMap(TD2,5,7,"up")', 'marches')
+    vue('await goMap(TD3,5,6,"up")', 'coffre')
+    vue('await goMap(GAND,27,11,"up")', 'gandoux_beffroi', 2500)
+    vue('await goMap(BEF3,5,5,"up")', 'carillon')
+    vue('await goMap(BEF4,4,3,"up")', 'balcon')
+    g.js('()=>{F().cazQ=2;S.bag.lampecaz=1;window.__auto=true;runScript(async()=>{await goMap(CAZIER,7,15,"up");await cazFin()})}')
+    for k in range(6):
+        g.p.clock.run_for(1400); time.sleep(.2); snap(g, out + '/v35q_memorial_%d.png' % k)
+
 if __name__ == '__main__':
     sc = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('TEMP', '.')
     os.makedirs(out, exist_ok=True)

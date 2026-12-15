@@ -44,6 +44,7 @@ ESPION = r"""()=>{if(window.__esp)return;window.__esp=1;window.__mauvais=[];
  setInterval(()=>{try{if(document.getElementById('flipov')){flipperClose();return}
   if(shown('iachat')){clk(document.getElementById('iaX'));return}
   if(shown('card')){clk(document.getElementById('cYes'));return}if(shown('endc')){clk(document.getElementById('endOk'));return}
+  if(shown('ldxDev')){clk(document.getElementById('ldxX'));return}
   if(shown('pcbOv')){clk(document.getElementById('pcX'));return}
   if(shown('pick')){const bk=document.getElementById('pBack');if(bk.style.display!=='none')clk(bk);else clk(document.querySelector('#pList .prow:not(.dis)'));return}
   const d=document.getElementById('dlg');if(d&&d.style.display==='block'){const ch=document.querySelectorAll('#dch > *');
