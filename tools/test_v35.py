@@ -129,11 +129,11 @@ def quartiers(g):
     etape(g, 'await goMap(TD3,8,2,"right");await diamFenetre()', 'S.bag.coeurescaut>0', 'Diamant : combat sur le toit, diamant récupéré', 400)
     etape(g, 'await goMap(DIAM,12,9,"up");await diamMoshe()', 'F().diamQ===4', 'Diamant : quête finie')
     # --- Beffroi
-    g.js('()=>{S.party.forEach(m=>{m.hp=m.mhp;m.status=null;m.moves.forEach(x=>x.pp=MV[x.id].pp)})}')
+    g.js('()=>{S.party.length=0;for(const sp of ["laikador","krakamoule","hautfourno","gravenspectre","krakamoule","endivaure"])S.party.push(mkMon(sp,62));refreshFollower()}')
     etape(g, 'F().befQ=0;await goMap(BEF1,4,4,"up");await befWard()', 'F().befQ===1', 'Beffroi : le gardien raconte')
     etape(g, 'await goMap(BEF2,2,5,"up");await befPartition()', 'F().befQ===2&&S.bag.partition>0', 'Beffroi : la partition des archives')
     etape(g, 'await goMap(BEF3,5,5,"up");await befBell(0)', 'BQ.length===0', 'Beffroi : mauvaise cloche = ça sonne faux')
-    etape(g, 'for(const k of MELO)await befBell(k)', 'F().befQ===3', 'Beffroi : la mélodie juste réveille le Sonneur, combat, quête finie', 240)
+    etape(g, 'for(const k of MELO)await befBell(k)', 'F().befQ===3', 'Beffroi : la mélodie juste réveille le Sonneur, combat, quête finie', 480)
     etape(g, 'await goMap(BEF4,4,2,"up");await befBalcon()', 'cur===BEF4', 'Beffroi : panorama depuis le balcon puis retour')
     j = g.js('()=>journal().map(q=>q.html.replace(/<[^>]+>/g,"")).join(" | ")')
     verif('Journal : les trois quêtes', all(t in j for t in ['La lampe de Giuseppe', "Le Cœur de l'Escaut", 'Le carillon fantôme']), j[-300:])

@@ -8,7 +8,8 @@
 let CAZIER=null,CAZMUS=null,CAZGAL=null,DIAM=null,TD1=null,TD2=null,TD3=null,BEF1=null,BEF2=null,BEF3=null,BEF4=null;
 const qLv=(d=0)=>{const L=S.party.map(m=>m.lv).sort((a,b)=>b-a);return Math.max(8,Math.min(60,(L[0]||12)+d))};
 async function qCine(fn){cineOn();try{await fn()}finally{cineOff()}}
-function qSlowCam(p,l,sm=.012){CINE.tp.set(...p);CINE.tl.set(...l);CINE.sm=sm}
+function qShot(p,l,o){if(!CINE)cineOn();camShot(p,l,o)}
+function qSlowCam(p,l,sm=.012){if(!CINE)cineOn();CINE.track=null;CINE.tp.set(...p);CINE.tl.set(...l);CINE.sm=sm}
 Object.assign(ICON,{lampecaz:icoB('#2a2010','#ffd84a','🔦'),coeurescaut:icoB('#0a2a4a','#9ae6ff','◆'),partition:icoB('#3a2a1a','#f4e4b8','♪')});
 Object.assign(ITEMS,{
  lampecaz:{n:'Lampe de Giuseppe',d:"Une vieille lampe de mineur en laiton, gravée « G. Rinaldi — 1956 ». Pépé Vito l'attend au Bois du Cazier.",price:0,quest:1},
@@ -86,19 +87,19 @@ async function vitoTalk(){const f=F(),V='Pépé Vito';
  f.cazQ=1;sfx(660,.1);await say(V,"Grazie. Va au musée, demande la cage à Nadia. Et si tu croises un Terrillon au fond… dis-lui bonjour de la part des Rinaldi.");setObj()}
 async function cazCage(){const f=F();if(f.cazQ!==1&&f.cazQ!==2)return say('Guide Nadia',"La cage est fermée au public depuis l'éboulement, désolée ! Sauf demande spéciale d'un ancien…");
  if(!alive().length)return say('Guide Nadia',"Tes Lumons sont épuisés. Va les soigner avant de descendre !");
- const m=CAZMUS,cg=m.cage;await qCine(async()=>{const P=cg.position;camShot([P.x-3.2,2.2,P.z+3.6],[P.x,1.1,P.z]);
+ const m=CAZMUS,cg=m.cage;await qCine(async()=>{const P=cg.position;qShot([P.x-3.2,2.2,P.z+3.6],[P.x,1.1,P.z]);
   await say('Guide Nadia',"Monte, je t'ouvre. Accroche-toi à la barre : ça secoue. On descend à trente mètres, la galerie des visiteurs.",{auto:2400});
   const p0=player.g.position.clone();await tween(500,k=>{player.g.position.x=p0.x+(P.x-p0.x)*k;player.g.position.z=p0.z+(P.z-p0.z)*k});
   sfx(1200,.08,'square',.05);sfx(800,.1,'square',.05);sfx(70,2.2,'sawtooth',.14);camShake(1800,.06);
   await tween(1900,k=>{const y=-k*k*3.4;cg.position.y=y;player.g.position.y=y});await fadeOut();cg.position.y=0;player.g.position.y=0});
  await goMap(CAZGAL,7,11,'up');
- await qCine(async()=>{const X=CAZGAL.ox;camShot([X+7,2.6,9.6],[X+7,.8,4],{silent:true});qSlowCam([X+7,1.6,8.4],[X+7,.9,2]);
+ await qCine(async()=>{const X=CAZGAL.ox;qShot([X+7,2.6,9.6],[X+7,.8,4],{silent:true});qSlowCam([X+7,1.6,8.4],[X+7,.9,2]);
   sfx(1600,.05,'square',.04);await banner('Galerie Sainte-Barbe','−30 mètres · le fond de la mine',2400)})}
-async function cazMonte(){await qCine(async()=>{const P=player.g.position;camShot([P.x+2.4,1.8,P.z-3],[P.x,1,P.z]);sfx(70,1.6,'sawtooth',.12);camShake(1200,.05);await tween(1400,k=>{player.g.position.y=k*k*2.6});await fadeOut();player.g.position.y=0});
+async function cazMonte(){await qCine(async()=>{const P=player.g.position;qShot([P.x+2.4,1.8,P.z-3],[P.x,1,P.z]);sfx(70,1.6,'sawtooth',.12);camShake(1200,.05);await tween(1400,k=>{player.g.position.y=k*k*2.6});await fadeOut();player.g.position.y=0});
  await goMap(CAZMUS,8,2,'down')}
 async function cazNiche(){const f=F();if(f.cazQ>=2||S.bag.lampecaz)return say('',"La niche de sainte Barbe. Une petite statue de plâtre, et la trace d'une lampe dans la poussière.");
  if(f.cazQ!==1)return say('',"Une niche creusée dans la roche, avec une petite statue de sainte Barbe. Une vieille lampe de mineur est posée à ses pieds.");
- await qCine(async()=>{const X=CAZGAL.ox;camShot([X+8.6,1.3,3],[X+7,.6,1],{silent:true});qSlowCam([X+7.6,.9,2.1],[X+7,.55,1],.008);
+ await qCine(async()=>{const X=CAZGAL.ox;qShot([X+8.6,1.3,3],[X+7,.6,1],{silent:true});qSlowCam([X+7.6,.9,2.1],[X+7,.55,1],.008);
   await say('',"Sous la poussière, une lampe en laiton. Gravé sur le côté : « G. Rinaldi — 1956 ».");sfx(523,.3,'triangle',.08);sfx(784,.5,'triangle',.08);
   flashScr('#ffd890',400,.35);await sleep(400)});
  f.cazQ=2;give('lampecaz');setObj();await say('',"La lampe de Giuseppe. Elle est froide, mais on dirait qu'elle veut rallumer. Ramène-la à Pépé Vito, au mémorial.")}
@@ -107,7 +108,7 @@ async function cazMemorial(){const f=F();if(f.cazQ===2&&S.bag.lampecaz)return ca
  await say('',"Une stèle de pierre : « Le 8 août 1956, 262 mineurs ne sont pas remontés du Bois du Cazier. Ils venaient de douze pays. » À côté, une cloche.");
  sfx(392,1.2,'triangle',.07)}
 async function cazFin(){const f=F(),V='Pépé Vito',m=CAZIER;if(cur!==m)return;
- await qCine(async()=>{const X=m.ox+6.5,Z=m.oz+13;const v=NPC.vito;camShot([X+3.4,1.6,Z+4.4],[X,1.2,Z]);
+ await qCine(async()=>{const X=m.ox+6.5,Z=m.oz+13;const v=NPC.vito;qShot([X+3.4,1.6,Z+4.4],[X,1.2,Z]);
   if(v){await moveTo(v,[[9,12]]).catch(()=>{});v.face('left')}
   await say(V,"Tu l'as trouvée… La lampe de Giuseppe. Elle a gardé son odeur. Le charbon, la sueur, le café du matin.");
   qSlowCam([X+.6,1.1,Z+2.4],[X,.8,Z+.4],.01);await sleep(900);
@@ -178,7 +179,7 @@ async function diamMoshe(){const f=F(),N='Diamantaire Moshe';
  const c=await choose(N,`${n} indices. Alors, d'après toi, qui a volé le Cœur de l'Escaut ?`,DQ.suspects.concat(['Je cherche encore']));if(c===4||c<0)return;
  if(c!==3){f.dqFaux=(f.dqFaux||0)+1;return say(N,["Sven ? Il dormait, c'est vrai… mais il dort tous les soirs. Ça prouve rien. Cherche encore.","Ingrid ? Elle a des dettes, mais elle était à un dîner, quarante témoins. Cherche encore.","Tom ? Il était chez lui, sa femme confirme. Mais… son Pigeolet, lui, où était-il ?"][c])}
  f.diamQ=3;setObj();await diamReveal()}
-async function diamReveal(){const N='Diamantaire Moshe',m=DIAM;await qCine(async()=>{const[rx,ry,rz]=m.roof;camShot([rx+6,2,rz+9],[rx,4,rz]);
+async function diamReveal(){const N='Diamantaire Moshe',m=DIAM;await qCine(async()=>{const[rx,ry,rz]=m.roof;qShot([rx+6,2,rz+9],[rx,4,rz]);
   await say(N,"Un Pigeolet ? Un PIGEOLET ? Une plume grise dans le coffre, une fenêtre entrouverte, des battements d'ailes…",{auto:2600});
   qSlowCam([rx+3.2,ry+1.6,rz+4.4],[rx,ry+.4,rz],.012);await sleep(1600);
   const nest=new THREE.Group();nest.position.set(rx,ry,rz+.6);m.group.add(nest);tp(nest,TOR,'#8a6a3a',0,0,0,.45,.45,.25,{r:[PI/2,0,0]});const gem=tp(nest,DOD,'#9ae6ff',0,.2,0,.16,.2,.16,{emi:'#3aa0d8'});
@@ -186,7 +187,7 @@ async function diamReveal(){const N='Diamantaire Moshe',m=DIAM;await qCine(async
   const p=monModel('pigeolet');p.g.position.set(rx+.5,ry+.1,rz+.6);p.g.scale.setScalar(.7);m.group.add(p.g);m.bling=p;
   for(let k=0;k<3;k++){sfx(2400,.04,'square',.03);gem.rotation.y+=.6;await sleep(260)}flashScr('#bfefff',300,.3);
   await say('Tom',"BLING ?! C'est toi qui… Oh non. Il ramène tout ce qui brille. Les capsules, les cuillères, les clés de ma femme… et maintenant un diamant de 184 carats.",{auto:3200});
-  camShot([rx+1.2,ry+.9,rz+2.2],[rx+.4,ry+.3,rz+.6],{silent:true});await say('Bling',"Rrrrou ? ROUUU !",{auto:1600})});
+  qShot([rx+1.2,ry+.9,rz+2.2],[rx+.4,ry+.3,rz+.6],{silent:true});await say('Bling',"Rrrrou ? ROUUU !",{auto:1600})});
  await say(N,"Monte au coffre, la fenêtre donne sur le toit. Et récupère mon diamant, même si ce Pigeolet doit y laisser des plumes !")}
 async function diamFenetre(){const f=F();if(!f.diamQ)return say('',"Une fenêtre. Au loin, le port et la grue.");
  if(f.diamQ<3){if(!f.dqFen){f.dqFen=1;sfx(880,.1);await say('',"La fenêtre ferme mal. Sur le rebord : des traces de pattes à trois doigts… et rien de plus gros qu'un pigeon ne passerait par là. INDICE !")}else await say('',"Des traces de pattes à trois doigts sur le rebord.");return}
@@ -211,7 +212,7 @@ async function diamTom(){const f=F(),N='Laveur de vitres Tom';if(f.diamQ===4)ret
  if(!f.dqTom){f.dqTom=1;sfx(880,.1);await say(N,"Hier soir ? J'ai laissé la fenêtre du deuxième entrouverte pour aérer, c'est vrai. Et Bling a passé la nuit dehors. Il rentre toujours avec un cadeau : une capsule, une clé…");return say('',"INDICE : Bling, le Pigeolet de Tom, adore ce qui brille.")}
  return say(N,"Bling ? Il est encore dehors. Il revient toujours, avec un truc brillant dans le bec.")}
 async function diamFin(){const f=F(),N='Diamantaire Moshe';delete S.bag.coeurescaut;
- await qCine(async()=>{const v=NPC.moshe;if(v){const P=v.g.position;camShot([P.x+2.2,1.5,P.z+2.6],[P.x,1.1,P.z])}
+ await qCine(async()=>{const v=NPC.moshe;if(v){const P=v.g.position;qShot([P.x+2.2,1.5,P.z+2.6],[P.x,1.1,P.z])}
   await say(N,"Le Cœur de l'Escaut ! 184 carats, pas une rayure. Tu sais quoi ? Tu as un œil de diamantaire. Ça ne s'apprend pas.");flashScr('#bfefff',400,.3);
   await say(N,"Voilà ta récompense. Et pour Tom… je vais offrir une vitrine à son Pigeolet. Remplie de capsules. Comme ça, il ne volera plus que des capsules.")});
  f.diamQ=4;give('megalumi',2);give('eclat_eau');S.money+=5000;toast('money','+5 000 €');unlock('diamant');setObj();saveGame();await banner('Quête terminée',"Le Cœur de l'Escaut",2400)}
@@ -256,21 +257,21 @@ let BQ=[];async function befBell(k){const f=F(),m=BEF3,[n,fr]=BELLS[k],b=m.bells
  BQ.push(k);const ok=MELO.slice(0,BQ.length).every((v,i)=>v===BQ[i]);if(!ok){BQ=[];await sleep(300);sfx(311,.5,'sawtooth',.06);sfx(330,.5,'sawtooth',.06);toast('partition',"Ça sonne faux… Recommence depuis le début.");return}
  if(BQ.length<MELO.length)return;BQ=[];await sleep(700);await befSonneur()}
 async function befSonneur(){const f=F(),m=BEF3,X=m.ox;
- await qCine(async()=>{camShot([X+5,2.2,6.4],[X+5,1.6,2]);for(const[n,fr]of MELO.map(i=>BELLS[i])){sfx(fr,.9,'triangle',.08);await sleep(380)}
+ await qCine(async()=>{qShot([X+5,2.2,6.4],[X+5,1.6,2]);for(const[n,fr]of MELO.map(i=>BELLS[i])){sfx(fr,.9,'triangle',.08);await sleep(380)}
   flashScr('#c8d8ff',700,.45);sfx(220,1.4,'sine',.08);const gh=monModel('gravenspectre');gh.g.position.set(X+5,.2,4);gh.g.scale.setScalar(.01);m.group.add(gh.g);m.ghost=gh;
   await tween(900,q=>{gh.g.scale.setScalar(.95*q*(MSCALE.gravenspectre||1));gh.g.position.y=.2+q*.3});qSlowCam([X+5,1.5,7],[X+5,1,4],.01);
   await say('???',"…Le Chant… des Dormeurs… Cent trente ans que personne ne l'avait joué juste…",{auto:2800});
   await say('Le Sonneur',"Achille, mon maître, est parti il y a longtemps. Moi, je suis resté. Je jouais la mélodie… mais j'avais oublié la fin. Ça me rendait fou.",{auto:3400});
   await say('Le Sonneur',"Tu me l'as rendue. Maintenant, je peux dormir. Mais avant… montre-moi que tu es digne de garder le beffroi.",{auto:3000})});
  if(!alive().length){await say('',"Tes Lumons sont épuisés ! Le Sonneur attendra : reviens sonner les cloches quand ils iront mieux.");return}
- const w=mkMon('gravenspectre',qLv(-3));w.iv=w.iv.map(v=>Math.max(v,18));calc(w);w.hp=w.mhp;if(!w.moves.some(x=>x.id==='carillon')&&MV.carillon){if(w.moves.length>=4)w.moves.pop();w.moves.unshift({id:'carillon',pp:MV.carillon.pp})}
+ const w=mkMon('gravenspectre',qLv(-6));w.iv=w.iv.map(v=>Math.max(v,15));calc(w);w.hp=w.mhp;if(!w.moves.some(x=>x.id==='carillon')&&MV.carillon){if(w.moves.length>=4)w.moves.pop();w.moves.unshift({id:'carillon',pp:MV.carillon.pp})}
  S.dex.seen.gravenspectre=1;const r=await battle({wild:w,music:'boss'});if(m.ghost){m.group.remove(m.ghost.g);disposeModel&&disposeModel(m.ghost);m.ghost=null}
  if(r==='lose')return;
  if(r==='caught')await say('',"Le Sonneur se laisse entrer dans la Lumisphère. Il connaît le Carillon du beffroi : il le jouera pour toi, juste, cette fois.");
  else await say('',"Le Sonneur s'incline, puis se dissipe dans un tintement doux. Il a laissé quelque chose sur la cloche du SOL.");
  f.befQ=3;delete S.bag.partition;give('nuitlumi',3);S.money+=4000;toast('money','+4 000 €');unlock('carillon');setObj();saveGame();await banner('Quête terminée','Le carillon fantôme',2400)}
 async function befBalcon(){await say('',"Tu sors sur le balcon. Le vent siffle entre les créneaux.");
- await goMap(GAND,27,10,'down');await qCine(async()=>{const X=GAND.ox,Z=GAND.oz;camShot([X+27.5,9,Z+9],[X+15,0,Z+13]);await banner('Gandoux','vue du beffroi',2000);
+ await goMap(GAND,27,10,'down');await qCine(async()=>{const X=GAND.ox,Z=GAND.oz;qShot([X+27.5,9,Z+9],[X+15,0,Z+13]);await banner('Gandoux','vue du beffroi',2000);
   qSlowCam([X+24,8,Z+18],[X+14.5,0,Z+12],.006);await sleep(2600);qSlowCam([X+20,7,Z+22],[X+8,1,Z+6],.006);await sleep(2600);
   await say('',F().befQ===3?"Le canal, la cathédrale, le château des Comtes… Et plus aucune cloche qui pleure la nuit. Gandoux dort tranquille.":"Le canal, la cathédrale, le château des Comtes. D'ici, on voit jusqu'à la mer du Nord. Presque.")});
  await goMap(BEF4,4,2,'down')}

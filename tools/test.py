@@ -54,6 +54,7 @@ setInterval(()=>{if(!window.__auto)return;try{
  if(shown('look')){clk(document.getElementById('lkOk'));return}
  if(shown('card')){clk(document.getElementById('cYes'));return}
  if(shown('endc')){clk(document.getElementById('endOk'));return}
+ if(shown('rbOv')){const b=document.getElementById('rbBack')||document.getElementById('rbX');if(b)clk(b);return}
  if(shown('ldxDev')){clk(document.getElementById('ldxX'));return}
  if(shown('pcbOv')){clk(document.getElementById('pcX'));return}
  if(shown('pick')){const r=document.querySelector('#pList .prow:not(.dis)');clk(r||document.getElementById('pBack'));return}
