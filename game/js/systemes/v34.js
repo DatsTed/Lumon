@@ -57,7 +57,7 @@ function v34IsFus(G){if(G.fus!==undefined)return G.fus;const s=Object.values(SP)
     await say('',"Sept fois que tu fixes le petit Moulinet en bronze… Il te fait un clin d'œil. Une Super Lumisphère tombe de la fontaine. (Ne demande pas d'où.)");toast('item','+1 Super Lumisphère');return}
    return typeof f0==='function'?f0():say('',f0)};
   // l'Atomilum la nuit
-  const a0=BRUX.signs['21,25'];BRUX.signs['21,25']=async()=>{const h=Math.floor((S.clock||720)/60);if(h>=21||h<5)return say('',"La nuit, l'Atomilum s'illumine boule par boule. Un Pigeolet dort dans la boule du haut. Il a la meilleure vue de Bruxellia.");return say('',a0)};
+  const a0=BRUX.signs['21,25'];BRUX.signs['21,25']=async()=>{const h=Math.floor((S.clock||720)/60);if((h>=21||h<5)&&(F().atQ||0)>=3)return say('',"La nuit, l'Atomilum s'illumine boule par boule. Un Pigeolet dort dans la boule du haut. Il a la meilleure vue de Bruxellia.");return typeof a0==='function'?a0():say('',a0)};   // v4.3 : le panneau est devenu une fonction (quartiers10.js), et la nuit il ne brille qu'après la quête
  }catch(e){console.error('v34 clins',e)}return r}}
 // code Konami (clavier) : ↑ ↑ ↓ ↓ ← → ← → B A
 {const K=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let i=0;

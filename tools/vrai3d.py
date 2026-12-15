@@ -743,6 +743,34 @@ def v42(g, out):
     for k in range(30):
         g.p.clock.run_for(350); time.sleep(.15); snap(g, out + '/v42_fin_%02d.png' % k)
 
+def v43(g, out):
+    """v4.3 : l'Atomilum (entrée, base, tube, sommet, reine, maquette), Bruxellia la nuit, et les sphères qui se rallument."""
+    import time
+    def vue(code, nom, ms=1800):
+        g.js('()=>{window.__auto=false;runScript(async()=>{%s})}' % code); g.p.clock.run_for(ms); time.sleep(.3); snap(g, out + '/v43_' + nom + '.png')
+    g.js('()=>{S.clock=15*60;dayWeather=()=>"clair";updateEnv();window.__auto=false}')
+    vue('await goMap(BRUX,21,27,"up")', 'entree', 2500)
+    vue('await goMap(ATBAS,7,8,"up")', 'base', 2500)
+    vue('await goMap(ATTUBE,3,15,"up")', 'tube', 2200)
+    vue('F().atQ=3;await goMap(ATTUBE,3,12,"up")', 'tube_on', 2200)
+    vue('F().atQ=1;await goMap(ATHAUT,7,7,"up")', 'sommet', 2200)
+    vue('F().atQ=2;await goMap(ATHAUT,9,5,"right")', 'reine', 2200)
+    vue('F().atQ=3;await goMap(ATHAUT,7,6,"up")', 'maquette_on', 2000)
+    g.js('()=>{S.clock=22*60;updateEnv();F().atQ=3}')
+    vue('await goMap(BRUX,21,28,"up")', 'nuit', 2500)
+    g.js('()=>{S.clock=15*60;updateEnv();F().atQ=2;window.__auto=false;runScript(async()=>{await goMap(ATHAUT,7,9,"up");F().atQ=3;await atFin()})}')
+    for k in range(30):
+        g.p.clock.run_for(400); time.sleep(.15); snap(g, out + '/v43_fin_%02d.png' % k)
+
+def v43b(g, out):
+    """v4.3 : la maquette allumée et le rallumage des sphères, en plein jour."""
+    import time
+    g.js('()=>{S.clock=15*60;dayWeather=()=>"clair";updateEnv();F().atQ=3;window.__auto=false;runScript(async()=>{await goMap(ATHAUT,7,6,"up")})}')
+    g.p.clock.run_for(2000); time.sleep(.3); snap(g, out + '/v43b_maquette.png')
+    g.js('()=>{F().atQ=2;window.__auto=false;runScript(async()=>{F().atQ=3;await atFin()})}')
+    for k in range(24):
+        g.p.clock.run_for(300); time.sleep(.15); snap(g, out + '/v43b_fin_%02d.png' % k)
+
 def v42b(g, out):
     """v4.2 : l'envol de Lanchals seul."""
     import time

@@ -97,6 +97,25 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v4.3 (C'est jeudi) — 15 décembre 2026
+
+Suite de la nuit de travail : un « immeuble explorable », comme demandé. L'Atomilum de Bruxellia n'était qu'un décor (« On peut monter dedans… le jeudi. On n'est jamais jeudi »).
+
+| # | Où | Bug ou demande | Statut |
+|---|----|-----|--------|
+| 1 | Bruxellia | L'Atomilum n'était pas visitable. | **fait** : trois niveaux (base, tube et escalator, sommet) et la quête « C'est jeudi ! ». |
+| 2 | Cinématique (vrai 3D) | En plein jour, les sphères rallumées (jaune pâle) paraissaient blanches : on ne voyait pas le moment clé. | **corrigé** : jaune doré plus franc, vérifié en image. |
+| 3 | Bruxellia, panneau de l'Atomilum (trouvé par la batterie) | `test_bavard` est tombé à 6/11 : la couche v3.4 (`systemes/v34.js`, chargée après) enveloppe ce panneau en supposant un texte ; il est devenu une fonction → erreur JS en le lisant. Et son texte de nuit (« l'Atomilum s'illumine boule par boule ») contredisait la quête (sphères éteintes). | **corrigé** : l'enveloppe accepte une fonction, et le texte de nuit n'apparaît qu'après la quête. Ajouté au test (panneau lu de jour et de nuit). Recherche des autres enveloppes de panneaux : celle du Manneken-Pis gérait déjà ce cas. |
+| 4 | Fausse alerte vérifiée | En cherchant d'autres bugs « d'écrasement », la sortie de la galerie du Lumidex semblait rendre toutes les cartes visibles. | **pas un bug** : elle ne réaffiche que les cartes visibles avant l'ouverture. |
+
+**Vérifié** :
+- `tools/test_v43.py` 24/24 : accès aux trois niveaux et à tous les objets, aucune porte bouchée, branchements, guide, ascenseur en panne, technicienne (combat), mauvaise séquence (la quête continue), bonne séquence puis reine Atomax (combat), retour à Bruxellia, sphères allumées la nuit seulement, succès, ascenseur réparé, panneau de l'Atomilum lu de jour et de nuit, journal, aucune erreur JS.
+- `tools/test_noms.py` étendu (cartes, succès) : 0 collision.
+- Vrai 3D (`tools/vrai3d.py v43`, `v43b`) : pavillon d'entrée, sphère de base, tube (escalator arrêté puis en marche), sommet, reine dans son nid, maquette allumée, Bruxellia la nuit (l'Atomilum brille), rallumage des sphères une à une. Aucune erreur JS.
+- Batterie (1er passage) : noms 1/1, v43 23/23, test 7/7, v38 14/14 (Marolles), histoire 20/20, ch4 21/21, fin 36/36, **bavard 6/11** (ligne 3). Après correction : v43 24/24, bavard 11/11.
+
+**Pas vérifié** : le toucher sur téléphone ; la lisibilité de la séquence de lumières sur un petit écran (et sans le son) ; le son.
+
 ## v4.2 (Long cou) — 15 décembre 2026
 
 Suite de la nuit de travail : la Route 8 s'agrandit, avec une quête d'un genre nouveau (une enquête).

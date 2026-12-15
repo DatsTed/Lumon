@@ -33,6 +33,8 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'4.3',d:'15 décembre 2026',t:"C'est jeudi",l:[
+  ['⚛️',"Bruxellia : on peut monter dans l'Atomilum","« On peut monter dedans… le jeudi. » Aujourd'hui, c'est jeudi ! Entrée au pied de la structure : la sphère de base et l'Expo 58, le tube et son escalator de 35 mètres, la sphère du sommet et son panorama. Quête : les neuf sphères se sont éteintes. Refais la séquence de lumières de la maquette… et affronte la reine qui boit le courant. Ensuite, l'ascenseur remarche, et la nuit, l'Atomilum brille sur Bruxellia."]]},
  {v:'4.2',d:'15 décembre 2026',t:'Long cou',l:[
   ['🦢','Route 8 : Bruges',"Un chemin part vers le sud des polders : les canaux et leurs ponts, les maisons à pignons, la Grand-Place et sa friterie, la dentellière, le béguinage, le Lac d'Amour et ses cygnes. Quête-enquête : Lanchals, le plus vieux cygne, a disparu. Trois indices, trois suspects… à toi de trouver le coupable."],
   ['🛠️','Correction importante',"Depuis la v4.1, parler à Jef, le champion de l'arène des Éoliennes (Côte du Nord), lançait par erreur le dialogue du veilleur de Malines : la Médaille Éolienne était impossible à gagner. C'est réparé, et un nouveau test vérifie qu'aucun nom ne s'écrase plus entre deux fichiers."]]},
