@@ -33,12 +33,15 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'4.0',d:'15 décembre 2026',t:'Le cheval Bayard',l:[
+  ['🎷','Route 6 : Dinant',"Un chemin part vers l'est, au bord de la Meuse : le pont aux saxophones géants, la collégiale et son bulbe, la citadelle et ses 408 marches, la maison de Monsieur Sax, le Rocher Bayard. Quête : retrouve les quatre fers de Bayard… et vois le cheval de la légende franchir la Meuse."],
+  ['🦇','Grottes de Remouchamps',"Les grottes de la v3.7, à l'ouest de la Route 7, portaient le même nom que la Grotte de Han, juste à côté. Elles s'appellent maintenant les grottes de Remouchamps, avec leur Cathédrale et le Rubicon, la plus longue rivière souterraine qu'on visite en barque."]]},
  {v:'3.9',d:'15 décembre 2026',t:'Requiem',l:[
   ['⛪','Route 2 : l\'abbaye de Villerès',"Un chemin part vers l'est : les ruines d'une abbaye cistercienne, sa nef sans toit et sa rosace, le cloître, le réfectoire, la crypte des abbés. Quête : rends son chant à Frère Anselme, le moine fantôme."]]},
  {v:'3.8',d:'15 décembre 2026',t:'Meyboom',l:[
   ['🌳','Bruxellia : les Marolles',"Sous le Palais de justice, descends vers l'ouest : la place du Jeu de Balle et son marché aux puces, les cafés, l'ascenseur. Quête : planter le Meyboom avant que les étudiants de Louvain ne le volent."]]},
  {v:'3.7',d:'15 décembre 2026',t:'Sous la roche',l:[
-  ['🦇','Route 7 : les grottes de Han',"Un sentier part vers l'ouest : galeries en labyrinthe, la salle du Dôme et son spectacle de lumières, la rivière souterraine. Quête : Noah s'est perdu, et on ressort en barque… avec le canon de la sortie."]]},
+  ['🦇','Route 7 : les grottes de Remouchamps',"Un sentier part vers l'ouest : galeries en labyrinthe, la Cathédrale et son spectacle de lumières, le Rubicon souterrain. Quête : Noah s'est perdu, et on ressort en barque… en sonnant la cloche des bateliers."]]},
  {v:'3.6',d:'15 décembre 2026',t:'Légendes',l:[
   ['🎭','Liègenoir : Outremeuse',"À l'est, passe la passerelle : le marché de la Batte, la statue de Tchantchès et le théâtre de marionnettes. Quête : Tchantchès a disparu, et le grand spectacle du 15 août."],
   ['🏛️',"Namuroc : le Parlement d'Ardenval","Le hall, l'hémicycle et la bibliothèque se visitent. Après la chute de Grognon, quête : réunir trois députés pour voter la loi contre la Poudre d'Éclat."],

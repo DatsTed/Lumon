@@ -97,6 +97,24 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v4.0 (Le cheval Bayard) — 15 décembre 2026
+
+Suite de la nuit de travail : la Route 6 s'agrandit, et une incohérence de la v3.7 est corrigée.
+
+| # | Où | Bug ou demande | Statut |
+|---|----|-----|--------|
+| 1 | Route 6 | Une route le long de la Meuse sans rien à côté. | **fait** : Dinant (pont aux saxophones, collégiale, citadelle, maison de Monsieur Sax, Rocher Bayard) et la quête « Les Quatre Fils Aymon ». |
+| 2 | Grottes de la v3.7 | Elles s'appelaient « grottes de Han », alors que la Grotte de Han existe depuis la v2.5 juste à côté (au nord de la Route 7, avec la Lesse et le guide Benoît) : deux lieux du même nom. | **corrigé** : elles deviennent les grottes de Remouchamps (la Cathédrale, le Rubicon, la cloche des bateliers à la place du canon). Identifiants internes inchangés : les sauvegardes restent valables. Les autres quartiers de la nuit ont été relus : pas d'autre doublon (le Parlement existait déjà à Namuroc et la v3.6 ouvre justement sa porte). |
+| 3 | Dinant (1er essai) | La rangée sud (maison de Monsieur Sax, pâtisserie) était inaccessible : le banc de la statue bouchait le seul couloir et un arbre fermait l'autre. | **corrigé** : la statue n'occupe plus qu'une case, l'arbre est retiré. Vu grâce au test d'accès. |
+
+**Vérifié** :
+- `tools/test_v40.py` 26/26 : accès à tous les lieux de Dinant, aucune porte bouchée, branchements, les quatre fers (dont la mauvaise réponse au pêcheur, qui ne donne rien), le Rocher avec fuite (Bayardin attend), capture, puis un vrai combat, journal, et le nouveau nom de Remouchamps (succès et panneaux, plus de « Han »). Aucune erreur JS.
+- `tools/test_v37.py` 11/11 après le changement de nom.
+- Vrai 3D (`tools/vrai3d.py v40`, `v40b`) : sortie est de la Route 6, pont aux saxophones, collégiale, statue de Sax, Rocher Bayard, vue d'en haut, Remouchamps, début du bond et Bayardin à l'atterrissage. Aucune erreur JS.
+- Batterie : test 7/7 (nouvelle partie et version empaquetée), v37 11/11, v36 56/56, ch6 35/35, fin 36/36, bavard 11/11.
+
+**Pas vérifié** : l'image du cheval en plein saut (l'outil de capture n'arrive pas à figer ce moment : le saut est vu par le test, pas en image) ; le toucher sur téléphone ; l'équilibrage du combat contre Bayardin (niveau de ton meilleur Lumon moins 2).
+
 ## v3.9 (Requiem) — 15 décembre 2026
 
 Suite de la nuit de travail : la Route 2 s'agrandit.

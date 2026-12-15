@@ -10,8 +10,8 @@ function snail(g,X,Z,s=1){const sh=add(g,new THREE.SphereGeometry(.9*s,14,10),'#
  for(const k of[-1,1]){add(g,new THREE.CylinderGeometry(.04*s,.05*s,.6*s,6),'#a89878',X-1*s,.65*s,Z+k*.15*s,{ol:false});add(g,new THREE.SphereGeometry(.09*s,8,6),'#2b2b2b',X-1*s,.98*s,Z+k*.15*s,{ol:false})}}
 function buildNamuroc(){
  // ---------- Route 6
- {const W=22,H=34,m=ROUTE6=makeMap('route6',W,H,2000,0,'route'),g=m.group,T=grid(W,H);treesRim(T,W,H,(x,z)=>(z===0&&x>=9&&x<=11)||(z===H-1&&x>=9&&x<=11));
-  rect(T,1,1,4,H-2,'~');for(let z=2;z<=30;z++)if(z%7!==3)rect(T,17,z,20,z,'r');
+ {const W=22,H=34,m=ROUTE6=makeMap('route6',W,H,2000,0,'route'),g=m.group,T=grid(W,H);treesRim(T,W,H,(x,z)=>(z===0&&x>=9&&x<=11)||(z===H-1&&x>=9&&x<=11)||(x===W-1&&z>=16&&z<=18));
+  rect(T,1,1,4,H-2,'~');for(let z=2;z<=30;z++)if(z%7!==3)rect(T,17,z,20,z,'r');rect(T,15,16,21,18,'#');rect(T,9,17,14,17,'#');
   rect(T,12,3,15,7,'g');rect(T,9,11,14,17,'g');rect(T,14,22,16,30,'g');rect(T,5,26,7,31,'g');
   pathLine(T,[[10,0],[10,8],[7,8],[7,20],[12,20],[12,26],[10,26],[10,33]],3);
   [[15,10],[13,19],[6,4],[16,31],[8,30]].forEach(([x,z])=>{if(T[z][x]==='.'||T[z][x]==='g')T[z][x]='T'});[[14,9],[6,23],[15,20]].forEach(([x,z])=>{if(T[z][x]==='.')T[z][x]='f'});

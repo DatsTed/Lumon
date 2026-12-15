@@ -713,6 +713,32 @@ def v36c(g, out):
     for k in range(10):
         g.p.clock.run_for(900); time.sleep(.2); snap(g, out + '/v36c_dynamo_%d.png' % k)
 
+def v40b(g, out):
+    """v4.0 : le bond de Bayardin seul (images rapprochées)."""
+    import time
+    g.js('()=>{S.clock=11*60;dayWeather=()=>"clair";updateEnv();battle=async()=>"caught";F().ayQ=2;window.__auto=false;runScript(async()=>{await goMap(DINANT,4,16,"up");await ayRocher()})}')
+    g.p.clock.run_for(500)
+    for k in range(30):
+        g.p.clock.run_for(330); time.sleep(.15); snap(g, out + '/v40b_%02d.png' % k)
+
+def v40(g, out):
+    """v4.0 : Dinant (pont aux saxophones, collégiale, citadelle, Rocher Bayard) et le bond de Bayardin ; Remouchamps rebaptisé."""
+    import time
+    def vue(code, nom, ms=1800):
+        g.js('()=>{window.__auto=false;runScript(async()=>{%s})}' % code); g.p.clock.run_for(ms); time.sleep(.3); snap(g, out + '/v40_' + nom + '.png')
+    g.js('()=>{S.clock=11*60;dayWeather=()=>"clair";updateEnv();window.__auto=false}')
+    vue('await goMap(ROUTE6,17,17,"right")', 'route6_est', 2500)
+    vue('await goMap(DINANT,9,10,"right")', 'pont', 2500)
+    vue('await goMap(DINANT,19,9,"up")', 'collegiale', 2200)
+    vue('await goMap(DINANT,20,14,"up")', 'sax')
+    vue('await goMap(DINANT,4,18,"up")', 'rocher', 2200)
+    g.js('()=>{camMode="free";const X=DINANT.ox;camera.position.set(X+13,16,24);camera.lookAt(X+13,0,9)}'); vue('await goMap(DINANT,9,10,"right");camMode="free";camera.position.set(DINANT.ox+13,16,24);camera.lookAt(DINANT.ox+13,0,9)', 'haut', 1200)
+    vue('camMode="follow";await goMap(HAN,9,12,"up")', 'remouchamps')
+    g.js('()=>{camMode="follow";battle=async()=>"caught";F().ayQ=2;window.__auto=true;runScript(async()=>{await goMap(DINANT,4,16,"up");await ayRocher()})}')
+    g.p.clock.run_for(500)
+    for k in range(30):
+        g.p.clock.run_for(70); time.sleep(.12); snap(g, out + '/v40_bayard_%02d.png' % k)
+
 def v39(g, out):
     """v3.9 : l'abbaye de Villerès (nef, rosace, cloître, réfectoire, crypte) et le requiem de Frère Anselme."""
     import time
@@ -758,7 +784,7 @@ def v38b(g, out):
         g.p.clock.run_for(700); time.sleep(.2); snap(g, out + '/v38b_%02d.png' % k)
 
 def v37(g, out):
-    """v3.7 : les grottes de Han (galeries, Dôme, barque et canon)."""
+    """v3.7 : les grottes de Remouchamps (galeries, Cathédrale, barque sur le Rubicon)."""
     import time
     def vue(code, nom, ms=1800):
         g.js('()=>{window.__auto=false;runScript(async()=>{%s})}' % code); g.p.clock.run_for(ms); time.sleep(.3); snap(g, out + '/v37_' + nom + '.png')
