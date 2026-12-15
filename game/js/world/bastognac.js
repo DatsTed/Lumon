@@ -9,8 +9,8 @@ function sapin(g,X,Z,h=2.6){add(g,new THREE.CylinderGeometry(.12,.16,.6,6),'#5a3
  for(let k=0;k<3;k++){add(g,new THREE.ConeGeometry(.9-k*.22,h*.42,8),'#2f5a3a',X,.6+k*h*.24+h*.2,Z,{ol:.02});add(g,new THREE.ConeGeometry(.75-k*.2,.18,8),'#f4f8ff',X,.6+k*h*.24+h*.38,Z,{ol:false})}}
 function buildBastognac(){
  // ---------- Route 7
- {const W=22,H=36,m=ROUTE7=makeMap('route7',W,H,2260,0,'route'),g=m.group,T=grid(W,H,'S');treesRim(T,W,H,(x,z)=>(z===0&&x>=9&&x<=11)||(z===H-1&&x>=9&&x<=11));
-  pathLine(T,[[10,0],[10,6],[15,6],[15,16],[8,16],[8,26],[10,26],[10,35]],3);
+ {const W=22,H=36,m=ROUTE7=makeMap('route7',W,H,2260,0,'route'),g=m.group,T=grid(W,H,'S');treesRim(T,W,H,(x,z)=>(z===0&&x>=9&&x<=11)||(z===H-1&&x>=9&&x<=11)||(x===0&&z>=20&&z<=22));
+  pathLine(T,[[10,0],[10,6],[15,6],[15,16],[8,16],[8,26],[10,26],[10,35]],3);rect(T,0,20,7,22,'#');
   rect(T,3,3,7,10,'g');rect(T,12,19,17,24,'g');rect(T,2,28,6,33,'g');rect(T,17,8,19,13,'g');
   [[2,13],[3,15],[5,20],[18,3],[19,16],[16,28],[18,31],[13,11],[4,24],[14,33]].forEach(([x,z])=>{if(T[z][x]!=='#')T[z][x]='T'});
   terrain(m,T);for(let k=0;k<14;k++){const x=m.ox-2+((k*7)%25),z=m.oz-3-((k*5)%3);sapin(g,x,z,3+(k%3))}

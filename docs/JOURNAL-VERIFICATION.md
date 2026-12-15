@@ -97,6 +97,21 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v3.7 (Sous la roche) — 15 décembre 2026
+
+Suite de la nuit de travail : agrandir aussi les routes et ajouter des grottes.
+
+| # | Où | Bug ou demande | Statut |
+|---|----|-----|--------|
+| 1 | Route 7 | Une route sans rien à côté. | **fait** : sentier vers l'ouest et grottes de Han (labyrinthe de 20 pas au plus court, vérifié par parcours en largeur ; salle du Dôme ; rivière souterraine). Quête « Perdu sous terre » avec sortie en barque et coup de canon. |
+
+**Vérifié** :
+- `tools/test_v37.py` 11/11 : accès, aucune porte bouchée, Sofie placée sur la route, quête de bout en bout (combat au Dôme, barque, retour sur la Route 7), le joueur redevient visible après la barque, journal, aucune erreur JS.
+- Vrai 3D (`tools/vrai3d.py v37`) : sentier de la Route 7, galeries, Dôme éclairé en couleurs, vue d'en haut du labyrinthe, barque sur la rivière. Aucune erreur JS.
+- Batterie : test 7/7 (nouvelle partie et version empaquetée), fin 36/36, ch6 35/35, audit 3/3, v36 56/56, bavard 11/11 (aucun blocage, Sofie comprise).
+
+**Pas vérifié** : le labyrinthe au doigt sur téléphone, le son du canon sur un vrai haut-parleur, l'équilibrage du Grottenoir (niveau calé sur ton meilleur Lumon).
+
 ## v3.6 (Légendes) — 15 décembre 2026
 
 Suite de la nuit de travail demandée par Ted : agrandir les villes, bâtiments et grottes explorables, quêtes cohérentes avec l'histoire et cinématiques.

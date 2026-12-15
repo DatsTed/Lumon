@@ -713,6 +713,20 @@ def v36c(g, out):
     for k in range(10):
         g.p.clock.run_for(900); time.sleep(.2); snap(g, out + '/v36c_dynamo_%d.png' % k)
 
+def v37(g, out):
+    """v3.7 : les grottes de Han (galeries, Dôme, barque et canon)."""
+    import time
+    def vue(code, nom, ms=1800):
+        g.js('()=>{window.__auto=false;runScript(async()=>{%s})}' % code); g.p.clock.run_for(ms); time.sleep(.3); snap(g, out + '/v37_' + nom + '.png')
+    g.js('()=>{S.clock=12*60;dayWeather=()=>"clair";updateEnv();window.__auto=false}')
+    vue('await goMap(ROUTE7,5,21,"left")', 'route7_ouest', 2500)
+    vue('await goMap(HAN,9,12,"up")', 'galeries')
+    vue('await goMap(HAN,9,5,"up")', 'dome', 2200)
+    g.js('()=>{camMode="free";const X=HAN.ox;camera.position.set(X+9,12,15);camera.lookAt(X+9,0,6)}'); snap(g, out + '/v37_haut.png', 800)
+    g.js('()=>{camMode="follow";F().hanQ=2;window.__auto=true;runScript(async()=>{await goMap(HAN,4,3,"left");await hanBarque()})}')
+    for k in range(12):
+        g.p.clock.run_for(800); time.sleep(.2); snap(g, out + '/v37_barque_%02d.png' % k)
+
 def v36d(g, out):
     """v3.6 : la cinématique de la dynamo du phare (faisceau, bateau)."""
     import time

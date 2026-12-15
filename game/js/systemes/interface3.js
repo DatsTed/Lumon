@@ -33,6 +33,8 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'3.7',d:'15 décembre 2026',t:'Sous la roche',l:[
+  ['🦇','Route 7 : les grottes de Han',"Un sentier part vers l'ouest : galeries en labyrinthe, la salle du Dôme et son spectacle de lumières, la rivière souterraine. Quête : Noah s'est perdu, et on ressort en barque… avec le canon de la sortie."]]},
  {v:'3.6',d:'15 décembre 2026',t:'Légendes',l:[
   ['🎭','Liègenoir : Outremeuse',"À l'est, passe la passerelle : le marché de la Batte, la statue de Tchantchès et le théâtre de marionnettes. Quête : Tchantchès a disparu, et le grand spectacle du 15 août."],
   ['🏛️',"Namuroc : le Parlement d'Ardenval","Le hall, l'hémicycle et la bibliothèque se visitent. Après la chute de Grognon, quête : réunir trois députés pour voter la loi contre la Poudre d'Éclat."],
