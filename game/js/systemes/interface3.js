@@ -33,6 +33,9 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'4.2',d:'15 décembre 2026',t:'Long cou',l:[
+  ['🦢','Route 8 : Bruges',"Un chemin part vers le sud des polders : les canaux et leurs ponts, les maisons à pignons, la Grand-Place et sa friterie, la dentellière, le béguinage, le Lac d'Amour et ses cygnes. Quête-enquête : Lanchals, le plus vieux cygne, a disparu. Trois indices, trois suspects… à toi de trouver le coupable."],
+  ['🛠️','Correction importante',"Depuis la v4.1, parler à Jef, le champion de l'arène des Éoliennes (Côte du Nord), lançait par erreur le dialogue du veilleur de Malines : la Médaille Éolienne était impossible à gagner. C'est réparé, et un nouveau test vérifie qu'aucun nom ne s'écrase plus entre deux fichiers."]]},
  {v:'4.1',d:'15 décembre 2026',t:'Maneblussers',l:[
   ['🌕','Route 4 : Malines',"Après le pont-levis, un chemin part vers l'ouest : la Grand-Place, la tour Saint-Rombaut et ses cadrans géants, l'école de carillon, l'Opsinjoorke qui vole dans son drap. Quête : le sommet de la tour rougeoie, « Au feu ! »… À toi de rassembler la brigade."]]},
  {v:'4.0',d:'15 décembre 2026',t:'Le cheval Bayard',l:[

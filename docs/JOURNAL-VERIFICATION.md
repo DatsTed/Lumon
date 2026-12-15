@@ -97,6 +97,24 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v4.2 (Long cou) — 15 décembre 2026
+
+Suite de la nuit de travail : la Route 8 s'agrandit, avec une quête d'un genre nouveau (une enquête).
+
+| # | Où | Bug ou demande | Statut |
+|---|----|-----|--------|
+| 1 | Route 8 | Rien au sud des polders. | **fait** : Bruges (canal, ponts, pignons, Grand-Place, dentellière, béguinage, Lac d'Amour) et la quête-enquête « Le cygne disparu ». |
+| 2 | Plan (1er essai) | Le Lac d'Amour mangeait un coin de la Grand-Place, et un réverbère tombait dans l'eau. | **corrigé** avant le premier test. |
+| 3 | Cinématique (vrai 3D) | Le premier plan était bouché par une maison du béguinage, et la caméra de l'envol frôlait les arbres du bord. | **corrigé** : caméras déplacées, plans vérifiés en image. |
+| 4 | **Côte du Nord, arène des Éoliennes (bug de la v4.1)** | La batterie a vu `test_fin` tomber à 30/36 : le bot perdait contre Jef… parce que parler à Jef lançait le dialogue du veilleur de Malines. Les deux fonctions s'appelaient `jefTalk` : celle de Malines, chargée après, écrasait celle du champion. Pour un vrai joueur : Médaille Éolienne impossible depuis la v4.1. | **corrigé** (`mlJefTalk`). Recherche de toutes les collisions de noms entre fichiers : deux autres, sans effet visible (`NPC.fernand` en v4.0, `NPC.ingrid` en v3.5), corrigées aussi. Nouveau test `tools/test_noms.py`, qui trouve les 4 collisions sur la v4.1 publiée et 0 après correction. |
+
+**Vérifié** :
+- `tools/test_v42.py` 22/22 : accès à tous les lieux, aucune porte bouchée, branchement, accusation impossible sans les trois indices, les trois indices, deux fausses accusations démenties (la quête continue), le vrai coupable (combat), Lanchals sur le lac, succès, journal, aucune erreur JS.
+- Vrai 3D (`tools/vrai3d.py v42`, `v42b`) : sortie sud de la Route 8, canal et pont, pignons, Grand-Place, lac et cygnes, vue d'en haut, le peintre démasqué, la légende au bord du lac. Aucune erreur JS.
+- Batterie (1er passage) : test 7/7, v41 20/20, v34 32/32, ch4 21/21, bavard 11/11, **fin 30/36** (le bug de Jef, ligne 4). Après correction : noms 1/1, **fin 36/36**, v41 20/20, v40 26/26, v35 66/66 (Diamant), v42 22/22.
+
+**Pas vérifié** : le toucher sur téléphone ; la difficulté de l'enquête pour un vrai joueur (les indices sont-ils assez clairs ?) ; le son.
+
 ## v4.1 (Maneblussers) — 15 décembre 2026
 
 Suite de la nuit de travail : la Route 4 s'agrandit.

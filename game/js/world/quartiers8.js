@@ -38,8 +38,8 @@ function buildMalines(){
  sg(m,21,9,"MALINES — Grand-Place · Tour Saint-Rombaut (97 m, et il en manque la moitié) · École de carillon · Pompiers.",true);
  m.grassRate=.12;m.wildAt=()=>{const L=qLv(-6);return[['pigeolet',L,L+1,30],['moulinet',L,L+1,25],['hannetonne',L,L+2,25],['lucinelle',L+1,L+2,20]]};
  for(let z=9;z<=11;z++)m.steps[(W-1)+','+z]=()=>goMap(ROUTE4,1,11,'right');arrows(m,[[W-1,9],[W-1,10],[W-1,11]],'right');
- NPC.jef=npc(m,'agent',12,7,'up',jefTalk);npc(m,'granny',16,9,'left',async()=>say('Mamy Fien',F().mlQ===3?"Eh oui, ma petite… on a voulu éteindre la lune. Et on recommencerait ! Au moins, on aura essayé.":"Le veilleur Jef crie « au feu » toutes les nuits. Un jour, il aura raison. Ce n'est pas aujourd'hui, à mon avis."))}
-async function jefTalk(){const f=F(),N='Veilleur Jef';
+ m.jef=npc(m,'agent',12,7,'up',mlJefTalk);npc(m,'granny',16,9,'left',async()=>say('Mamy Fien',F().mlQ===3?"Eh oui, ma petite… on a voulu éteindre la lune. Et on recommencerait ! Au moins, on aura essayé.":"Le veilleur Jef crie « au feu » toutes les nuits. Un jour, il aura raison. Ce n'est pas aujourd'hui, à mon avis."))}
+async function mlJefTalk(){const f=F(),N='Veilleur Jef';
  if(f.mlQ===3)return say(N,"Ne me parle plus jamais de la lune. …Bon, d'accord, elle était belle, ce soir-là.");
  if(f.mlQ===2)return mlFin();
  if(f.mlQ===1)return say(N,`Vite ! La brigade : ${mlTaches()}/3. Le chef Pol dort à la caserne, les seaux se remplissent à la pompe, et la grande échelle est chez la carillonneuse !`);

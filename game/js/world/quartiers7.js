@@ -41,7 +41,7 @@ function buildDinant(){
  m.grassRate=.12;m.wildAt=()=>{const L=qLv(-6);return[['saxolin',L,L+1,30],['castorin',L,L+1,30],['stalagnon',L,L+2,25],['pigeolet',L,L+1,15]]};
  m.hook=(x,z)=>x===4&&z===15&&F().ayQ===2?ayRocher:null;
  for(let z=9;z<=11;z++)m.steps['0,'+z]=()=>goMap(ROUTE6,19,17,'left');arrows(m,[[0,9],[0,10],[0,11]],'left');
- npc(m,'danny',6,12,'up',aymonTalk);NPC.fernand=npc(m,'fisher',11,14,'right',fernandTalk);
+ npc(m,'danny',6,12,'up',aymonTalk);m.fernand=npc(m,'fisher',11,14,'right',fernandTalk);
  npc(m,'kid',14,9,'down',async()=>say('Lou',"Il y a un saxophone pour chaque pays d'Europe sur ce pont ! J'ai compté. Enfin, j'ai compté jusqu'à six, après j'ai eu faim."))}
 async function aymonTalk(){const f=F(),N='Grand-père Aymon';
  if(f.ayQ===3)return say(N,f.ayCap?"Bayardin est avec toi ?! Prends-en soin : c'est un cheval qui a sauté par-dessus un empereur !":"Bayardin est reparti vers les Ardennes. Il reviendra. Les légendes reviennent toujours.");

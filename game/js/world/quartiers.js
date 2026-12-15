@@ -156,7 +156,7 @@ function buildDiamant(){
    box(m.group,.7,.4,.02,X+x,1.05,z-.16,'#1aff8a',{emi:'#0a8a4a',ol:false,cast:false});setSolid(m,x,z)}
   plane(m.group,4,.6,X+5,2.2,.47,labelTex('DIAM ▲ 3.2 %  ÉCLAT ▼ 1.4 %  FRITE ▲ 0.8 %','#0a0a10','#1aff8a',1024,128,48));
   stairsUp(m,9,1,()=>goMap(TD3,2,8,'right'),'↑ 2e : Coffre');stairsUp(m,1,1,()=>goMap(TD1,9,2,'down'),'↓ Accueil');
-  NPC.ingrid=npc(m,'ingrid',5,5,'down',diamIngrid);
+  m.ingrid=npc(m,'ingrid',5,5,'down',diamIngrid);
   npc(m,'clerk',8,8,'left',async()=>say('Trader Joost',"Achète ! Vends ! …Pardon, réflexe. Depuis le vol, le cours de l'Éclat s'effondre. Les clients ont peur."))}
  // ---- Tour : le coffre ----
  {const X=7600,m=TD3=room('td3',11,10,X,'K','#101a2a',()=>goMap(TD2,9,2,'down'));

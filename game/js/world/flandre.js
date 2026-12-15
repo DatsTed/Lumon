@@ -14,8 +14,8 @@ function eolienne(g,X,Z,h=7,s=1){add(g,new THREE.CylinderGeometry(.12,.22,h,8),'
  return t=>rot.rotation.z=t*1.2+X}
 function buildFlandre(){
  // ---------- Route 8 : les polders
- {const W=36,H=16,m=ROUTE8=makeMap('route8',W,H,2500,0,'route'),g=m.group,T=grid(W,H);treesRim(T,W,H,(x,z)=>(x===W-1&&z>=7&&z<=9)||(x===0&&z>=7&&z<=9));
-  rect(T,1,2,W-2,3,'~');rect(T,26,4,33,6,'g');rect(T,14,4,22,6,'g');rect(T,2,11,9,14,'g');rect(T,27,12,33,14,'g');
+ {const W=36,H=16,m=ROUTE8=makeMap('route8',W,H,2500,0,'route'),g=m.group,T=grid(W,H);treesRim(T,W,H,(x,z)=>(x===W-1&&z>=7&&z<=9)||(x===0&&z>=7&&z<=9)||(z===H-1&&x>=17&&x<=19));
+  rect(T,1,2,W-2,3,'~');rect(T,26,4,33,6,'g');rect(T,14,4,22,6,'g');rect(T,2,11,9,14,'g');rect(T,27,12,33,14,'g');rect(T,17,12,19,15,'#');
   pathLine(T,[[35,8],[24,8],[24,11],[12,11],[12,8],[0,8]],3);
   [[3,5],[9,5],[30,11],[20,14],[22,14],[24,14]].forEach(([x,z])=>{if(T[z][x]==='.')T[z][x]='T'});[[11,5],[25,5],[16,13]].forEach(([x,z])=>{if(T[z][x]==='.')T[z][x]='f'});
   terrain(m,T);m.anim.push(moulin(g,m.ox+6,m.oz+5.6,1));setSolid(m,6,5);setSolid(m,6,6);m.signs['6,6']="Un vieux moulin des polders. Ses ailes tournent depuis trois cents ans. Sur la porte : « Hier malen we graan ». « Ici, on moud le grain. »";

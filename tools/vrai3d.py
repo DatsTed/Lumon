@@ -724,14 +724,36 @@ def v41(g, out):
     vue('await goMap(MALINES,10,7,"up")', 'tour', 2200)
     vue('await goMap(MALINES,19,14,"up")', 'opsinjoorke', 2000)
     g.js('()=>{camMode="free";const X=MALINES.ox;camera.position.set(X+14,9,20);camera.lookAt(X+10,7,3)}'); vue('await goMap(MALINES,14,12,"up");camMode="free";camera.position.set(MALINES.ox+14,9,20);camera.lookAt(MALINES.ox+10,7,3)', 'tour_feu', 1200)
-    g.js('()=>{camMode="follow";const f=F();f.mlQ=2;f.mlA=f.mlB=f.mlC=1;window.__auto=false;runScript(async()=>{await goMap(MALINES,12,8,"up");await jefTalk()})}')
+    g.js('()=>{camMode="follow";const f=F();f.mlQ=2;f.mlA=f.mlB=f.mlC=1;window.__auto=false;runScript(async()=>{await goMap(MALINES,12,8,"up");await mlJefTalk()})}')
     for k in range(40):
         g.p.clock.run_for(450); time.sleep(.15); snap(g, out + '/v41_fin_%02d.png' % k)
+
+def v42(g, out):
+    """v4.2 : Bruges (canaux, pignons, Grand-Place, béguinage, Lac d'Amour) et l'envol de Lanchals."""
+    import time
+    def vue(code, nom, ms=1800):
+        g.js('()=>{window.__auto=false;runScript(async()=>{%s})}' % code); g.p.clock.run_for(ms); time.sleep(.3); snap(g, out + '/v42_' + nom + '.png')
+    g.js('()=>{S.clock=15*60;dayWeather=()=>"clair";updateEnv();window.__auto=false}')
+    vue('await goMap(ROUTE8,18,13,"down")', 'route8_sud', 2500)
+    vue('await goMap(BRUGES,13,3,"down")', 'canal', 2500)
+    vue('await goMap(BRUGES,14,10,"left")', 'place', 2200)
+    vue('await goMap(BRUGES,13,16,"left")', 'lac', 2200)
+    g.js('()=>{camMode="free";const X=BRUGES.ox;camera.position.set(X+14,15,24);camera.lookAt(X+13,0,9)}'); vue('await goMap(BRUGES,13,12,"up");camMode="free";camera.position.set(BRUGES.ox+14,15,24);camera.lookAt(BRUGES.ox+13,0,9)', 'haut', 1200)
+    g.js('()=>{camMode="follow";battle=async()=>"win";const f=F();f.bgQ=1;f.bgC1=f.bgC2=f.bgC3=1;window.__choix=[0];window.__auto=false;runScript(async()=>{await goMap(BRUGES,17,12,"right");window.__auto=true;await bgSuspect("victor")})}')
+    for k in range(30):
+        g.p.clock.run_for(350); time.sleep(.15); snap(g, out + '/v42_fin_%02d.png' % k)
+
+def v42b(g, out):
+    """v4.2 : l'envol de Lanchals seul."""
+    import time
+    g.js('()=>{S.clock=15*60;dayWeather=()=>"clair";updateEnv();battle=async()=>"win";const f=F();f.bgQ=1;f.bgC1=f.bgC2=f.bgC3=1;f.bgQ=2;window.__auto=false;runScript(async()=>{await goMap(BRUGES,17,12,"right");await bgFin()})}')
+    for k in range(40):
+        g.p.clock.run_for(400); time.sleep(.15); snap(g, out + '/v42b_%02d.png' % k)
 
 def v41b(g, out):
     """v4.1 : la cinématique des éteigneurs de lune seule."""
     import time
-    g.js('()=>{S.clock=21*60;dayWeather=()=>"clair";updateEnv();const f=F();f.mlQ=2;f.mlA=f.mlB=f.mlC=1;window.__auto=false;runScript(async()=>{await goMap(MALINES,12,8,"up");await jefTalk()})}')
+    g.js('()=>{S.clock=21*60;dayWeather=()=>"clair";updateEnv();const f=F();f.mlQ=2;f.mlA=f.mlB=f.mlC=1;window.__auto=false;runScript(async()=>{await goMap(MALINES,12,8,"up");await mlJefTalk()})}')
     for k in range(36):
         g.p.clock.run_for(450); time.sleep(.15); snap(g, out + '/v41b_%02d.png' % k)
 
