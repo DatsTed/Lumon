@@ -5,8 +5,8 @@
 let LIE=null,CENTREL=null,GYML=null,COKERIE=null,CLUB=null,BUEREN=null;
 const DARK_MAPS=new Set(['lie','bueren']);
 function buildLiegenoir(){
- {const W=32,H=28,m=LIE=makeMap('lie',W,H,1520,0,'town'),g=m.group,T=grid(W,H);treesRim(T,W,H,(x,z)=>(x===0&&z>=13&&z<=15)||(z===H-1&&x>=14&&x<=16));
-  rect(T,0,13,9,15,'#');rect(T,9,9,23,19,'c');rect(T,13,7,15,8,'c');rect(T,3,7,5,12,'c');rect(T,5,12,9,12,'c');rect(T,23,13,30,15,'#');rect(T,24,16,30,25,'c');
+ {const W=32,H=28,m=LIE=makeMap('lie',W,H,1520,0,'town'),g=m.group,T=grid(W,H);treesRim(T,W,H,(x,z)=>(x===0&&z>=13&&z<=15)||(x===W-1&&z>=13&&z<=15)||(z===H-1&&x>=14&&x<=16));
+  rect(T,0,13,9,15,'#');rect(T,9,9,23,19,'c');rect(T,13,7,15,8,'c');rect(T,3,7,5,12,'c');rect(T,5,12,9,12,'c');rect(T,23,13,31,15,'#');rect(T,24,16,30,25,'c');
   rect(T,26,8,28,12,'c');rect(T,5,19,9,24,'c');rect(T,14,20,16,27,'c');rect(T,9,19,14,20,'c');
   [[1,1],[30,1],[1,26],[30,26],[21,24],[10,25]].forEach(([x,z])=>T[z][x]='T');terrain(m,T);
   // le Perron, au milieu de la place du Marché (colonne + pomme de pin dorée)

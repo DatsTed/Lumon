@@ -696,6 +696,77 @@ def v35h(g, out):
     for k in range(30):
         g.p.clock.run_for(160); snap(g, out + '/v35h_%02d.png' % k)
 
+def v36c(g, out):
+    """v3.6 : les Dunes et le phare (et la cinématique de la dynamo)."""
+    import time
+    def vue(code, nom, ms=1800):
+        g.js('()=>{window.__auto=false;runScript(async()=>{%s})}' % code); g.p.clock.run_for(ms); time.sleep(.3); snap(g, out + '/v36c_' + nom + '.png')
+    g.js('()=>{S.clock=12*60;dayWeather=()=>"clair";updateEnv();window.__auto=false}')
+    vue('await goMap(COTE,3,13,"left")', 'cote_ouest', 2500)
+    vue('await goMap(DUNES,9,10,"up")', 'dunes', 2500)
+    g.js('()=>{camMode="free";const X=DUNES.ox;camera.position.set(X+14,8,19);camera.lookAt(X+8,2,6)}'); snap(g, out + '/v36c_dunes_haut.png', 800)
+    g.js('()=>{camMode="follow"}')
+    vue('await goMap(PHARE1,4,5,"up")', 'veille')
+    vue('await goMap(PHARE2,3,5,"up")', 'colimacon')
+    vue('await goMap(PHARE3,4,5,"up")', 'lanterne')
+    g.js('()=>{S.clock=20*60;updateEnv();F().phQ=1;S.party.push(mkMon("eolys",50));window.__auto=true;runScript(async()=>{await goMap(PHARE3,2,3,"left");await pharePower()})}')
+    for k in range(10):
+        g.p.clock.run_for(900); time.sleep(.2); snap(g, out + '/v36c_dynamo_%d.png' % k)
+
+def v36d(g, out):
+    """v3.6 : la cinématique de la dynamo du phare (faisceau, bateau)."""
+    import time
+    g.js('()=>{S.clock=20*60;updateEnv();F().phQ=1;S.party.push(mkMon("eolys",50));window.__auto=true;runScript(async()=>{await goMap(PHARE3,2,3,"left");await pharePower()})}')
+    for k in range(16):
+        g.p.clock.run_for(700); time.sleep(.2); snap(g, out + '/v36d_%02d.png' % k)
+
+def v36b(g, out):
+    """v3.6 : retouches (glace visible, entrée de la grotte, plans du spectacle et du vote)."""
+    import time
+    def vue(code, nom, ms=1800):
+        g.js('()=>{window.__auto=false;runScript(async()=>{%s})}' % code); g.p.clock.run_for(ms); time.sleep(.3); snap(g, out + '/v36b_' + nom + '.png')
+    g.js('()=>{S.clock=12*60;dayWeather=()=>"clair";updateEnv();window.__auto=false;F().ch5done=1;F().ch6done=1}')
+    vue('await goMap(NUTB,11,4,"up")', 'grotte_entree', 2500)
+    vue('await goMap(NUTG,7,10,"up")', 'grotte_glace')
+    g.js('()=>{camMode="free";const X=NUTG.ox;camera.position.set(X+7,11,13);camera.lookAt(X+7,0,5)}'); snap(g, out + '/v36b_grotte_haut.png', 800)
+    g.js('()=>{camMode="follow";F().tchQ=4;S.bag.marotte=1;window.__auto=true;runScript(async()=>{await goMap(OUTRE,18,5,"up");await tchSpectacle()})}')
+    for k in range(10):
+        g.p.clock.run_for(600); time.sleep(.2); snap(g, out + '/v36b_spectacle_%d.png' % k)
+    g.p.clock.run_for(9000)
+    g.js('()=>{const f=F();f.parlQ=1;f.pqL=f.pqV=f.pqG=1;window.__auto=true;runScript(async()=>{await goMap(PARL2,7,3,"up");await parlVote()})}')
+    for k in range(10):
+        g.p.clock.run_for(700); time.sleep(.2); snap(g, out + '/v36b_vote_%d.png' % k)
+
+def v36(g, out):
+    """v3.6 : Outremeuse, Parlement d'Ardenval, Bois des Nutons (et cinématiques du spectacle, du vote, de la lanterne)."""
+    import time
+    def vue(code, nom, ms=1800):
+        g.js('()=>{window.__auto=false;runScript(async()=>{%s})}' % code); g.p.clock.run_for(ms); time.sleep(.3); snap(g, out + '/v36_' + nom + '.png')
+    g.js('()=>{S.clock=12*60;dayWeather=()=>"clair";updateEnv();window.__auto=false;F().ch5done=1;F().ch6done=1}')
+    vue('await goMap(OUTRE,9,8,"right")', 'outre_pont', 3000)
+    g.js('()=>{camMode="free";const X=OUTRE.ox;camera.position.set(X+6,9,19);camera.lookAt(X+13,0,7)}'); snap(g, out + '/v36_outre_haut.png', 800)
+    g.js('()=>{camMode="follow"}')
+    vue('await goMap(OUTRE,15,5,"up")', 'outre_theatre', 2200)
+    vue('await goMap(THEA,6,8,"up")', 'theatre_salle')
+    vue('await goMap(COUL,5,5,"up")', 'coulisses')
+    vue('await goMap(PARL1,6,6,"up")', 'parl_hall')
+    vue('await goMap(PARL2,7,8,"up")', 'parl_hemicycle')
+    vue('await goMap(PARL3,5,6,"up")', 'parl_biblio')
+    vue('await goMap(NUTB,9,8,"left")', 'nutons_hameau', 2500)
+    vue('await goMap(NUTB,11,4,"up")', 'nutons_grotte', 2200)
+    vue('await goMap(NUTG,7,10,"up")', 'grotte_glace')
+    g.js('()=>{F().tchQ=4;S.bag.marotte=1;window.__auto=true;runScript(async()=>{await goMap(OUTRE,18,5,"up");await julesTalk()})}')
+    for k in range(8):
+        g.p.clock.run_for(1500); time.sleep(.2); snap(g, out + '/v36_spectacle_%d.png' % k)
+    g.p.clock.run_for(9000)
+    g.js('()=>{const f=F();f.parlQ=1;f.pqL=f.pqV=f.pqG=1;window.__auto=true;runScript(async()=>{await goMap(PARL2,7,3,"up");await parlVote()})}')
+    for k in range(6):
+        g.p.clock.run_for(1500); time.sleep(.2); snap(g, out + '/v36_vote_%d.png' % k)
+    g.p.clock.run_for(9000)
+    g.js('()=>{F().nutQ=2;S.bag.braisenut=1;window.__auto=true;runScript(async()=>{await goMap(NUTB,9,10,"left");await nutFin()})}')
+    for k in range(5):
+        g.p.clock.run_for(1500); time.sleep(.2); snap(g, out + '/v36_lanterne_%d.png' % k)
+
 if __name__ == '__main__':
     sc = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('TEMP', '.')
     os.makedirs(out, exist_ok=True)

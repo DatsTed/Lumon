@@ -29,8 +29,8 @@ function buildBastognac(){
    intro:"Route privée de la Fondation Ardenne ! Faites demi-tour, s'il vous plaît. …Non ? Alors je dois vous arrêter. C'est mon travail.",win:"…C'est mon travail. Pour l'instant.",reward:['nuitlumi',2]});
   m.hook=(x,z)=>{const f=F();if(!f.r7)return r7Entree;if(!f.piege&&z>=17&&z<=19&&x>=7&&x<=9)return piegeScene;return null}}
  // ---------- Bastognac
- {const W=30,H=26,m=BAST=makeMap('bast',W,H,2320,0,'town'),g=m.group,T=grid(W,H,'S');treesRim(T,W,H,(x,z)=>(z===0&&x>=14&&x<=16)||(x===W-1&&z>=3&&z<=5));
-  rect(T,14,0,16,7,'c');rect(T,8,7,22,17,'c');rect(T,4,14,8,16,'c');rect(T,22,3,28,5,'c');rect(T,22,6,24,8,'c');rect(T,18,17,20,20,'c');
+ {const W=30,H=26,m=BAST=makeMap('bast',W,H,2320,0,'town'),g=m.group,T=grid(W,H,'S');treesRim(T,W,H,(x,z)=>(z===0&&x>=14&&x<=16)||(x===W-1&&z>=3&&z<=5)||(x===0&&z>=14&&z<=16));
+  rect(T,14,0,16,7,'c');rect(T,8,7,22,17,'c');rect(T,0,14,8,16,'c');rect(T,22,3,28,5,'c');rect(T,22,6,24,8,'c');rect(T,18,17,20,20,'c');
   [[1,1],[28,1],[1,24],[28,24],[26,12],[27,18],[3,8],[2,20],[11,22],[24,22]].forEach(([x,z])=>T[z][x]='T');
   terrain(m,T);for(let k=0;k<10;k++)sapin(g,m.ox+2+k*3,m.oz-1.5,3+(k%2));
   // la grande Noix de la place, et le sapin de Noël

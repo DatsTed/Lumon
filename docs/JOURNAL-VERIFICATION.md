@@ -97,6 +97,28 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v3.6 (Légendes) — 15 décembre 2026
+
+Suite de la nuit de travail demandée par Ted : agrandir les villes, bâtiments et grottes explorables, quêtes cohérentes avec l'histoire et cinématiques.
+
+| # | Où | Bug ou demande | Statut |
+|---|----|-----|--------|
+| 1 | Liègenoir | Pas de quartier à visiter à l'est. | **fait** : Outremeuse (passerelle, marché de la Batte, statue de Tchantchès, théâtre avec salle et coulisses), quête « Tchantchès a disparu » et spectacle de marionnettes. Dans le smog tant que le Baron tient la ville. |
+| 2 | Namuroc | Le Parlement n'était qu'une façade. | **fait** : hall, hémicycle avec tableau des votes, bibliothèque. Quête « La loi de l'Éclat » (après le chapitre 6). |
+| 3 | Bastognac | Pas de grotte ni de lieu à l'ouest. | **fait** : Bois des Nutons (hameau, lanterne) et grotte gelée avec énigme de glissade (9 mouvements, aucune position sans retour, vérifié par un solveur). Quête « La lanterne des Nutons ». |
+| 4 | Côte du Nord | Pas de lieu à l'ouest de la digue. | **fait** : les Dunes et le phare sur trois niveaux. Quête « La lumière du phare » (il faut un Lumon Électrik ; des Eolys vivent dans les oyats). |
+| 5 | Grotte gelée (1er essai) | La glace était invisible : posée trop bas, puis cachée tant que la quête n'avait pas commencé. | **corrigé** (vu en vrai 3D). |
+| 6 | Grotte des Nutons (1er essai) | Les rochers cachaient l'entrée. | **corrigé** : rochers plus petits, ouverture sombre bien visible. |
+| 7 | Cinématiques (1er essai) | La tête du joueur masquait le castelet et la tribune ; la caméra du phare visait le ciel. | **corrigé** : plans plus hauts ou de côté, revus en vrai 3D. |
+| 8 | Outremeuse | Deux portes de maisons donnaient sur la rangée d'arbres du bord. | **corrigé** (test « aucune porte bouchée »). |
+
+**Vérifié** :
+- `tools/test_v36.py` 56/56 : accès à tous les nouveaux lieux, aucune porte bouchée, branchements des villes, la glissade jouée jusqu'à l'autel, les quatre quêtes de bout en bout (mauvaises réponses, absence de café ou de Lumon Électrik comprises), journal, aucune erreur JS.
+- Vrai 3D (`tools/vrai3d.py v36`, `v36b`, `v36c`, `v36d`) : Outremeuse, théâtre, coulisses, Parlement (hall, hémicycle, bibliothèque), hameau et grotte des Nutons, Dunes, phare (salle de veille, colimaçon, lanterne) ; cinématiques du spectacle, du vote, de la lanterne et du phare (faisceaux de nuit sous la pluie). Aucune erreur JS.
+- Batterie : test 7/7 (nouvelle partie et version empaquetée), histoire 20/20, ch4 21/21, ch5 25/25, ch6 35/35, fin 36/36, audit 3/3, combats 11/11, ranch 12/12, v34 32/32, v35 66/66, bavard 11/11 (aucun blocage).
+
+**Pas vérifié** : la glissade au doigt sur téléphone (joystick et glace), le rendu réel sur téléphone, l'équilibrage des combats de quête (Tchantchou, Grignard, Givrale : niveaux calés sur ton meilleur Lumon), le son. Ixellette, Bruxellia, Jourdanfritte et les routes n'ont pas reçu de nouveau quartier dans cette version.
+
 ## v3.5 (Cœur de ville) — 15 décembre 2026
 
 Demande de Ted (nuit de travail, 4 photos de Pokédex) : agrandir villes et routes, bâtiments explorables, quêtes cohérentes avec cinématiques, menus au design cohérent avec leur catégorie (Lumidex façon Pokédex), œufs, ranch et reproduction avec une interface claire, finaliser sans bug.

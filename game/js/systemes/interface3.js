@@ -33,6 +33,11 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'3.6',d:'15 décembre 2026',t:'Légendes',l:[
+  ['🎭','Liègenoir : Outremeuse',"À l'est, passe la passerelle : le marché de la Batte, la statue de Tchantchès et le théâtre de marionnettes. Quête : Tchantchès a disparu, et le grand spectacle du 15 août."],
+  ['🏛️',"Namuroc : le Parlement d'Ardenval","Le hall, l'hémicycle et la bibliothèque se visitent. Après la chute de Grognon, quête : réunir trois députés pour voter la loi contre la Poudre d'Éclat."],
+  ['🧊','Bastognac : le Bois des Nutons',"À l'ouest, le hameau des Nutons et leur grotte gelée : on glisse sur la glace jusqu'au rocher. Quête : rallumer la lanterne du hameau."],
+  ['🗼','Côte du Nord : les Dunes et le phare',"À l'ouest de la digue : les dunes, un pêcheur de crevettes à cheval et un phare sur trois niveaux. Quête : la foudre a grillé la dynamo, et une tempête arrive."]]},
  {v:'3.5',d:'15 décembre 2026',t:'Cœur de ville',l:[
   ['📕','Le Lumidex, un vrai appareil',"Coque rouge, lentille bleue, écran où le Lumon tourne en 3D, pages INFO, STATS, NOM et l'habitat. La croix fait défiler, glisse du doigt aussi."],
   ['🐄',"Tableau de l'élevage","Au Ranch, tout sur un écran : les deux enclos, l'entente en cœurs, la barre du prochain œuf, la couveuse et tes œufs. Confier se fait en tuiles."],
