@@ -91,7 +91,8 @@ function pin3dMake(S3,host,topCv){
         x.fillStyle='rgba(227,185,77,.22)'; for(let a=0;a<=360;a+=44) for(let b=0;b<=600;b+=44){ x.beginPath(); x.moveTo(a,b-5); x.lineTo(a+5,b); x.lineTo(a,b+5); x.lineTo(a-5,b); x.closePath(); x.fill(); }
         x.strokeStyle='rgba(227,185,77,.4)'; x.lineWidth=3; x.strokeRect(26,22,308,470); x.lineWidth=1; x.strokeRect(32,28,296,458); } }
     x.restore();
-    x.font='900 54px system-ui,sans-serif'; x.textAlign='center'; x.fillStyle=T.bg; x.globalAlpha=.12; x.fillText(T.ic+' '+T.n.split(' ')[0],180,440); x.fillText(T.n.split(' ').slice(1).join(' ')||'',180,494); x.globalAlpha=1;
+    if(typeof lumFieldArt==='function'){ x.save(); polyIn(x); x.clip(); try{ lumFieldArt(x,i,T,S3); }catch(e){ console.error(e); } x.restore(); } /* v5.0 : décors d'Ardenval (10_ardenval.js) */
+    x.font='900 54px system-ui,sans-serif'; x.textAlign='center'; x.fillStyle=T.bg; x.globalAlpha=typeof lumFieldArt==='function'?.06:.12; x.fillText(T.ic+' '+T.n.split(' ')[0],180,440); x.fillText(T.n.split(' ').slice(1).join(' ')||'',180,494); x.globalAlpha=1;
     /* flèches de sortie et couloirs du haut */
     x.fillStyle=TH.b; x.globalAlpha=.5; [[132,36],[180,26],[228,36]].forEach(p=>{ x.beginPath(); x.moveTo(p[0],p[1]-8); x.lineTo(p[0]+8,p[1]+4); x.lineTo(p[0]-8,p[1]+4); x.closePath(); x.fill(); }); x.globalAlpha=1;
     /* inserts lumineux autour des bumpers, du garage et du trou */

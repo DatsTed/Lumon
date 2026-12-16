@@ -33,6 +33,12 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'5.0',d:'16 décembre 2026',t:"Flipper d'Ardenval",l:[
+  ['🎰',"Neuf plateaux redessinés","Chaque table du flipper du Smile and Eat a son décor dans le style du jeu : le cornet de frites, la ville la nuit et son vinyle, la fontaine de Spa, les terrils et le chevalement, l'Atomium et le métro, les planètes, la route d'Ardenval, les anneaux néon, la tour à l'œuf d'or. Un Lumon mascotte sur chaque table."],
+  ['🎯',"Flèches et anneau","Des flèches lumineuses CAPTURE et ÉVOLUTION sur les couloirs de retour, un anneau du Lumidex autour du trou central et le bandeau d'Ardenval en bas du plateau."]]},
+ {v:'4.9',d:'16 décembre 2026',t:"Les Nuits du Perron",l:[
+  ['🌃',"Le Perron Noir rouvre","Après la chute du Baron, Jade et les filles reprennent le club où il les retenait : c'est devenu leur club techno underground. Réservé aux adultes : le videur demande l'âge à l'entrée."],
+  ['📜',"Les Nuits du Perron","Une série de quêtes avec Jade tout au long de l'aventure : chasser les derniers dealers, convaincre Lil Perron de mixer et faire les lumières de la soirée d'ouverture, porter le carnet noir du Baron à l'Inspecteur Lambert, puis une dernière fête avec toute la bande."]]},
  {v:'4.8',d:'16 décembre 2026',t:"Dans les nuages",l:[
   ['🐉',"Les dragons d'Ardenval","Un nouveau type, Dragon, et cinq lignées qui naissent d'un œuf : Braisillon (Feu), Givrillon (Glace), Ombrillon (Ténèbres), Étincillon (Électrik), Moussillon (Plante). Bébé, puis adolescent au niveau 22, puis adulte au niveau 40."],
   ['🥚',"Mira la dragonnière","Au Ranch, Mira garde un nid d'œufs de dragon. Il te faut le carnet d'élevage de Petit Arnaud. Un premier œuf au choix, puis un de plus à chaque nouvelle médaille, et tous les autres quand le Lumeçon t'a reconnu."],

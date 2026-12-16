@@ -97,6 +97,24 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v4.9 (Les Nuits du Perron) et v5.0 (Flipper d'Ardenval) — 16 décembre 2026
+
+Suite des demandes de Ted : modéliser le Perron Noir en club techno underground vivant, avec une série de quêtes autour d'un personnage tout au long de l'aventure ; refaire les plateaux du flipper dans la direction artistique du jeu, en s'inspirant des flippers à monstres de poche.
+
+| # | Demande | Statut |
+|---|-----|--------|
+| 1 | Le Perron Noir : grande boîte techno underground, danseuses, Kétosaures qui font la fête | **fait, en version adoucie** : salle 23 × 17, DJ, scène à barres, podiums, piste lumineuse, lasers, boule à facettes, bar, salon VIP, salon privé ; 4 danseuses en tenues de scène à paillettes, Kétosaures qui dansent (et deux complètement à l'ouest). **Pas de nudité ni d'acte sexuel** : le salon privé est un fondu au noir avec une phrase. Réservé aux adultes : le videur demande l'âge (`S.age18`), et un mineur ne voit ni le club ni la quête. |
+| 2 | Une série de quêtes avec un protagoniste, cohérente avec l'histoire | **fait** : Jade (une des femmes que le Baron retenait au chapitre 5) reprend le club avec les autres. 8 étapes, débloquées par les chapitres 5, 6, 7 et la fin : dealers, Lil Perron aux platines, soirée d'ouverture (mini-jeu de rythme), carnet noir du Baron remis à Lambert, nuit des héros avec Nour, Fifi, Amine et Younes. |
+| 3 | Flipper : fonds et dessins dans la DA du jeu, idées tirées des flippers à monstres de poche | **fait (première passe)** : un décor illustré par table (friterie, ville la nuit, fontaine de Spa, terrils, Atomium et métro, planètes, route, anneaux néon, tour du Légendaire), un Lumon mascotte, flèches CAPTURE / ÉVOLUTION, anneau du Lumidex, bandeau d'Ardenval. La mécanique (capture de Lumons, œufs, tour) existait déjà. |
+
+**Vérifié** :
+- `tools/test_v49.py` 31/31 : porte inchangée avant le chapitre 5, refus et journal vide pour un mineur, entrée après confirmation de l'âge, contenu du club, toutes les étapes de la quête, bar, salon privé, Lambert, la bande qui repart, icônes, aucune erreur JS.
+- `tools/test_flipper.py` 24/24 avec les nouveaux plateaux.
+- Vrai 3D : `tools/vrai3d.py v49` (entrée, bar, podiums, VIP, scène, soirée d'ouverture : Jade au centre, flèches du jeu de rythme) et `tools/vrai3d.py flip50` (les 9 plateaux, aucune erreur dans l'iframe). Défaut vu et corrigé : les mots CAPTURE / ÉVOLUTION étaient coupés au bord du plateau.
+- Batterie : test_noms 1/1, test_v49 31/31, test_v48 24/24, test_v47 20/20, test.py 7/7 + 7/7 (0 erreur console), test_flipper 24/24, test_bavard 11/11, test_ponts 6/6, test_histoire 20/20, test_fin 36/36.
+
+**Pas vérifié** : la lisibilité des décors du flipper sur un petit écran de téléphone ; le son du club ; le mini-jeu de rythme au doigt ; l'équilibrage des combats contre les dealers.
+
 ## v4.7 (Ça mord !) et v4.8 (Dans les nuages) — 16 décembre 2026
 
 Suite des demandes de Ted : la pêche (cannes, hameçons, Lumons d'eau par biome, arrivée progressive dans l'histoire, canne ultra rare avec des IV proches de 100 %) et les dragons (œuf, bébé, ado, adulte, plusieurs types, vol d'une ville à l'autre avec animation).

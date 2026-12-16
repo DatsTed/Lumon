@@ -73,6 +73,7 @@ ROLE = {
  'js/histoire/chapitre4.js': "Chapitre 4 : PC d'Alex (`alexPCScene`), Nour, énigme de l'éclusier, secret de Luciole, arène de Marieke, grue du port (`craneGame`), Snow au port, fin du chapitre.",
  'js/systemes/pc.js': "PC de stockage Wagner (`S.box`, `pcMenu`, `receiveMon`), colis de la Prof (`profColis`).",
  'js/systemes/pcboites.js': "v3.4 : écran du PC en boîtes (`pcBoxScreen`) : équipe, boîtes de 30 cases, fiche lisible, déplacer/échanger, filtre par type, tri.",
+ 'js/world/perron.js': "v4.9 : le Perron Noir, club pour adultes repris par Jade (contrôle d'âge à la porte, grande salle, bar, salon privé) et la série de quêtes « Les Nuits du Perron »",
  'js/systemes/peche.js': "v4.7 : la pêche (cannes, hameçons, biomes, touche, moulinet, rois des eaux, Canne de Lange Wapper), les quatre pêcheurs",
  'js/data/especes-eau.js': "v4.7 : les 20 Lumons d'eau de la pêche, par biome",
  'js/systemes/dragons.js': "v4.8 : Mira la dragonnière (Ranch), les œufs de dragon, le vol à dos de dragon depuis la Carte d'Ardenval",
@@ -179,6 +180,7 @@ def main():
       "- `tools/test_audit.py` (données, dresseurs, arrivées de cartes) et `tools/test_bavard.py` (parle à tous les PNJ à 3 moments de l'histoire) : à lancer avant chaque version. `tools/vrai3d.py tour` : toutes les villes en vrai 3D. Journal des bugs trouvés : `docs/JOURNAL-VERIFICATION.md`.",
       "- Audits v3.3 : `tools/audit_anim.py` (chaque technique, méga-attaque et cinématique en vrai Three.js : caméra, modèles, objets oubliés), `tools/audit_camera.py` (caméra des cinématiques dans chaque lieu : mur, joueur caché), `tools/audit_menus.py` (chaque menu et écran à 360×640 et 412×915 : défilement, débordement, texte coupé). `tools/test_v331.py` : évolution après un combat, question visible (pas sous l'écran noir).",
       "- `tools/test_v34.py` : PC en boîtes, Jourdanfritte, portes, Bruxellia agrandie et Allée des Champions, fusions, coup parfait. `tools/vrai3d.py v34` : captures en vrai 3D.",
+      "- `tools/test_v49.py` : contrôle d'âge du Perron Noir (refus, rien dans le journal pour un mineur), le club, toute la série de quêtes de Jade, bar, salon privé, aucune erreur JS. `tools/vrai3d.py v49` ; `tools/vrai3d.py flip50` : les 9 plateaux du flipper.\n"
       "- `tools/test_v47.py` : cannes données par l'histoire, biomes, partie de pêche jouée par un bot, ferrer trop tôt, tirages par canne, canne légendaire (IV). `tools/vrai3d.py v47`.\n"
       "- `tools/test_v48.py` : type Dragon, œufs de Mira (carnet, médailles, Lumeçon, trois œufs max), éclosion, vol à dos de dragon (tout est rangé après). `tools/vrai3d.py v48`.\n"
       "- `tools/test_v46.py` : fiche d'un objet depuis le Sac, Carnet d'élevage sans défilement, concours du théâtre de bout en bout (bot de danse), soirée libre, mini-jeu sans toucher = note D. `tools/vrai3d.py v46`.\n"

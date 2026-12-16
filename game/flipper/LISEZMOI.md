@@ -46,5 +46,6 @@ C'est le flipper de *High & Rouillé* (9 tables, ponts, rampes, radar, chasses, 
 | `js/01_arcade.js` … `js/07_xp.js` | Code du flipper de High & Rouillé. Les modifications Lumons sont marquées par `lumPick`, `lumFaceTex`, `lumImg`, `lumiBallTex`, `lumEgg3d`, `lumHud`, `lumEur` et par les nouveaux textes |
 | `js/08_lumons.js` | Habillage Lumons : médailles, bille Lumisphère, œuf de la tour |
 | `js/09_hooks.js` | Paiement en Lumisphères, captures, paliers, tickets, fermeture |
+| `js/10_ardenval.js` | v5.0 : décors illustrés des 9 plateaux (style Ardenval), Lumon mascotte, flèches CAPTURE / ÉVOLUTION, anneau du Lumidex ; appelé par `paintField()` |
 
 Tests : `python tools/test_flipper.py` (logique, sans 3D) et `python tools/vrai3d.py flipper <dossier>` (captures en vrai rendu 3D).

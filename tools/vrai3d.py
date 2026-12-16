@@ -125,6 +125,15 @@ def ranch(g, out):
         g.js('()=>{runScript(async()=>{await goMap(%s,%d,%d,"%s")})}' % (carte, x, z, d)); g.p.clock.run_for(1800); g.js('()=>updateEnv()'); snap(g, out + '/ranch_%s.png' % nom, 900)
     g.js('()=>{S.clock=22*60;runScript(async()=>{await goMap(RANCH,14,11,"down")})}'); g.p.clock.run_for(1500); g.js('()=>updateEnv()'); snap(g, out + '/ranch_nuit.png', 800)
 
+def v49(g, out):
+    """v4.9 : le Perron Noir (club pour adultes) : vue d'ensemble, bar, podiums, salon VIP, soirée d'ouverture."""
+    g.js('()=>{Object.assign(F(),{ch5done:1,pnQ:4,pnVu:1,pnHook:1});S.age18=true;S.clock=23*60;gotoMap(PERRON,11,15,"up");camMode="follow"}')
+    g.p.clock.run_for(2500); snap(g, out + '/v49_entree.png', 600)
+    for nom, (x, z, d) in [('bar', (6, 7, 'left')), ('podiums', (16, 8, 'right')), ('vip', (6, 11, 'down')), ('scene', (11, 7, 'up'))]:
+        g.js('(p)=>{gotoMap(PERRON,p[0],p[1],p[2]);camMode="follow"}', [x, z, d]); g.p.clock.run_for(1800); snap(g, out + '/v49_%s.png' % nom, 400)
+    g.js('()=>{window.__danseBot=true;window.__auto=true;window.__choix=[0];runScript(pnJade)}')
+    for k in range(3): g.p.clock.run_for(3500); snap(g, out + '/v49_show_%d.png' % k)
+
 def flip50(g, out):
     """v5.0 : les 9 plateaux du flipper aux couleurs d'Ardenval (décors, flèches CAPTURE / ÉVOLUTION, anneau du Lumidex, bandeau)."""
     g.js('()=>{Object.assign(F(),{brux:1,ch3:1,jalal:1});S.clock=13*60;S.bag.lumisphere=9;runScript(async()=>{await goMap(SMILE,8,3,"up");await flipBorne()})}')
