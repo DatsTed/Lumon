@@ -107,7 +107,14 @@ async function jeanneTalk(){const f=F(),J='Jeanne, chasseuse de trésors';
  const left=CAPS.filter(c=>!hidFound(c[0])).map(c=>c[4]);
  await say(J,`${n}/5 capsules. Il en reste à : ${left.join(' ; ')}. Le Cherche-objet bipe quand tu t'approches !`)}
 // ---- panneaux-énigmes de la Taupe : la solution est calculée à partir du panneau
-function taupeSign(id,m,ax,az,give){try{if(!m)return;const p=hidSpot(m,ax,az);if(!p)return;const[sx,sz]=p;
+// v4.5 : un panneau (solide) ne doit jamais couper un passage : pas au bord de l'eau (ponts), pas dans un couloir
+function hidPassage(m,x,z){const D=[[1,0],[-1,0],[0,1],[0,-1]];
+ if(m.T)for(let dz=-2;dz<=2;dz++)for(let dx=-2;dx<=2;dx++){const t=(m.T[z+dz]||[])[x+dx];if(t==='~'||t==='=')return true}   /* jamais à moins de 2 cases de l'eau : ni sur un pont, ni sur la berge */
+ const nb=D.map(([dx,dz])=>[x+dx,z+dz]).filter(([a,b])=>walkable(m,a,b));if(nb.length<2)return false;
+ const seen=new Set([nb[0].join()]),q=[nb[0]];while(q.length){const[a,b]=q.shift();for(const[dx,dz]of D){const c=a+dx,d=b+dz,k=c+','+d;if(seen.has(k)||(c===x&&d===z)||Math.abs(c-x)>8||Math.abs(d-z)>8||!walkable(m,c,d))continue;seen.add(k);q.push([c,d])}}
+ return !nb.every(n=>seen.has(n.join()))}
+function hidSpotLibre(m,ax,az,avoid=[]){const av=avoid.slice();for(let i=0;i<40;i++){const p=hidSpot(m,ax,az,av);if(!p)return null;if(!hidPassage(m,p[0],p[1]))return p;av.push(p)}return null}
+function taupeSign(id,m,ax,az,give){try{if(!m)return;const p=hidSpotLibre(m,ax,az);if(!p)return;const[sx,sz]=p;
   const tries=[[3,2],[2,3],[-3,2],[3,-2],[-2,3],[4,1],[-4,1],[1,4],[2,-3],[-3,-2]];let hit=null;
   for(const[dx,dz]of tries){const x=sx+dx,z=sz+dz;const q=hidSpot(m,x,z,[[sx,sz]]);if(q&&q[0]===x&&q[1]===z){hit=[dx,dz];break}}if(!hit)return;
   signPost(m.group,m,sx,sz);const h={id,m,x:sx+hit[0],z:sz+hit[1],give,free:1,msg:null};HID.push(h);

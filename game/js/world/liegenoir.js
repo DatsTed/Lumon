@@ -24,8 +24,9 @@ function buildLiegenoir(){
    for(let x=26;x<=28;x++)for(let z=2;z<=7;z++)setSolid(m,x,z)}
   m.signs['26,8']=m.signs['27,8']=m.signs['28,8']=buerenEscalier;sg(m,25,9,"Montagne de Bueren — 374 marches. « Courage, le panorama vaut le coup ! » (En dessous, au marqueur : « Lil Perron tourne son clip là-haut, NE PAS DÉRANGER ».)",false);
   // rue des Vitrines (est) : façades aux néons rouges
-  for(const[z,col]of[[17,'#7a2a3a'],[21,'#5a2a4a']]){house(g,m,28,z,3,3,col,'#2b1a22',28);for(const k of[0,1]){const w=box(g,.7,.9,.06,m.ox+28.8+k*.95-.45,1,m.oz+z+1+1.43,'#ff2a4a',{emi:'#ff1a3a',ol:false,cast:false});glowAt(g,m.ox+28.8+k*.95-.45,1,m.oz+z+3,'#ff2a4a',1.2)}}
-  m.doors['28,19']=m.doors['28,23']=async()=>say('',"Derrière la vitrine aux néons rouges, un rideau se ferme. Une affichette : « Propriété du Baron. »");
+  // v4.5 : porte au centre, néons sur les fenêtres, et les deux maisons côte à côte (avant, l'une cachait l'autre)
+  for(const[x,z,col]of[[28,17,'#7a2a3a'],[24,21,'#5a2a4a']]){house(g,m,x,z,3,3,col,'#2b1a22',x+1);for(const k of[0,2]){box(g,.44,.44,.07,m.ox+x+k,1.1,m.oz+z+2.47,'#ff2a4a',{emi:'#ff1a3a',ol:false,cast:false});glowAt(g,m.ox+x+k,1.1,m.oz+z+3,'#ff2a4a',1.2)}}
+  m.doors['29,19']=m.doors['25,23']=async()=>say('',"Derrière la vitrine aux néons rouges, un rideau se ferme. Une affichette : « Propriété du Baron. »");
   sg(m,24,16,"Rue des Vitrines. Les néons ne s'éteignent jamais. Les sourires, si.",false);
   // Maison des Lumons, arène, friterie
   bigBuilding(g,m,3,21,5,3,'#fdf6f0','#8a2a2a',5,'MAISON DES LUMONS','#d8232a','#ffffff');m.doors['5,23']=()=>goMap(CENTREL,4,5,'up');

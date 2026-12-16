@@ -3,7 +3,8 @@
 let ANV=null,CENTREA=null,GYMA=null;
 function buildAnversaille(){
  {const W=30,H=26,m=ANV=makeMap('anv',W,H,1340,0,'town'),g=m.group,T=grid(W,H);treesRim(T,W,H,(x,z)=>(z===H-1&&x>=13&&x<=15)||(x===0&&z===14));
-  rect(T,1,0,28,3,'~');rect(T,1,4,28,6,'c');rect(T,13,7,15,25,'#');rect(T,8,13,22,17,'c');rect(T,0,14,8,14,'c');rect(T,22,14,24,14,'c');
+  rect(T,1,0,28,3,'~');rect(T,1,4,28,6,'c');rect(T,13,7,15,25,'#');for(let x=1;x<=28;x++)if(x<12||x>15)T[7][x]='F';   /* v4.5 : garde-corps du quai, la barrière du milieu ne se contourne plus */
+  rect(T,8,13,22,17,'c');rect(T,0,14,8,14,'c');rect(T,22,14,24,14,'c');
   [[2,8],[27,8],[2,22],[27,22],[9,21],[19,21]].forEach(([x,z])=>T[z][x]='T');terrain(m,T);
   bigBuilding(g,m,3,9,5,4,'#fdf6f0','#d8232a',5,'MAISON DES LUMONS','#d8232a','#ffffff');m.doors['5,12']=()=>goMap(CENTREA,4,5,'up');
   bigBuilding(g,m,21,9,6,4,'#1a3a5a','#3ef0ff',24,"ARÈNE D'ANVERSAILLE",'#3ef0ff','#0a1a2a');m.doors['24,12']=()=>goMap(GYMA,5,13,'up');

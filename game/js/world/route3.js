@@ -1,6 +1,6 @@
 function buildRoute3(){
  /* ---- Route 3 + garage ---- */
- {const W=32,H=18,m=ROUTE3=makeMap('route3',W,H,830,0,'route'),g=m.group,T=grid(W,H);treesRim(T,W,H,(x,z)=>(x===0||x===W-1)&&z>=8&&z<=10);
+ {const W=32,H=18,m=ROUTE3=makeMap('route3',W,H,830,0,'route'),g=m.group,T=grid(W,H);treesRim(T,W,H,(x,z)=>((x===0||x===W-1)&&z>=8&&z<=10)||(z===H-1&&x>=20&&x<=22));rect(T,20,14,22,16,'#');
   rect(T,20,1,29,6,'g');rect(T,2,12,7,16,'g');rect(T,21,15,29,16,'g');pathLine(T,[[0,9],[8,9],[8,4],[18,4],[18,13],[26,13],[26,9],[31,9]],3);rect(T,9,6,17,12,'c');
   [[3,3],[5,6],[14,15],[30,3],[30,15],[12,2]].forEach(([x,z])=>T[z][x]='T');terrain(m,T);
   {const x0=10,z0=6,w=6,d=2,cx=m.ox+x0+(w-1)/2,cz=m.oz+z0+(d-1)/2,fz=cz+d*.48;add(g,new THREE.BoxGeometry(w*.96,1.9,d*.95),'#e8e8ee',cx,1.05,cz,{ol:.04});box(g,w,.16,d+.2,cx,2.06,cz,'#1c1c22',{ol:.03});

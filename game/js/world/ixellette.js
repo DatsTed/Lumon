@@ -38,7 +38,7 @@ function buildIxellette(){
 }
 function placePNJIxellette(){
  /* ---- Ixellette NPCs ---- */
- NPC.mom=npc(TOWN,'mom',4,21,'down',talkMom);NPC.doudoune=npc(TOWN,'doudoune',2,21,'down',talkDoudoune);
+ NPC.mom=npc(TOWN,'mom',4,21,'down',talkMom);NPC.doudoune=npc(TOWN,'doudoune',6,21,'down',talkDoudoune)   /* v4.5 : à côté de Françoise, de l'autre côté de la porte (avant : enfermée derrière, il fallait faire le tour) */;
  [['cat','#e8a050',6,23],['cat','#2a2a30',2,23],['cat','#d8d8dc',7,21],['jack','#f4f0e8',3,22]].forEach(([k,c,x,z],i)=>{const pc=new Char(petModel(k,c),TOWN,x,z,'down',k==='jack'?.55:.45);pc.snap();pc.talk=k==='jack'?talkJack:talkCat;pc.wander=1;pc.home=[x,z];pc.wt=1+i;pc.wr=2;TOWN.npcs.push(pc)});
  NPC.nils=npc(TOWN,'nils',15,15,'down',talkNilsTown);
  NPC.fisher=npc(TOWN,'fisher',27,12,'left',async()=>{await say('Pêcheur Jef',"La Meuse traverse tout Ardenval, fieu. Les Moulinet la remontent jusqu'aux Ardennes, à ce qu'on dit.");await say('Pêcheur Jef',"Moi, ça fait septante ans que je pêche ici. J'en ai jamais vu un mordre. Mais je perds pas espoir, hein !")});

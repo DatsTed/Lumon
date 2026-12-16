@@ -97,6 +97,47 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v4.5 (Ponts droits) — 16 décembre 2026
+
+Retours de Ted sur téléphone (9 captures). Publiée en même temps que la 4.4. Cette version traite les corrections ; les grandes demandes (théâtre, pêche, dragons, Perron Noir, flipper, autoroute) suivent dans les versions d'après.
+
+| # | Où | Bug ou demande | Statut |
+|---|----|-----|--------|
+| 1 | Route 4, pont-levis | « Je ne peux pas traverser en revenant. » Un panneau du jeu de la Taupe (solide) était posé au milieu du pont ; les garde-corps étaient en travers. | **corrigé** : les panneaux restent à 2 cases de l'eau et jamais dans un couloir (`hidPassage`) ; garde-corps le long du pont. |
+| 2 | Toutes les cartes | Vérifier que tous les ponts se traversent dans les deux sens. | **vérifié** par `tools/test_ponts.py` : chaque case de pont est praticable, chaque pont relie ses deux rives, toutes les sorties d'une carte sont reliées en fin de partie. |
+| 3 | Jourdanfritte | On passait entre l'arbre et la barrière. | **corrigé** : la barrière s'ouvrait dès que le joueur était dans la colonne x=24, même plus au sud ; maintenant seulement dans l'ouverture (pour revenir de la Route 5). Le test simule la marche case par case et le détecte. |
+| 4 | Anvers | (trouvé par le test) la barrière rouge du quai se contournait par les côtés. | **corrigé** : garde-corps sur tout le quai. |
+| 5 | Liègenoir | Portes mal placées, maisons cachées l'une derrière l'autre. | **corrigé** : rue des Vitrines, maisons côte à côte, porte au milieu. Le test cherche dans toutes les villes un bâtiment juste devant une porte : Charleroc (un terril haut de 4) corrigé. |
+| 6 | Ranch | Lisses des clôtures à l'horizontale sur les côtés. | **corrigé** : la lisse suit la clôture (verticale sur les côtés), deux lisses. |
+| 7 | Journal | Le texte n'était pas sur les lignes. | **corrigé** : grille de 24 px (titres 48 px, cadres de 24 px). |
+| 8 | Ixellette | Doudoune derrière la maison. | **corrigé** : à côté de Françoise, abordable par le sud. |
+| 9 | Son | Le son continue en arrière-plan. | **corrigé** : contexte audio suspendu (`visibilitychange`, `pagehide`), repris au retour. |
+| 10 | Mode test | Passer les combats. | **fait** : bouton « ⏩ Passer (test) » (le combat compte comme gagné). |
+
+**Vérifié** :
+- `tools/test_v45.py` 10/10 ; `tools/test_ponts.py` 6/6 (il retrouve bien les anciennes fuites de Jourdanfritte et d'Anvers sur l'ancien code).
+- Vrai 3D (`tools/vrai3d.py v45`) : rue des Vitrines, quai d'Anvers, pont-levis, barrière de Jourdanfritte, Doudoune. Captures du journal avant/après.
+- Batterie : `test_noms` 1/1, `test_v45` 10/10, `test_ponts` 6/6, `test_v26` 31/31 (trésors et jeu de la Taupe, après le déplacement des panneaux), `test_v44` 22/22, `test.py` sans erreur, `test_bavard` 11/11, `test_histoire` 20/20, `test_fin` 36/36.
+
+**Pas vérifié** : le son coupé sur un vrai téléphone (Android coupe déjà la WebView en arrière-plan selon les versions ; le test simule le passage en arrière-plan) ; le toucher.
+
+
+Suite de la nuit de travail : la Route 3 s'agrandit (Waterloo), avec un deuxième bâtiment explorable (le Panorama) et une mécanique nouvelle (une montée chronométrée).
+
+| # | Où | Bug ou demande | Statut |
+|---|----|-----|--------|
+| 1 | Route 3 | Rien au sud. | **fait** : Waterloo (Butte du Lion, Panorama, camp), les 226 marches, le sommet, la quête « Le bicorne de l'Empereur ». |
+| 2 | Camp (vrai 3D) | Le camp était collé à la rangée d'arbres du bord sud : la caméra (7,6 cases derrière le joueur) les avait entre elle et les grognards. | **corrigé** : plaine agrandie de 4 rangées vers le sud (champ de blé). |
+| 3 | Sommet et escalier (vrai 3D) | Le moteur pose un grand sol d'herbe et des arbres autour de chaque carte extérieure : le sommet ressemblait à une terrasse dans un pré. | **corrigé** : terrain généré sans ce sol ni ces arbres ; le sommet flotte dans le ciel, l'escalier domine le vide. |
+| 4 | Cinématique (vrai 3D) | Au premier plan, la tête du joueur cachait Gérard. | **corrigé** : caméra décalée sur le côté, vérifié en image. |
+
+**Vérifié** :
+- `tools/test_v44.py` 22/22 : accès à tous les lieux (plaine, Panorama, marches, sommet), aucune porte bouchée, branchements, Gérard, montée trop lente (40 s : on redescend, la quête continue), montée réussie puis combat au sommet, le petit lion caché du Panorama, la reconstitution, Gérard avec son bicorne, succès, fumée rangée, journal, aucune erreur JS.
+- Vrai 3D (`tools/vrai3d.py v44`, `v44b`) : sortie sud de la Route 3, la plaine et la Butte, la rotonde, le camp, la toile circulaire, l'escalier, le sommet et le Waterlion au bicorne, la reconstitution. Aucune erreur JS.
+- Batterie : `test_noms` 1/1 (aucun nom en double), `test_v44` 22/22, `test.py` sans erreur, `test_bavard` 11/11, `test_histoire` 20/20 (19/20 une fois pendant que des fichiers changeaient, 20/20 relancé seul), `test_v43` 24/24, `test_fin` 36/36.
+
+**Pas vérifié** : le toucher sur téléphone, surtout la montée en 30 secondes au joystick (la limite est généreuse : une trentaine de cases) ; la fumée du canon (trop rapide pour la capture, vérifiée par le test : rangée à la fin) ; le son.
+
 ## v4.3 (C'est jeudi) — 15 décembre 2026
 
 Suite de la nuit de travail : un « immeuble explorable », comme demandé. L'Atomilum de Bruxellia n'était qu'un décor (« On peut monter dedans… le jeudi. On n'est jamais jeudi »).

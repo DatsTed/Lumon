@@ -9,7 +9,7 @@ function buildRoute4(){
   [[4,26],[18,25],[9,19],[13,3],[4,3],[18,38],[3,39]].forEach(([x,z])=>{if(T[z]&&T[z][x]==='.')T[z][x]='T'});[[3,18],[19,18],[9,34],[14,5]].forEach(([x,z])=>{if(T[z][x]==='.')T[z][x]='f'});
   terrain(m,T);
   // pont-levis de l'éclusier sur le canal (x 15..17, z 22..23) : relevé tant que l'énigme n'est pas résolue
-  const br=new THREE.Group();br.position.set(m.ox+16,0,m.oz+22.5);g.add(br);box(br,3.2,.18,2.3,0,.12,0,'#8a5a32',{ol:.03});for(const s of[-1,1])box(br,3.2,.35,.12,0,.35,s*1.1,'#6b4426',{ol:.02});
+  const br=new THREE.Group();br.position.set(m.ox+16,0,m.oz+22.5);g.add(br);box(br,3.2,.18,2.3,0,.12,0,'#8a5a32',{ol:.03});for(const s of[-1,1])box(br,.12,.35,2.3,s*1.55,.35,0,'#6b4426',{ol:.02});   // v4.5 : garde-corps sur les côtés, dans le sens de la marche
   const bar=new THREE.Group();bar.position.set(m.ox+16,0,m.oz+24.2);g.add(bar);box(bar,3.2,.14,.14,0,.75,0,'#d8232a',{ol:.02});for(const s of[-1.5,1.5])add(bar,new THREE.CylinderGeometry(.06,.06,.85,6),'#2b2b2b',s,.42,0,{ol:false});
   m.bridge={br,bar};m.anim.push(()=>{const up=!F().pont4;bar.visible=up;br.rotation.x=up?-.35:0;br.position.y=up?.35:0});
   m.block=()=>{const up=!F().pont4;for(let x=15;x<=17;x++)setSolid(m,x,24,up?1:0)};setTimeout(()=>m.block(),0);

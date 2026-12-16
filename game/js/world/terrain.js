@@ -32,7 +32,7 @@ function terrain(m,T){const H=T.length,W=T[0].length,g=m.group,ox=m.ox,oz=m.oz;m
   if('T~LrF'.includes(t))setSolid(m,x,z);
   if(t==='L'){add(g,new THREE.BoxGeometry(1.02,.26,.3),'#6a9a40',ox+x,.2,oz+z+.36,{ol:.02});add(g,new THREE.BoxGeometry(1.02,.06,.12),'#9a7a50',ox+x,.06,oz+z+.5,{cast:false})}
   if(t==='r'){const s=.32+((x*5+z*3)%3)*.06;const dx=m.room?(x<=1?.22:x>=W-2?-.22:0):0;tp(g,DOD,(x+z)%2?'#8a8580':'#7a7570',ox+x+dx,.1+s*.7,oz+z,s*(m.room&&dx?1.05:1.25),s,s*1.15,{r:[x,z,0],th:.03})}
-  if(t==='F'){box(g,.1,.55,.1,ox+x,.37,oz+z,'#f0f0f0',{ol:.015});box(g,1,.07,.05,ox+x,.5,oz+z,'#f0f0f0')}}
+  if(t==='F'){box(g,.1,.55,.1,ox+x,.37,oz+z,'#f0f0f0',{ol:.015});/* v4.5 : la lisse suit la clôture (verticale sur les côtés des enclos) */const F=(a,b)=>(T[b]||[])[a]==='F',H=F(x-1,z)||F(x+1,z),V=F(x,z-1)||F(x,z+1);if(H||!V){box(g,1,.07,.05,ox+x,.5,oz+z,'#f0f0f0');box(g,1,.07,.05,ox+x,.28,oz+z,'#f0f0f0')}if(V){box(g,.05,.07,1,ox+x,.5,oz+z,'#f0f0f0');box(g,.05,.07,1,ox+x,.28,oz+z,'#f0f0f0')}}}
  for(const key in groups){const L=groups[key],mt=new THREE.MeshToonMaterial({gradientMap:GRAD});if(key!=='none')mt.map=groundTex(key);const im=new THREE.InstancedMesh(TILEG,mt,L.length);im.receiveShadow=true;
   L.forEach(([x,y,z,c],k)=>{dm.position.set(x,y,z);dm.rotation.y=key==='grass'?((x*7+z*3)%4)*PI/2:0;dm.updateMatrix();im.setMatrixAt(k,dm.matrix);im.setColorAt(k,c)});dm.rotation.y=0;im.instanceColor.needsUpdate=true;g.add(im)}
  if(!m.room){const gt=groundTex('grass').clone();gt.needsUpdate=true;gt.repeat.set(W+40,H+40);const pl=new THREE.Mesh(new THREE.PlaneGeometry(W+40,H+40),new THREE.MeshToonMaterial({color:'#4f9a3c',map:gt,gradientMap:GRAD}));pl.rotation.x=-PI/2;pl.position.set(ox+(W-1)/2,-.11,oz+(H-1)/2);pl.receiveShadow=true;g.add(pl);

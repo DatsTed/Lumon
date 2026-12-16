@@ -64,6 +64,7 @@ function human(o){const g=new THREE.Group(),P={arms:[],legs:[]};const inner=new 
  if(o.hat==='beanie'){tp(head,HEMI,o.hatC,0,.06,-.01,.33,.33,.33,{r:[-.12,0,0]});tp(head,CYL,shade(o.hatC,-.08),0,.08,-.01,.335,.07,.335,{r:[-.12,0,0]})}
  if(o.piercing){tp(head,TOR,'#c9ccd4',.3,-.04,.02,.03,.03,.03,{ol:false,r:[0,PI/2,0]});tp(head,TOR,'#c9ccd4',-.3,-.04,.02,.03,.03,.03,{ol:false,r:[0,PI/2,0]});tp(head,SPH,'#c9ccd4',.03,-.09,.28,.012,.012,.012,{ol:false})}
  if(o.hat==='beret')tp(head,SPH,o.hatC,-.04,.22,0,.31,.09,.31,{r:[0,0,.15]});
+ if(o.hat==='bicorne'){tp(head,CYL,o.hatC,0,.2,0,.3,.07,.3);tp(head,SPH,o.hatC,0,.3,0,.5,.19,.13);tp(head,SPH,'#c8232a',0,.3,.12,.06,.06,.02,{ol:false});tp(head,SPH,'#f4f4f4',0,.3,.13,.035,.035,.02,{ol:false})}   // v4.4 : le bicorne de l'Empereur (Waterloo)
  if(o.hat==='bandana'){tp(head,HEMI,o.hatC,0,.06,-.01,.325,.22,.325,{r:[-.2,0,0]});tp(head,SPH,o.hatC,0,.0,-.3,.07,.07,.07);tp(head,SPH,o.hatC,.04,-.1,-.32,.04,.1,.03,{r:[0,0,.3]})}
  if(o.patch){tp(head,SPH,'#111',.1,-.01,.275,.07,.07,.02,{ol:false});tp(head,TOR,'#111',0,.02,0,.3,.3,.3,{r:[.25,0,.25],ol:false})}
  if(o.hat==='fisher'){tp(head,CYL,o.hatC,0,.14,0,.43,.025,.43);tp(head,HEMI,o.hatC,0,.14,0,.29,.2,.29)}

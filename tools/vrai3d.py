@@ -762,6 +762,32 @@ def v43(g, out):
     for k in range(30):
         g.p.clock.run_for(400); time.sleep(.15); snap(g, out + '/v43_fin_%02d.png' % k)
 
+def v44(g, out):
+    """v4.4 : Waterloo (Butte du Lion, Panorama, camp), la montée des 226 marches, le sommet, la reconstitution."""
+    import time
+    def vue(code, nom, ms=1800):
+        g.js('()=>{window.__auto=false;runScript(async()=>{%s})}' % code); g.p.clock.run_for(ms); time.sleep(.3); snap(g, out + '/v44_' + nom + '.png')
+    g.js('()=>{S.clock=15*60;dayWeather=()=>"clair";updateEnv();window.__auto=false}')
+    vue('await goMap(ROUTE3,21,14,"down")', 'route3', 2500)
+    vue('await goMap(WATERLOO,15,4,"down")', 'plaine', 2500)
+    vue('await goMap(WATERLOO,12,16,"up")', 'butte', 2200)
+    vue('await goMap(WATERLOO,21,15,"up")', 'panorama', 2200)
+    vue('await goMap(WATERLOO,15,17,"down")', 'camp', 2200)
+    vue('await goMap(WLPANO,6,9,"up")', 'toile', 2200)
+    vue('F().wlQ=1;F().wlSom=0;await goMap(WLMARCHES,3,30,"up");WLMARCHES.t0=performance.now()-6000', 'marches', 2500)
+    vue('F().wlQ=1;F().wlSom=1;await goMap(WLSOMMET,4,6,"up")', 'sommet', 2500)
+    vue('await goMap(WLSOMMET,6,5,"up")', 'voleur', 2000)
+    g.js('()=>{F().wlQ=2;window.__auto=false;runScript(async()=>{await goMap(WATERLOO,15,18,"down");await wlFin()})}')
+    for k in range(30):
+        g.p.clock.run_for(400); time.sleep(.15); snap(g, out + '/v44_fin_%02d.png' % k)
+
+def v44b(g, out):
+    """v4.4 : la reconstitution finale seule."""
+    import time
+    g.js('()=>{S.clock=15*60;dayWeather=()=>"clair";updateEnv();F().wlQ=2;window.__auto=false;runScript(async()=>{await goMap(WATERLOO,15,18,"down");await wlFin()})}')
+    for k in range(30):
+        g.p.clock.run_for(300); time.sleep(.15); snap(g, out + '/v44b_%02d.png' % k)
+
 def v43b(g, out):
     """v4.3 : la maquette allumée et le rallumage des sphères, en plein jour."""
     import time
@@ -933,6 +959,20 @@ def v36(g, out):
     g.js('()=>{F().nutQ=2;S.bag.braisenut=1;window.__auto=true;runScript(async()=>{await goMap(NUTB,9,10,"left");await nutFin()})}')
     for k in range(5):
         g.p.clock.run_for(1500); time.sleep(.2); snap(g, out + '/v36_lanterne_%d.png' % k)
+
+def v45b(g, out):
+    """v4.5 : façades signalées par test_ponts (Charleroc, Gand), vues sans cinématique."""
+    g.js('()=>{Object.assign(F(),{gate1:1,charl:1,badge1:1,brux:1,ch3:1,north:1});S.clock=12*60;refreshNPCs()}')
+    for nom, carte, x, z in (('charl', 'CHARL', 5, 20), ('charl2', 'CHARL', 7, 23), ('gand', 'GAND', 10, 19)):
+        g.js('()=>{gotoMap(%s,%d,%d,"up");camMode="follow"}' % (carte, x, z)); g.p.clock.run_for(2500); g.js('()=>updateEnv()'); snap(g, out + '/v45b_%s.png' % nom, 600)
+
+def v45(g, out):
+    """v4.5 : rue des Vitrines, façades de Charleroc et Gand, clôtures du ranch, quai d'Anvers, pont-levis, barrière de Jourdanfritte, Doudoune."""
+    g.js('()=>{Object.assign(F(),{brux:1,ch3:1,ch4done:0,r5:1,lie:1,samira:1,ranch:1,pont4:1});S.clock=12*60;refreshNPCs()}')
+    g.p.clock.run_for(6000); g.p.mouse.click(200, 400); g.p.clock.run_for(1500); g.p.mouse.click(200, 400); g.p.clock.run_for(1500)
+    for nom, carte, x, z, d in (('vitrines', 'LIE', 26, 20, 'up'), ('charl', 'CHARL', 5, 21, 'up'), ('gand', 'GAND', 10, 20, 'up'), ('ranch', 'RANCH', 6, 11, 'up'),
+                                ('anvers', 'ANV', 14, 9, 'up'), ('pont4', 'ROUTE4', 16, 25, 'up'), ('jf', 'JF', 23, 17, 'up'), ('doudoune', 'TOWN', 5, 22, 'up')):
+        g.js('()=>{runScript(async()=>{await goMap(%s,%d,%d,"%s")})}' % (carte, x, z, d)); g.p.clock.run_for(1500); g.p.clock.run_for(3000); g.p.mouse.click(200, 300); g.p.clock.run_for(1200); g.js('()=>updateEnv()'); snap(g, out + '/v45_%s.png' % nom, 600)
 
 if __name__ == '__main__':
     sc = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('TEMP', '.')

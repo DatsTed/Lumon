@@ -38,6 +38,7 @@ function chibi(o){const st='#2a1f2e',sk=o.skin;let s='<svg xmlns="http://www.w3.
  if(o.glasses)s+=`<circle cx="25" cy="32" r="5.2" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="39" cy="32" r="5.2" fill="none" stroke="#333" stroke-width="1.2"/>`;
  if(o.hat==='cap')s+=`<path d="M12 24 Q13 7 32 7 Q51 7 52 24 Q32 19 12 24Z" fill="${o.hatC}" stroke="${st}"/><path d="M18 23 Q32 18 46 23 Q46 28 32 27 Q18 28 18 23Z" fill="#8a1a1a" stroke="${st}"/>`;
  if(o.hat==='beret')s+=`<ellipse cx="30" cy="12" rx="17" ry="7" fill="${o.hatC}" stroke="${st}"/>`;
+ if(o.hat==='bicorne')s+=`<path d="M4 20 Q32 -6 60 20 Q32 13 4 20Z" fill="${o.hatC}" stroke="${st}"/><circle cx="32" cy="11" r="3.2" fill="#c8232a" stroke="${st}" stroke-width=".8"/><circle cx="32" cy="11" r="1.3" fill="#f4f4f4"/>`;
  if(o.hat==='fisher')s+=`<ellipse cx="32" cy="16" rx="25" ry="5" fill="${o.hatC}" stroke="${st}"/><path d="M18 16 Q18 2 32 2 Q46 2 46 16Z" fill="${o.hatC}" stroke="${st}"/><rect x="18" y="11" width="28" height="3" fill="#1d1626" opacity=".55"/>`;
  return s+'</svg>'}
 const STARTER_SVG=[

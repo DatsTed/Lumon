@@ -21,7 +21,7 @@ function buildCharleroc(){
   for(const s of[-1,1])add(g,new THREE.CylinderGeometry(.25,.25,2.4,10),'#c9c2b0',gy.cx+s*2.6,1.3,gy.fz+.35,{ol:.03});
   const em=new THREE.Group();em.position.set(gy.cx,gy.top+.6,gy.cz+1);g.add(em);tp(em,CONE,'#3a3a42',0,0,0,.7,1,.7,{th:.04});tp(em,SPH,'#ff8a2c',0,.1,.45,.18,.18,.08,{emi:'#ff7a1a',ol:false});m.anim.push(t=>em.rotation.y=Math.sin(t)*.3);
   house(g,m,3,17,4,3,'#8a4a32','#33363f',5);
-  terril(g,m,4,2.5,3.4,5.5);terril(g,m,25,2.5,3.4,6.2);terril(g,m,3,23,2.6,4);terril(g,m,26.5,23.5,2.6,4.4);headframe(g,m,9,18);
+  terril(g,m,4,2.5,3.4,5.5);terril(g,m,25,2.5,3.4,6.2);terril(g,m,2.5,23.5,2.2,2.6)/* v4.5 : plus bas et reculé, il cachait la porte de la maison voisine */;terril(g,m,26.5,23.5,2.6,4.4);headframe(g,m,9,18);
   for(const zz of[10,15])for(let k=0;k<29;k++)box(g,.16,.24,.02,m.ox+7.2+k*.48,2.05-Math.sin(k/28*PI)*.35,m.oz+zz,['#1b1b1f','#f6c80f','#d8232a'][k%3],{cast:false});
   [[7,10],[21,10],[7,15],[21,15]].forEach(([x,z])=>lamp(g,m,x,z));fountain(g,m,14,12,'terrilou');
   sg(m,11,24,"Charleroc — la cité des terrils. « Ici, on travaille dur et on mange encore plus ! »",true);

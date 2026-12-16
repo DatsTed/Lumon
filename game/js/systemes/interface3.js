@@ -33,6 +33,12 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'4.5',d:'16 décembre 2026',t:'Ponts droits',l:[
+  ['🌉','Ponts et barrières',"Le pont-levis de la Route 4 a ses garde-corps dans le bon sens, et plus aucun panneau du « jeu de la Taupe » ne se pose sur un pont ou au bord de l'eau. La barrière de Jourdanfritte ne se contourne plus par le sud, le quai d'Anvers a son garde-corps. Toutes les cartes sont vérifiées : chaque pont se traverse dans les deux sens, aucune barrière ne se contourne."],
+  ['🏘️','Villes',"Liègenoir : les deux maisons de la rue des Vitrines sont côte à côte, porte au milieu (avant, l'une cachait l'autre). Charleroc : le terril qui cachait une porte est plus bas. Ixellette : Doudoune attend à côté de Françoise, plus derrière la maison. Ranch : les clôtures des enclos suivent leur contour."],
+  ['📓','Journal et confort',"Le journal de quêtes écrit sur les lignes du carnet. Le son se coupe quand le jeu passe en arrière-plan (autre appli, écran verrouillé). Mode test : un bouton « ⏩ Passer » compte le combat comme gagné."]]},
+ {v:'4.4',d:'15 décembre 2026',t:'226 marches',l:[
+  ['🦁','Route 3 : Waterloo',"Un chemin part vers le sud : la Butte du Lion et son lion de fonte, le Panorama de la bataille (une rotonde à visiter, avec sa toile circulaire… et un secret du peintre), le camp de la reconstitution. Quête : un Lionbutte a volé le bicorne de l'Empereur ! Monte les 226 marches en moins de 30 secondes pour le rattraper au sommet."]]},
  {v:'4.3',d:'15 décembre 2026',t:"C'est jeudi",l:[
   ['⚛️',"Bruxellia : on peut monter dans l'Atomilum","« On peut monter dedans… le jeudi. » Aujourd'hui, c'est jeudi ! Entrée au pied de la structure : la sphère de base et l'Expo 58, le tube et son escalator de 35 mètres, la sphère du sommet et son panorama. Quête : les neuf sphères se sont éteintes. Refais la séquence de lumières de la maquette… et affronte la reine qui boit le courant. Ensuite, l'ascenseur remarche, et la nuit, l'Atomilum brille sur Bruxellia."]]},
  {v:'4.2',d:'15 décembre 2026',t:'Long cou',l:[
