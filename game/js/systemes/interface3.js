@@ -33,6 +33,10 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'4.6',d:'16 décembre 2026',t:'Bête de scène',l:[
+  ['🎭','Le Grand Concours de la Scène',"Au Théâtre Tchantchès (Outremeuse), après le retour de Tchantchès : Adnan, metteur en scène, réunit Nour, Fifi, Amin et Younes pour un concours. Choisis ta vedette, répète, puis joue la pièce « Li Lumon d'Outremeuse » en trois tableaux. Ensuite, soirées libres pour battre ton record. Le théâtre a enfin une vraie porte en bois."],
+  ['💃','Mini-jeu de danse',"Les pas tombent dans quatre couloirs (Saut, Tourne, Pose, Bras) : touche au bon moment, sur une batterie techno. Quand le cercle « POSE ! » apparaît, touche-le avant que l'anneau se referme. Ton Lumon danse sur scène, sous les projecteurs et la boule à facettes."],
+  ['🎒',"Fiche des objets et Carnet d'élevage","Dans le Sac, touche le cadre de l'objet choisi : sa fiche complète s'ouvre (description entière, comment s'en servir). Le Carnet d'élevage s'ouvre depuis sa fiche : tes œufs et leurs pas restants, la couveuse, les enclos (entente, prochain œuf) et comment aller plus vite."]]},
  {v:'4.5',d:'16 décembre 2026',t:'Ponts droits',l:[
   ['🌉','Ponts et barrières',"Le pont-levis de la Route 4 a ses garde-corps dans le bon sens, et plus aucun panneau du « jeu de la Taupe » ne se pose sur un pont ou au bord de l'eau. La barrière de Jourdanfritte ne se contourne plus par le sud, le quai d'Anvers a son garde-corps. Toutes les cartes sont vérifiées : chaque pont se traverse dans les deux sens, aucune barrière ne se contourne."],
   ['🏘️','Villes',"Liègenoir : les deux maisons de la rue des Vitrines sont côte à côte, porte au milieu (avant, l'une cachait l'autre). Charleroc : le terril qui cachait une porte est plus bas. Ixellette : Doudoune attend à côté de Françoise, plus derrière la maison. Ranch : les clôtures des enclos suivent leur contour."],

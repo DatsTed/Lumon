@@ -97,6 +97,26 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v4.6 (Bête de scène) — 16 décembre 2026
+
+Suite des demandes de Ted : le théâtre (concours, chorégraphies, mini-jeu de danse en QTE, porte normale), la fiche des objets et le Carnet d'élevage.
+
+| # | Où | Demande | Statut |
+|---|----|-----|--------|
+| 1 | Théâtre Tchantchès | Concours théâtral avec les Lumons, Nour, Fifi, Amin, Younes et un nouveau, Adnan ; une pièce montée avec chorégraphies. | **fait** : quête du Grand Concours (répétition, trois tableaux, jury, Masque d'or), soirées libres. |
+| 2 | Théâtre | Mini-jeu de danse en QTE, dynamique, techno. | **fait** : `danse.js` (couloirs, batterie générée, « POSE ! »), la vedette danse en 3D sur scène. |
+| 3 | Outremeuse | Une porte normale au théâtre. | **fait** : porte en bois à deux battants et ampoules de spectacle. |
+| 4 | Sac | Cliquer un objet pour avoir sa fiche complète. | **fait** : toucher le cadre de l'objet (« Fiche › »). |
+| 5 | Carnet d'élevage | « Je ne comprends pas à quoi il sert. » | **fait** : écran du carnet (à quoi il sert, œufs, couveuse, enclos, astuces), sans défilement. |
+| 6 | Vrai 3D | Pendant la danse, le joueur (au milieu du public) cachait la scène. | **corrigé** : joueur et compagnon masqués le temps du spectacle, vérifié en image. |
+
+**Vérifié** :
+- `tools/test_v46.py` 14/14 ; vrai 3D (`tools/vrai3d.py v46`) : la troupe dans la salle, la danse sur scène (projecteurs, boule à facettes, Laïka qui danse).
+- Batterie : test_noms 1/1, test_v46 14/14, test_v45 10/10, test.py 7/7 + 7/7 (0 erreur console), test_bavard 11/11, test_fin 36/36, test_ponts 6/6, test_histoire 20/20.
+- Deux défauts trouvés par la batterie et corrigés : une apostrophe dans la note de version cassait `interface3.js` (test_bavard 6/11 → 11/11) ; le Masque d'or n'avait pas d'icône (test_histoire 19/20 → 20/20).
+
+**Pas vérifié** : le rythme au doigt sur un vrai téléphone (latence du toucher, difficulté des trois tableaux : le jury demande plus de 76 points) ; le son de la batterie techno.
+
 ## v4.5 (Ponts droits) — 16 décembre 2026
 
 Retours de Ted sur téléphone (9 captures). Publiée en même temps que la 4.4. Cette version traite les corrections ; les grandes demandes (théâtre, pêche, dragons, Perron Noir, flipper, autoroute) suivent dans les versions d'après.

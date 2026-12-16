@@ -966,6 +966,14 @@ def v45b(g, out):
     for nom, carte, x, z in (('charl', 'CHARL', 5, 20), ('charl2', 'CHARL', 7, 23), ('gand', 'GAND', 10, 19)):
         g.js('()=>{gotoMap(%s,%d,%d,"up");camMode="follow"}' % (carte, x, z)); g.p.clock.run_for(2500); g.js('()=>updateEnv()'); snap(g, out + '/v45b_%s.png' % nom, 600)
 
+def v46(g, out):
+    """v4.6 : porte du théâtre, Adnan et la troupe, la danse sur scène (bot), fiche et carnet."""
+    g.js('()=>{Object.assign(F(),{tchQ:5,thQ:2,thStar:0,lie:1});S.clock=21*60;refreshNPCs()}')
+    g.js('()=>{gotoMap(OUTRE,16,5,"up");camMode="follow"}'); g.p.clock.run_for(2500); g.js('()=>updateEnv()'); snap(g, out + '/v46_porte.png', 600)
+    g.js('()=>{gotoMap(THEA,6,6,"up");camMode="follow"}'); g.p.clock.run_for(2500); snap(g, out + '/v46_troupe.png', 600)
+    g.js('()=>{window.__danseBot=true;window.__auto=true;runScript(thRepet)}')
+    for k in range(3): g.p.clock.run_for(4000); snap(g, out + '/v46_danse_%d.png' % k)
+
 def v45(g, out):
     """v4.5 : rue des Vitrines, façades de Charleroc et Gand, clôtures du ranch, quai d'Anvers, pont-levis, barrière de Jourdanfritte, Doudoune."""
     g.js('()=>{Object.assign(F(),{brux:1,ch3:1,ch4done:0,r5:1,lie:1,samira:1,ranch:1,pont4:1});S.clock=12*60;refreshNPCs()}')
