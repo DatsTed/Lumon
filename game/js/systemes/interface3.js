@@ -33,6 +33,14 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'4.8',d:'16 décembre 2026',t:"Dans les nuages",l:[
+  ['🐉',"Les dragons d'Ardenval","Un nouveau type, Dragon, et cinq lignées qui naissent d'un œuf : Braisillon (Feu), Givrillon (Glace), Ombrillon (Ténèbres), Étincillon (Électrik), Moussillon (Plante). Bébé, puis adolescent au niveau 22, puis adulte au niveau 40."],
+  ['🥚',"Mira la dragonnière","Au Ranch, Mira garde un nid d'œufs de dragon. Il te faut le carnet d'élevage de Petit Arnaud. Un premier œuf au choix, puis un de plus à chaque nouvelle médaille, et tous les autres quand le Lumeçon t'a reconnu."],
+  ['☁️',"Voler à dos de dragon","Un dragon adolescent ou adulte dans l'équipe : ouvre la Carte d'Ardenval et touche une ville déjà visitée. Ton dragon se pose, tu montes sur son dos, il s'envole au-dessus des nuages et te dépose dans la ville choisie."]]},
+ {v:'4.7',d:'16 décembre 2026',t:"Ça mord !",l:[
+  ['🎣',"La pêche","Face à l'eau, canne en poche, la bulle d'action apparaît : lance, attends que le bouchon plonge (pas trop tôt !), ferre, puis mouline sans casser la ligne. Le Lumon pêché se bat, et tu peux le capturer."],
+  ['🐟',"20 Lumons d'eau","Chaque eau a ses Lumons : rivière, canal et fleuve, mer du Nord, océan (au large, quand il n'y a que de l'eau autour du bouchon), étang, rivière souterraine. Et quatre rois des eaux, très rares, plus Abyssor au fond de l'océan."],
+  ['🏆',"Cannes et hameçons","Vieille canne (Pêcheur Jef, après la 1re médaille), Bonne canne (Pêcheur Albert, Route 6, après la 4e), Super canne (Pêcheur Rik, en mer), et la légendaire Canne de Lange Wapper (le gardien du phare, quand les quatre rois sont pris) : IV presque parfaits. Hameçons plombé, lumineux et doré à équiper depuis leur fiche."]]},
  {v:'4.6',d:'16 décembre 2026',t:'Bête de scène',l:[
   ['🎭','Le Grand Concours de la Scène',"Au Théâtre Tchantchès (Outremeuse), après le retour de Tchantchès : Adnan, metteur en scène, réunit Nour, Fifi, Amin et Younes pour un concours. Choisis ta vedette, répète, puis joue la pièce « Li Lumon d'Outremeuse » en trois tableaux. Ensuite, soirées libres pour battre ton record. Le théâtre a enfin une vraie porte en bois."],
   ['💃','Mini-jeu de danse',"Les pas tombent dans quatre couloirs (Saut, Tourne, Pose, Bras) : touche au bon moment, sur une batterie techno. Quand le cercle « POSE ! » apparaît, touche-le avant que l'anneau se referme. Ton Lumon danse sur scène, sous les projecteurs et la boule à facettes."],

@@ -58,6 +58,8 @@ def main():
         g.js('()=>{const b=document.getElementById("dzOk");b&&b.click()}'); g.p.clock.run_for(300)
         r = g.js('()=>window.__dz&&[window.__dz.score,window.__dz.rates>0,window.__dz.note]')
         verif('Sans toucher l\'écran : score 0, note D', r == [0, True, 'D'], str(r))
+        err = [e for e in g.console if 'favicon' not in e]
+        verif('Aucune erreur JS pendant le test', not err, ' ; '.join(e[:140] for e in err[:3]))
         print('%d/%d vérifications OK' % (sum(OK), len(OK)))
 
 

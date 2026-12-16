@@ -97,6 +97,27 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v4.7 (Ça mord !) et v4.8 (Dans les nuages) — 16 décembre 2026
+
+Suite des demandes de Ted : la pêche (cannes, hameçons, Lumons d'eau par biome, arrivée progressive dans l'histoire, canne ultra rare avec des IV proches de 100 %) et les dragons (œuf, bébé, ado, adulte, plusieurs types, vol d'une ville à l'autre avec animation).
+
+| # | Demande | Statut |
+|---|-----|--------|
+| 1 | Différentes cannes, différents hameçons | **fait** : 4 cannes (Vieille, Bonne, Super, Lange Wapper), 4 hameçons (simple, plombé, lumineux, doré) à équiper depuis leur fiche. |
+| 2 | Lumons d'eau par biome : océan, mer, rivières | **fait** : 20 espèces, 6 biomes (rivière, canal, mer, océan au large, étang, rivière souterraine), 4 rois + Abyssor. |
+| 3 | La canne arrive petit à petit dans le scénario | **fait** : Jef (1re médaille), Albert sur la Route 6 (4e médaille, après l'avoir battu), Rik en mer (après l'avoir battu), Staf au phare (les 4 rois). |
+| 4 | Méga canne ultra rare, IV proches de 100 % | **fait** : Canne de Lange Wapper, IV 26 à 31 sur 31 (vérifié par test). |
+| 5 | Dragons œuf → bébé → ado → adulte, plusieurs types | **fait** : type Dragon, 5 lignées (Feu, Glace, Ténèbres, Électrik, Plante), évolutions aux niveaux 22 et 40. |
+| 6 | Monter son dragon pour voler d'une ville à l'autre, avec animation | **fait** : Carte d'Ardenval → ville visitée → « Voler sur… » : le dragon se pose, on monte, envol, ciel, atterrissage. |
+
+**Vérifié** :
+- `tools/test_v47.py` 20/20, `tools/test_v48.py` 24/24 (avec contrôle « aucune erreur JS »).
+- Vrai 3D : `tools/vrai3d.py v47` (attente du bouchon, moulinet, « Ça mord ! », combat dans la vallée) et `v48` (le dragon se pose, envol au-dessus des toits, écran du ciel, atterrissage avec le joueur sur le dos, Mira et le nid au Ranch).
+- Batterie : test_noms 1/1, test_v48 24/24, test_v47 20/20, test_v46 15/15, test_v45 10/10, test.py 7/7 + 7/7 (0 erreur console), test_bavard 11/11, test_ponts 6/6, test_histoire 20/20, test_fin 36/36.
+- Défauts trouvés et corrigés en route : le Pêcheur Albert est sur la Route 6 (pas à Namuroc) et doit d'abord être battu ; le nid de Mira remplaçait la liste d'animations du Ranch par une fonction (erreur JS à chaque image, vue en vrai 3D) ; décor du combat de pêche (pavés de la ville → vallée, canal, mer, grotte).
+
+**Pas vérifié** : le dosage du moulinet au doigt (jauge de tension) et la fenêtre de ferrage sur un vrai téléphone ; l'équilibrage des chances (rois 1,5 % à la Super canne, 5 % à la légendaire) sur une vraie partie ; le son.
+
 ## v4.6 (Bête de scène) — 16 décembre 2026
 
 Suite des demandes de Ted : le théâtre (concours, chorégraphies, mini-jeu de danse en QTE, porte normale), la fiche des objets et le Carnet d'élevage.

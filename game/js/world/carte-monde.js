@@ -66,6 +66,7 @@ function worldMap(){return new Promise(r=>{const here=WMN.findIndex(n=>n.maps&&n
    if(!drag)return;const dx=(e.clientX-drag[0])*k,dy=(e.clientY-drag[1])*k;moved+=Math.abs(dx)+Math.abs(dy);tx+=dx;ty+=dy;drag=[e.clientX,e.clientY];ap()};
   svg.onpointerup=async e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(pts.size)return;drag=null;if(moved>6)return;const t=document.elementFromPoint(e.clientX,e.clientY);const i=t&&t.dataset&&t.dataset.i;if(i==null)return;const n=WMN[+i];
    if(n.wip){toast('map',`${n.n} : en construction 🚧`);return}const mid=n.maps[0];
+   if(typeof dragonMenu==='function'){const dz=await dragonMenu(n);if(dz==='done'){r();return}if(dz==='plan'){cityView(MAPS[mid],n.n);return}}
    if((S.testMode||ruberOK(n.k))&&WMTP[n.k]){hide('wmap');const tm=S.testMode&&!ruberOK(n.k);const c=await choose(tm?'':'Alex (Ruber)',tm?`Mode test : te téléporter à ${n.n} ?`:`Un Ruber pour ${n.n} ? C'est gratuit, mon ami : t'as la carte VIP.`,[tm?'Se téléporter':'Appeler Alex','Voir le plan']);if(c===0){const[id,x,z]=WMTP[n.k];if(riding)toggleRide(false);if(!tm){sfx(392,.1);sfx(523,.15);toast('ruber',`Ruber · Alex au volant · direction ${n.n}`)}await goMap(MAPS[id],x,z,'down');r();return}show('wmap')}
    cityView(MAPS[mid],n.n)};
   $('wmClose').textContent='Fermer';$('wmClose').onclick=()=>{hide('wmap');r()}};

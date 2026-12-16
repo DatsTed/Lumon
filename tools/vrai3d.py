@@ -125,6 +125,22 @@ def ranch(g, out):
         g.js('()=>{runScript(async()=>{await goMap(%s,%d,%d,"%s")})}' % (carte, x, z, d)); g.p.clock.run_for(1800); g.js('()=>updateEnv()'); snap(g, out + '/ranch_%s.png' % nom, 900)
     g.js('()=>{S.clock=22*60;runScript(async()=>{await goMap(RANCH,14,11,"down")})}'); g.p.clock.run_for(1500); g.js('()=>updateEnv()'); snap(g, out + '/ranch_nuit.png', 800)
 
+def flip50(g, out):
+    """v5.0 : les 9 plateaux du flipper aux couleurs d'Ardenval (décors, flèches CAPTURE / ÉVOLUTION, anneau du Lumidex, bandeau)."""
+    g.js('()=>{Object.assign(F(),{brux:1,ch3:1,jalal:1});S.clock=13*60;S.bag.lumisphere=9;runScript(async()=>{await goMap(SMILE,8,3,"up");await flipBorne()})}')
+    fr = None
+    for _ in range(400):
+        g.p.clock.run_for(150)
+        g.js("()=>{const d=document.getElementById('dlg');if(d&&d.style.display==='block')d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}")
+        fr = next((f for f in g.p.frames if '/flipper/' in f.url), None)
+        if fr and fr.evaluate('()=>typeof PINBALL!=="undefined"&&typeof THREE!=="undefined"&&!!document.querySelector("#arcov [data-a=arcstart]")'): break
+    fr.evaluate('()=>{PINBALL.setLevel(18);document.querySelector("#arcov [data-a=arcstart]").click()}')
+    g.p.clock.run_for(2500)
+    for i in range(9):
+        fr.evaluate('(i)=>{const P=window.__pin;P.part.on=false;P.loadTable(i);P.balls.forEach(b=>{b.st="dead"})}', i)
+        snap(g, out + '/flip50_%d.png' % i, 1400)
+    print('erreurs iframe :', fr.evaluate('()=>(window.__errs||[]).slice(0,3)'))
+
 def flipper(g, out):
     """Flipper du Smile and Eat : la borne dans le snack, puis le flipper (iframe) : accueil, partie, Lumon, œuf, tour, Légendaire."""
     g.js('()=>{Object.assign(F(),{brux:1,ch3:1,jalal:1});S.clock=13*60;S.bag.lumisphere=9;S.party.length=0;S.party.push(mkMon("charbonnet",24));refreshFollower();runScript(async()=>{await goMap(SMILE,8,3,"up")})}')
@@ -965,6 +981,26 @@ def v45b(g, out):
     g.js('()=>{Object.assign(F(),{gate1:1,charl:1,badge1:1,brux:1,ch3:1,north:1});S.clock=12*60;refreshNPCs()}')
     for nom, carte, x, z in (('charl', 'CHARL', 5, 20), ('charl2', 'CHARL', 7, 23), ('gand', 'GAND', 10, 19)):
         g.js('()=>{gotoMap(%s,%d,%d,"up");camMode="follow"}' % (carte, x, z)); g.p.clock.run_for(2500); g.js('()=>updateEnv()'); snap(g, out + '/v45b_%s.png' % nom, 600)
+
+def v48(g, out):
+    """v4.8 : le vol à dos de dragon (pose, montée, envol, ciel, atterrissage) et Mira au Ranch."""
+    g.js('()=>{Object.assign(F(),{ranch:1,namu:1,charl:1});S.bag.carnet=1;S.clock=11*60;S.party.unshift(mkMon("volcadragon",44));refreshFollower();gotoMap(TOWN,18,20,"down");camMode="follow"}')
+    g.p.clock.run_for(2000); g.js('()=>updateEnv()')
+    g.js('()=>{window.__auto=true;window.__choix=[0];runScript(async()=>{await dragonMenu({k:"na",n:"Namuroc",maps:["namu"]})})}')
+    for k, ms in enumerate([1300, 800, 1100, 1200, 2600, 1500, 1600]):
+        g.p.clock.run_for(ms); snap(g, out + '/v48_vol_%d.png' % k)
+    g.js('()=>{gotoMap(MAPS.ranch,23,11,"up");camMode="follow"}'); g.p.clock.run_for(2500); snap(g, out + '/v48_mira.png', 300)
+
+def v47(g, out):
+    """v4.7 : la pêche (canne en main, bouchon, touche, moulinet)."""
+    g.js('''()=>{Object.assign(S.bag,{canne1:1,hamecon:1});pechS();S.clock=14*60;const m=TOWN;let p=null;
+      for(let z=1;z<m.H-1&&!p;z++)for(let x=1;x<m.W-1&&!p;x++){if(!walkable(m,x,z))continue;if(pechEau(m,x,z-1))p=[x,z,"up",x,z-1]}
+      window.__pp=p;gotoMap(m,p[0],p[1],p[2]);camMode="follow"}''')
+    g.p.clock.run_for(2000); g.js('()=>updateEnv()')
+    g.js('()=>{window.__pecheBot=true;runScript(()=>pecheLancer(window.__pp[3],window.__pp[4]))}')
+    for k, ms in enumerate([900, 2600, 1400, 2400]):
+        g.p.clock.run_for(ms); snap(g, out + '/v47_peche_%d.png' % k)
+        print(g.js('()=>{const M=document.getElementById("pqM");return [S.peche.n,!!B,busy,M?M.textContent:null,document.getElementById("pecheOv").className]}'))
 
 def v46(g, out):
     """v4.6 : porte du théâtre, Adnan et la troupe, la danse sur scène (bot), fiche et carnet."""
