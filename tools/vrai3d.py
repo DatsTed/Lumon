@@ -125,6 +125,32 @@ def ranch(g, out):
         g.js('()=>{runScript(async()=>{await goMap(%s,%d,%d,"%s")})}' % (carte, x, z, d)); g.p.clock.run_for(1800); g.js('()=>updateEnv()'); snap(g, out + '/ranch_%s.png' % nom, 900)
     g.js('()=>{S.clock=22*60;runScript(async()=>{await goMap(RANCH,14,11,"down")})}'); g.p.clock.run_for(1500); g.js('()=>updateEnv()'); snap(g, out + '/ranch_nuit.png', 800)
 
+def v51(g, out):
+    """v5.1 : la Carte Ruber VIP (menu), Alex qui arrive, l'autoroute d'Ardenval, puis la vraie course High & Rouillé dans l'iframe."""
+    g.js('()=>{S.bag.ruber=1;S.badges=["b1","b2"];Object.assign(F(),{brux:1,charl:1});S.clock=15*60;gotoMap(TOWN,18,20,"down");camMode="follow"}')
+    for _ in range(30):
+        g.p.clock.run_for(300)
+        g.js("()=>{const d=document.getElementById('dlg');if(d&&d.style.display==='block')d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}")
+    g.js('()=>{document.querySelectorAll(".ov").forEach(o=>{if(o.id!=="hwOv")hide(o.id)});hwMenu()}'); snap(g, out + '/v51_carte.png', 600)
+    g.js('()=>{document.getElementById("hwAuto").click()}'); snap(g, out + '/v51_villes.png', 400)
+    g.js('()=>{hide("hwOv");window.__fin=0;runScript(async()=>{await hwVoyage("bx",true);window.__fin=1})}')
+    for k, ms in enumerate([900, 1300, 1400, 1500, 1600, 2400, 2600, 2000]): snap(g, out + '/v51_voyage_%d.png' % k, ms)
+    fr = None
+    for _ in range(300):
+        g.p.clock.run_for(200)
+        fr = next((f for f in g.p.frames if '/course/' in f.url), None)
+        if fr and fr.evaluate('()=>typeof RC!=="undefined"&&!!RC&&RC.kind==="spa"'): break
+    print('course lancée :', bool(fr))
+    import time
+    if fr:
+        fr.evaluate('()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowUp",code:"ArrowUp",bubbles:true}))}')
+        for k in range(3):
+            time.sleep(4); g.p.clock.run_for(100); snap(g, out + '/v51_course_%d.png' % k)
+        print(fr.evaluate('()=>({clock:RC.clock,pos:RC.pos,v:RC.P.v,s:RC.P.s,len:RC.len})'))
+        fr.evaluate('()=>{finalize(false)}')
+    for k, ms in enumerate([1200, 1500, 1800]): snap(g, out + '/v51_arrivee_%d.png' % k, ms)
+    print('fin :', g.js('()=>[window.__fin,cur.id,F().hwC,S.money]'))
+
 def v49(g, out):
     """v4.9 : le Perron Noir (club pour adultes) : vue d'ensemble, bar, podiums, salon VIP, soirée d'ouverture."""
     g.js('()=>{Object.assign(F(),{ch5done:1,pnQ:4,pnVu:1,pnHook:1});S.age18=true;S.clock=23*60;gotoMap(PERRON,11,15,"up");camMode="follow"}')

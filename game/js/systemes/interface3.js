@@ -33,6 +33,12 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'5.2',d:'16 décembre 2026',t:"Tableau d'honneur",l:[
+  ['🏆',"Les Succès sur un seul écran","Fini le livre de six pages : Menu → Succès montre ta progression, cinq onglets (Histoire, Villes et légendes, Amis et nuits, Collection, Voyages et jeux) et une grille de médailles. Touche une médaille pour savoir comment l'obtenir."]]},
+ {v:'5.1',d:'16 décembre 2026',t:"Autoroute d'Ardenval",l:[
+  ['🚕',"La Carte Ruber VIP s'utilise","Dès que tu as la carte d'Alex : Menu → « Ruber VIP » (ou Sac → la carte → « Utiliser »). Taxi vers une ville déjà visitée, autoroute d'Ardenval, ou une course et retour au même endroit."],
+  ['🛣️',"L'autoroute d'Ardenval","Alex arrive dans sa Ruber, tu montes, et c'est parti : portiques bleus, circulation, la sortie de ta ville en vert. Balade tranquille ou course."],
+  ['🏁',"Le mode course de High & Rouillé","La course est le vrai mode course de High & Rouillé : volant, frein, DRIFT, GAZ et NITRO, 5 rivaux sur l'Autoroute d'Ardenval, au volant de l'Ostwald Executive. Ta place rapporte de l'argent, et Alex tient le compte des victoires."]]},
  {v:'5.0',d:'16 décembre 2026',t:"Flipper d'Ardenval",l:[
   ['🎰',"Neuf plateaux redessinés","Chaque table du flipper du Smile and Eat a son décor dans le style du jeu : le cornet de frites, la ville la nuit et son vinyle, la fontaine de Spa, les terrils et le chevalement, l'Atomium et le métro, les planètes, la route d'Ardenval, les anneaux néon, la tour à l'œuf d'or. Un Lumon mascotte sur chaque table."],
   ['🎯',"Flèches et anneau","Des flèches lumineuses CAPTURE et ÉVOLUTION sur les couloirs de retour, un anneau du Lumidex autour du trou central et le bandeau d'Ardenval en bas du plateau."]]},

@@ -73,6 +73,8 @@ ROLE = {
  'js/histoire/chapitre4.js': "Chapitre 4 : PC d'Alex (`alexPCScene`), Nour, énigme de l'éclusier, secret de Luciole, arène de Marieke, grue du port (`craneGame`), Snow au port, fin du chapitre.",
  'js/systemes/pc.js': "PC de stockage Wagner (`S.box`, `pcMenu`, `receiveMon`), colis de la Prof (`profColis`).",
  'js/systemes/pcboites.js': "v3.4 : écran du PC en boîtes (`pcBoxScreen`) : équipe, boîtes de 30 cases, fiche lisible, déplacer/échanger, filtre par type, tri.",
+ 'js/systemes/succes-ecran.js': "v5.2 : l'écran des Succès sans défilement (onglets, grille de médailles, détail) ; la liste reste dans `js/data/succes.js`",
+ 'js/systemes/autoroute.js': "v5.1 : la Carte Ruber VIP (Menu → Ruber VIP, fiche → Utiliser), la carte `autoroute`, le voyage avec Alex et la course de High & Rouillé (iframe `game/course/`, `hwCourse`), gains et succès",
  'js/world/perron.js': "v4.9 : le Perron Noir, club pour adultes repris par Jade (contrôle d'âge à la porte, grande salle, bar, salon privé) et la série de quêtes « Les Nuits du Perron »",
  'js/systemes/peche.js': "v4.7 : la pêche (cannes, hameçons, biomes, touche, moulinet, rois des eaux, Canne de Lange Wapper), les quatre pêcheurs",
  'js/data/especes-eau.js': "v4.7 : les 20 Lumons d'eau de la pêche, par biome",
@@ -180,6 +182,8 @@ def main():
       "- `tools/test_audit.py` (données, dresseurs, arrivées de cartes) et `tools/test_bavard.py` (parle à tous les PNJ à 3 moments de l'histoire) : à lancer avant chaque version. `tools/vrai3d.py tour` : toutes les villes en vrai 3D. Journal des bugs trouvés : `docs/JOURNAL-VERIFICATION.md`.",
       "- Audits v3.3 : `tools/audit_anim.py` (chaque technique, méga-attaque et cinématique en vrai Three.js : caméra, modèles, objets oubliés), `tools/audit_camera.py` (caméra des cinématiques dans chaque lieu : mur, joueur caché), `tools/audit_menus.py` (chaque menu et écran à 360×640 et 412×915 : défilement, débordement, texte coupé). `tools/test_v331.py` : évolution après un combat, question visible (pas sous l'écran noir).",
       "- `tools/test_v34.py` : PC en boîtes, Jourdanfritte, portes, Bruxellia agrandie et Allée des Champions, fusions, coup parfait. `tools/vrai3d.py v34` : captures en vrai 3D.",
+      "- `tools/test_v52.py` : l'écran des Succès (Menu → Succès, chaque onglet tient sur 360 × 640, aucun succès oublié, détail, succès du Perron cachés aux mineurs), captures dans le dossier donné.\n"
+      "- `tools/test_v51.py` : Carte Ruber VIP (tuile du Menu, fiche → Utiliser), villes visitées, voyage, course simulée (gagnée, perdue, abandonnée), balade, gains, succès, journal, retour au garage si la partie se recharge sur l'autoroute. `tools/vrai3d.py v51` : la cinématique et la vraie course. `tools/course.py` refait `game/course/index.html` depuis High & Rouillé.\n"
       "- `tools/test_v49.py` : contrôle d'âge du Perron Noir (refus, rien dans le journal pour un mineur), le club, toute la série de quêtes de Jade, bar, salon privé, aucune erreur JS. `tools/vrai3d.py v49` ; `tools/vrai3d.py flip50` : les 9 plateaux du flipper.\n"
       "- `tools/test_v47.py` : cannes données par l'histoire, biomes, partie de pêche jouée par un bot, ferrer trop tôt, tirages par canne, canne légendaire (IV). `tools/vrai3d.py v47`.\n"
       "- `tools/test_v48.py` : type Dragon, œufs de Mira (carnet, médailles, Lumeçon, trois œufs max), éclosion, vol à dos de dragon (tout est rangé après). `tools/vrai3d.py v48`.\n"

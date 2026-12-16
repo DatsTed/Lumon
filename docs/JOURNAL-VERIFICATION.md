@@ -97,6 +97,36 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v5.2 (Tableau d'honneur) — 16 décembre 2026
+
+Demande de Ted (par la voix, pendant la 5.1) : réorganiser l'interface des succès pour la rendre plus propre et « éviter les livres de 6 pages ».
+
+**Fait** : Menu → Succès ouvre un seul écran, sans défilement : progression totale (barre), 5 onglets avec leur compteur (Histoire 10, Villes et légendes 15, Amis et nuits 8 ou 12, Collection 9, Voyages et jeux 5), grille de médailles (emoji doré si obtenu, cadenas sinon), détail du succès touché en bas (nom, obtenu ou à débloquer, comment l'obtenir). Les 4 succès du Perron Noir n'apparaissent qu'aux joueurs de 18 ans et plus (avant, leurs noms s'affichaient à tout le monde).
+
+**Vérifié** : `tools/test_v52.py` 11/11 (chaque onglet tient dans 360 × 640, aucun succès oublié, détail, cadenas, retour au Menu, Perron caché ou visible selon l'âge, aucune erreur JS) ; captures relues (défaut vu et corrigé : le bandeau d'objectif et « Quête accomplie » passaient par-dessus les onglets).
+
+**Pas vérifié** : la taille des médailles au doigt sur un vrai téléphone.
+
+## v5.1 (Autoroute d'Ardenval) — 16 décembre 2026
+
+Demande de Ted : une autoroute qui relie toutes les îles, accessible avec la Carte Ruber VIP d'Alex (un menu ou une interface pour s'en servir), une cinématique où Alex nous emmène, et le mode course de High & Rouillé comme mini-jeu. Ted a choisi la v2.16 locale (`Rouille-et-Gloire/game/index.html`, 21 novembre).
+
+| # | Demande | Statut |
+|---|-----|--------|
+| 1 | Interagir avec la Carte Ruber VIP par un menu | **fait** : tuile « Ruber VIP » dans le Menu et bouton « Utiliser » sur la fiche de la carte. Écran sans défilement : la carte VIP, Taxi, Autoroute, Course. |
+| 2 | Une autoroute qui relie les îles | **fait** : carte `autoroute` (deux chaussées, terre-plein, glissières, lampadaires, portiques bleus E411 / E40, sortie verte de la ville choisie, circulation dans les deux sens, panneaux Smile and Eat et Ruber). On y va vers n'importe quelle ville déjà visitée. |
+| 3 | Cinématique : Alex nous prend dans sa voiture | **fait** : la Ruber arrive, on monte, elle repart, l'autoroute en caméra de poursuite, puis l'arrivée (on descend, Alex commente la course, il klaxonne et repart). |
+| 4 | Le mode course de High & Rouillé comme mini-jeu | **fait** : le vrai jeu compilé (v2.16) tourne dans une iframe (`game/course/`), lancé directement en course : nouveau tracé « Autoroute d'Ardenval » (3,4 km), Ostwald Executive, 5 rivaux, pavé volant / frein / DRIFT / GAZ / NITRO. Sa sauvegarde est rangée à part : ni celle de Lumons ni celle de High & Rouillé ne sont touchées. |
+
+**Vérifié** :
+- `tools/test_v51.py` 25/25 : tuile du Menu, Menu → Sac → fiche → « Utiliser », villes visitées seulement, pas de défilement, voyage avec course gagnée (gains, record, succès), course perdue avec retour au même endroit, abandon, balade, 5 victoires, journal, retour au Garage Wagner si une partie se recharge sur l'autoroute, aucune erreur JS.
+- Vraie course dans un vrai navigateur (temps réel, WebGL) : le départ, les feux, 6 voitures, l'Ostwald à 150 km/h, aucune erreur JS ; la place revient à Lumons.
+- Vrai 3D (`tools/vrai3d.py v51`) : la carte VIP, la Ruber qui arrive, l'autoroute, l'iframe de course, l'arrivée à Bruxellia. Défauts vus et corrigés : herbe et cailloux du terrain qui traversaient l'asphalte, caméra de poursuite qui traînait, bouton ✕ par-dessus le titre de la course.
+- Défaut ancien corrigé dans `sw.js` : une page ouverte dans une iframe (flipper, course) était rangée dans le cache à la place de la page du jeu ; hors ligne, Lumons aurait pu s'ouvrir sur le flipper.
+- Batterie (avec l'écran des Succès de la 5.2 branché) : vrai3d v51 sans erreur, test_noms 1/1, test_v51 25/25, test_v49 31/31, test_v48 24/24, test_v47 20/20, test.py 7/7 + 7/7 (0 erreur console), test_flipper 24/24, test_bavard 11/11, test_ponts 6/6, test_histoire 20/20, test_fin 36/36 ; test_v52 11/11.
+
+**Pas vérifié** : la course au doigt sur un vrai téléphone (pavé, dosage du gaz), son poids (la page de course fait 13,9 Mo : premier chargement plus long sur réseau mobile, puis gardée en cache), le son de la course, l'équilibrage des rivaux selon les médailles.
+
 ## v4.9 (Les Nuits du Perron) et v5.0 (Flipper d'Ardenval) — 16 décembre 2026
 
 Suite des demandes de Ted : modéliser le Perron Noir en club techno underground vivant, avec une série de quêtes autour d'un personnage tout au long de l'aventure ; refaire les plateaux du flipper dans la direction artistique du jeu, en s'inspirant des flippers à monstres de poche.
