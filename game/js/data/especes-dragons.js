@@ -10,6 +10,8 @@ Object.assign(MV,{
  dpique:{n:'Piqué du dragon',t:'Vol',p:80,a:95,pp:10},
  dcolere:{n:'Colère du Lumeçon',t:'Dragon',p:110,a:85,pp:5}});
 Object.assign(MOVEFX,{
+ dgriffe:async(a,d)=>{sfx(220,.25,'sawtooth',.06);await lunge(a,d.base);await slashFx(D_(d),'lame',3,1.7,'#b49cff');await Promise.all([shock(d.base,'#7a5af0',1.5),camShake(220,.13)])},
+ dpique:async(a,d)=>{sfx(900,.3,'triangle',.1);await lunge(a,d.base);sfx(160,.2,'sawtooth',.06);await Promise.all([burstAt(D_(d),'plume',12,1.4,.5,600),shock(d.base,'#cfc0ff',1.9),camShake(260,.16)])},
  dsouffle:async(a,d)=>{sfx(180,.5,'sawtooth',.05);await streamFx(A_(a),D_(d),'flame',12,.4,520,.3);await Promise.all([shock(d.base,'#7a5af0',1.7),camShake(200,.1)])},
  dcolere:async(a,d)=>{sfx(90,.9,'sawtooth',.07);flashScr('#3a1a8a',420,.55,'multiply');await streamFx(A_(a),D_(d),'flame',18,.5,700,.35);
   await Promise.all([fountainFx(D_(d),'spark',14,.32,600,1.4),shock(d.base,'#7a5af0',2.4),shock(d.base,'#ffb020',1.5,300),camShake(360,.18)])}});

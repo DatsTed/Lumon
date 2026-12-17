@@ -22,9 +22,9 @@ function v45Son(){try{if(typeof AC==='undefined'||!AC)return;if(document.hidden)
 document.addEventListener('visibilitychange',v45Son);window.addEventListener('pagehide',()=>{try{AC&&AC.suspend()}catch(e){}});window.addEventListener('pageshow',v45Son);
 window.addEventListener('blur',()=>{if(document.hidden)v45Son()});window.addEventListener('focus',v45Son);
 // ---- mode test : passer un combat
-{const a0=act;act=function(){const p=a0.apply(this,arguments);if(!(S&&S.testMode)||!B||window.__v45duo)return p;
+{const a0=act;act=function(){const p=a0.apply(this,arguments);if(!(S&&S.testMode)||!B)return p;   // v5.3 : aussi en 2 contre 2 (on ne pouvait pas quitter un duel de test)
   return Promise.race([p,new Promise(res=>{const hud=document.getElementById('bhud');if(!hud)return;let b=document.getElementById('v45skip');
-   if(!b){b=document.createElement('button');b.id='v45skip';b.className='btn alt';b.textContent='⏩ Passer (test)';b.style.cssText='position:absolute;top:calc(env(safe-area-inset-top,0px) + 64px);right:10px;z-index:30;padding:6px 12px;font-size:13px;min-height:0';hud.appendChild(b)}
+   if(!b){b=document.createElement('button');b.id='v45skip';b.className='btn alt';b.textContent='⏩ Passer (test)';b.style.cssText='position:absolute;top:calc(env(safe-area-inset-top,0px) + 64px);right:10px;z-index:30;padding:6px 12px;font-size:13px;min-height:0;pointer-events:auto';hud.appendChild(b)}   // v5.3 : #bhud laisse passer les touchers, le bouton doit les prendre
    b.onclick=()=>{b.onclick=null;sfx(880,.08);res({k:'skip'})}})])}}
 {const b0=battle;battle=async function(){window.__v45duo=!!(arguments[0]&&arguments[0].duo);try{return await b0.apply(this,arguments)}finally{const b=document.getElementById('v45skip');if(b)b.remove()}}}
 // ---- journal de quêtes : chaque ligne de texte posée sur une ligne du carnet (grille de 24 px)

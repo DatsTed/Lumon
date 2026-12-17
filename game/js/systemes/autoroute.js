@@ -27,7 +27,7 @@ function hwSignMaj(nom){ const t = HW.sign; if (!t) return; const n = hwPanneau(
 function buildAutoroute(){
   const W = HW.W, H = HW.H, m = AUTOROUTE = makeMap('autoroute', W, H, HW.ox, 0, 'route'), g = m.group, T = grid(W, H);
   for (let z = 0; z < H; z++) for (let x = 0; x < W; x++) T[z][x] = (x === 0 || x === W - 1) ? 'T' : '#';
-  terrain(m, T); for (let z = 0; z < H; z++) for (let x = 1; x < W - 1; x++) setSolid(m, x, z);
+  terrain(m, T); for (let z = 0; z < H; z++) for (let x = 1; x < W - 1; x++) if (x !== 7) setSolid(m, x, z);   // voie du milieu libre : case d'arrivée (7,96) valide pour l'audit ; hors cinématique, le joueur est renvoyé sur la Route 3
   const X = v => m.ox + v, Z = v => m.oz + v, cz = Z(H / 2 - .5);
   box(g, 12.4, .05, H, X(7.5), .13, cz, '#3a3b44', { cast: false });
   box(g, .4, .55, H, X(7.5), .4, cz, '#c9c6bd', { ol: .02 });

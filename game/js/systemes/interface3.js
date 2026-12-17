@@ -33,6 +33,15 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'5.3',d:'17 décembre 2026',t:"Retours de partie",l:[
+  ['🌉',"Le pont de l'éclusier","Le pont-levis de la Route 4 se traverse à nouveau dans les deux sens, même après avoir rechargé ta partie."],
+  ['⏩',"« Passer » en mode test","Le bouton répond enfin au doigt, et il marche aussi dans les combats en 2 contre 2 (le duel compte comme gagné)."],
+  ['🔆',"L'écran reste allumé","Le téléphone ne se met plus en veille pendant que tu joues, combat auto compris. Il se remet en veille normalement quand tu quittes le jeu."],
+  ['🐈',"Le chat ne bloque plus la porte","Les animaux et passants qui se promènent ne s'arrêtent plus devant une porte, et s'écartent si tu restes collé à eux."],
+  ['⏸️',"AUTO prudent","En combat auto, quand ton Lumon passe sous 25 % de ses PV, le combat se met en pause et te rend la main. Soigne-le ou change de Lumon et l'AUTO repart tout seul, ou touche AUTO."],
+  ['🎯',"Chance de capture","Sous le nom d'un Lumon sauvage : capture facile, possible ou difficile. Un Lumon endormi, empoisonné ou affaibli (une stat baissée, merci Aboiement) s'attrape plus facilement."],
+  ['⚔️',"Revanches visibles","Un dresseur battu te dit de revenir plus tard. Quand il est prêt, une icône VS flotte au-dessus de lui, et lui parler propose la revanche."],
+  ['💡',"Conseils","Après ta première victoire, une astuce explique comment donner un objet à tenir. Le Scout Jules te prévient du Kétosaure qui traîne plus haut sur la Route 1 (son Terrilou passe au niveau 6)."]]},
  {v:'5.2',d:'16 décembre 2026',t:"Tableau d'honneur",l:[
   ['🏆',"Les Succès sur un seul écran","Fini le livre de six pages : Menu → Succès montre ta progression, cinq onglets (Histoire, Villes et légendes, Amis et nuits, Collection, Voyages et jeux) et une grille de médailles. Touche une médaille pour savoir comment l'obtenir."]]},
  {v:'5.1',d:'16 décembre 2026',t:"Autoroute d'Ardenval",l:[

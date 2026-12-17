@@ -46,7 +46,8 @@ async function duoLoop(cfg){const n=Math.min(2,cfg.duo),FO=B.foes,D={fs:[],ps:[]
  const fini=()=>!liveF().length&&next>=FO.length?'win':!liveP().length?'lose':null;
  let result=null;
  while(!result){const acts=[];
-  for(const p of liveP()){for(;;){ctx(p,liveF()[0]);duoMark(p.r,1);const a=await act();duoMark(p.r,0);
+  for(const p of liveP()){if(result)break;for(;;){ctx(p,liveF()[0]);duoMark(p.r,1);const a=await act();duoMark(p.r,0);
+    if(a.k==='skip'){FO.forEach(x=>{x.hp=0});result='win';break}   // mode test : « Passer » termine le duel
     if(a.k==='run'){await msg("On ne fuit pas un duel entre dresseurs, voyons !");continue}
     if(a.k==='ball'){await msg("On ne capture pas les Lumons d'un dresseur !");continue}
     if(a.k==='switch'){const m=S.party[a.i];if(D.ps.some(q=>q&&q.m===m)){await msg(`${nm(m)} est déjà sur le terrain !`);continue}acts.push({t:'sw',p,m,spd:1e4});break}

@@ -1,8 +1,13 @@
 /* ---- Input ---- */
 const held={};let lastDir=null;
 const KM={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',z:'up',q:'left'};
-addEventListener('keydown',e=>{const d=KM[e.key];if(d){held[d]=true;lastDir=d;e.preventDefault()}if(e.key===' '||e.key==='Enter'){e.preventDefault();pressA()}});
-addEventListener('keyup',e=>{const d=KM[e.key];if(d)held[d]=false});
+/* Mode pilote (?pilote dans l'adresse) : chaque appui sur une flèche fait marcher ~0,27 s (≈ une case), même si la touche est relâchée tout de suite ;
+   les appuis répétés dans la même direction s'additionnent, une autre direction annule la précédente
+   (pour piloter le jeu par appuis courts, par ex. un agent). Sans ?pilote, rien ne change. */
+const PILOTE=/[?&]pilote\b/.test(location.search),pilT={},pilEnd={};
+addEventListener('keydown',e=>{const d=KM[e.key];if(d){if(PILOTE){for(const o in held)if(o!==d&&held[o]){held[o]=false;clearTimeout(pilT[o])}const now=performance.now();pilEnd[d]=(held[d]&&pilEnd[d]>now?pilEnd[d]:now)+270;clearTimeout(pilT[d]);pilT[d]=setTimeout(()=>{held[d]=false},pilEnd[d]-now)}
+  held[d]=true;lastDir=d;e.preventDefault()}if(e.key===' '||e.key==='Enter'){e.preventDefault();pressA()}});
+addEventListener('keyup',e=>{const d=KM[e.key];if(d&&!PILOTE)held[d]=false});
 document.querySelectorAll('.pb').forEach(b=>{const d=b.dataset.d;const on=e=>{e.preventDefault();held[d]=true;lastDir=d;b.classList.add('on')},off=()=>{held[d]=false;b.classList.remove('on')};
  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
 let joyVec=null;{const zone=$('joyzone'),joy=$('joy'),knob=$('knob');let jid=null,jc=null,t0=0,moved=0;

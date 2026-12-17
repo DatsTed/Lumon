@@ -97,6 +97,19 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v5.3 (Retours de partie) — 17 décembre 2026
+
+Ted a fait jouer Claude à Lumons dans le navigateur intégré ; ses retours sont dans `docs/RETOURS-PARTIE-CLAUDE.md`. Cette version applique la liste « À modifier pour la suite ».
+
+**Fait** (`js/systemes/partie-test.js`) : errants qui s'écartent et jamais devant une porte ; AUTO en pause sous 25 % de PV ; chance de capture affichée et bonus de statut ; revanche visible (phrase, icône VS, proposition en parlant) ; astuce objet tenu ; Sbire Kétosaure annoncé par le Scout Jules et Terrilou N.6 ; « Manette connectée » au premier vrai appui ; mode pilote `?pilote` gardé.
+Puis, signalés par Ted avec des captures : le pont-levis de la Route 4 qu'on ne pouvait plus traverser vers le sud après un rechargement (barrière invisible restée solide) ; le bouton « Passer (test) » sans effet au doigt (calque `#bhud` qui laisse passer les touchers) et absent des combats en 2 contre 2, qu'on ne pouvait pas quitter ; l'écran du téléphone qui se mettait en veille en plein combat auto (API Wake Lock). Et deux restes trouvés par `test_audit` : effets visuels de Griffe draconique et Piqué du dragon, arrivée de l'autoroute sur une case libre.
+
+Le bot bavard a trouvé un blocage causé par l'AUTO prudent (pause gardée tout le combat, même après le remplacement du Lumon K.O.) : l'AUTO reprend maintenant tout seul quand le Lumon actif repasse au-dessus de 25 %.
+
+**Vérifié** : `tools/test_v53.py` 25/25 (dont la reprise de l'AUTO après un changement de Lumon, le pont après rechargement, « Passer » au vrai clic de souris en 1 contre 1 et en 2 contre 2, Wake Lock simulé) ; `tools/vrai3d.py v53` sans erreur, captures relues (défaut vu et corrigé : l'icône VS héritait de l'échelle du personnage et flottait contre l'horloge, elle est maintenant posée à hauteur fixe au-dessus de la tête). Batterie : test_v52 11/11, test_v51 25/25, test_v49 31/31, test_v48 24/24, test_v47 20/20, test_v45 10/10, test_combats 11/11, test_confort sans erreur, test_noms 1/1, test_ponts 6/6, test_audit 3/3, test.py 7/7 + 7/7, test_flipper 24/24, test_histoire 20/20, test_fin 36/36 (une fois 35/36 sur l'étape de la cathédrale, passée au lancement suivant), test_bavard 11/11 (3 989 interactions).
+
+**Pas vérifié** : sur un vrai téléphone ; l'équilibrage (bonus de capture, Sbire un niveau plus bas).
+
 ## v5.2 (Tableau d'honneur) — 16 décembre 2026
 
 Demande de Ted (par la voix, pendant la 5.1) : réorganiser l'interface des succès pour la rendre plus propre et « éviter les livres de 6 pages ».

@@ -151,6 +151,22 @@ def v51(g, out):
     for k, ms in enumerate([1200, 1500, 1800]): snap(g, out + '/v51_arrivee_%d.png' % k, ms)
     print('fin :', g.js('()=>[window.__fin,cur.id,F().hwC,S.money]'))
 
+def v53(g, out):
+    """v5.3 : retours de la partie test : le chat s'écarte, AUTO en pause sous 25 % de PV, chance de capture, icône VS de revanche."""
+    g.js('()=>{const c=TOWN.npcs.find(n=>n.wander&&n.home&&n.home[0]===7&&n.home[1]===21);c.x=7;c.z=22;c.snap();c.wt=5;window.__cat=c;gotoMap(TOWN,6,22,"right");camMode="follow"}')
+    g.p.clock.run_for(300); snap(g, out + '/v53_chat_avant.png')
+    snap(g, out + '/v53_chat_apres.png', 3500)
+    g.js('()=>{S.party.length=0;S.party.push(mkMon("laikador",12));refreshFollower();S.dex.caught.ratoir=1;const m=S.party[0];m.hp=Math.floor(m.mhp*.2);OPT.bauto=1;window.__auto=false;runScript(async()=>{await battle({wild:mkMon("ratoir",4)})})}')
+    for i in range(60):
+        g.p.clock.run_for(400)
+        g.js("()=>{const d=document.getElementById('dlg');if(d.style.display==='block')d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}")
+        if g.js('()=>!!B&&B.noAuto===2&&!!document.getElementById("a1")'): break
+    g.p.clock.run_for(600); snap(g, out + '/v53_auto_pause.png')
+    g.js('()=>{healAll();OPT.bauto=1;B.noAuto=0;window.__auto=true}')
+    g.attendre('!B&&' + g.libre(), 200)
+    g.js('()=>{OPT.bauto=0;F().lola=1;F().nilsBattle=1;gotoMap(ROUTE,14,41,"up");const tr=ROUTE.trainers.find(t=>t.flag==="lola");tr.rematchReady=true;camMode="follow"}')
+    g.p.clock.run_for(1500); snap(g, out + '/v53_revanche.png')
+
 def v49(g, out):
     """v4.9 : le Perron Noir (club pour adultes) : vue d'ensemble, bar, podiums, salon VIP, soirée d'ouverture."""
     g.js('()=>{Object.assign(F(),{ch5done:1,pnQ:4,pnVu:1,pnHook:1});S.age18=true;S.clock=23*60;gotoMap(PERRON,11,15,"up");camMode="follow"}')

@@ -29,10 +29,11 @@ let padVec=null,padOn=false;
   if(shown('pick')&&vis($('pBack'))){$('pBack').click();return}
   if(shown('narr')&&vis($('skip'))){$('skip').click();return}
   const r=(L||[]).find(el=>/^(Retour|Fermer|Annuler|Pas encore|Garder|Non)/i.test(el.textContent.trim()));if(r)activer(r)}
- addEventListener('gamepadconnected',()=>{if(!padOn){padOn=true;try{toast('team','Manette connectée')}catch(e){}}});
+ addEventListener('gamepadconnected',()=>{padOn=true}); // le message attend un vrai appui : certains navigateurs annoncent des manettes virtuelles
  function tick(){requestAnimationFrame(tick);const pads=navigator.getGamepads?navigator.getGamepads():[];let g=null;for(const p of pads)if(p&&p.connected){g=p;break}
   if(!g){padVec=null;return}padOn=true;
   const b=i=>!!(g.buttons[i]&&g.buttons[i].pressed),now=performance.now();
+  if(!st.dit&&g.buttons.some(x=>x&&x.pressed)){st.dit=1;try{toast('team','Manette connectée')}catch(e){}}
   const prs=i=>b(i)&&!st.btn[i];
   let ax=g.axes[0]||0,ay=g.axes[1]||0;if(Math.hypot(ax,ay)<DZ){ax=0;ay=0}
   const dx=(b(15)?1:0)-(b(14)?1:0)||(Math.abs(ax)>.5?Math.sign(ax):0),dy=(b(13)?1:0)-(b(12)?1:0)||(Math.abs(ay)>.5?Math.sign(ay):0);
