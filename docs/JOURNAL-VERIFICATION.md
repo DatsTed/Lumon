@@ -97,6 +97,18 @@ Test : `tools/test_ranch.py` (12 vérifications).
 | 17 | Arène de Jef | Les éoliennes de la salle étaient à la taille de celles de la mer : elles traversaient tout l'écran. | **Corrigé** : réduites (vu en vrai 3D). |
 | 18 | Tests | Le pilote automatique des tests joue toujours la 1ʳᵉ attaque : il perdait contre le Masque (Spectre) et le Président, même avec une équipe niveau 68. | **Noté** : ce n'est pas un bug du jeu (un joueur choisit ses attaques). Les tests rangent les attaques de la plus forte à la plus faible et retentent une fois après une défaite. |
 
+## v5.4 (Flipper Lumidex) — 17 décembre 2026
+Demande de Ted : revoir le flipper (les flèches CAPTURE / ÉVOLUTION étaient décoratives, « on comprend rien »), ou le refaire à neuf pour retrouver la sensation des flippers à capture, avec l'humour du jeu. Choix : tout refaire (l'ancien flipper était celui de High & Rouillé, conçu pour des voitures).
+- Conception : boucle « allumer un mode avec un tir, le lancer dans le trou du centre » (KOT), modes CAPTURE / ÉVOLUTION / VOYAGE, machine à sous (Friterie), boss en multibille, montée de sphère par les couloirs du haut, sauveur de bille (Laïka). Noms, dessins, sons et musique sont originaux (fanfare de ducasse), aucune image ni nom d'une autre licence ; la bille est une bille-marbre à étoile (pas de bille rouge et blanche).
+- Géométrie réglée au banc d'essai : carte des tirs (bille posée sur chaque flipper, 18 positions × 2 vitesses) puis bouches des rampes élargies pour être atteignables (flipper droit → rampe gauche, flipper gauche → rampe droite, bouts de flipper → boucles) ; Lumon sauvage déplacé au centre (il était caché entre les bumpers) ; KOT moins gourmand (Friterie au plus toutes les 15 s).
+- Bugs trouvés par le robot et corrigés : nom `boucle` en double (la boucle de jeu écrasait la boucle de la table), ping-pong sans fin entre les deux slingshots (parties bloquées 900 s), entrée de rampe qui téléportait la bille.
+- Robot qui joue au hasard (6 parties) : 70 à 200 s par partie, 4 à 21 rampes, une capture dans 4 parties sur 6, aucune bille hors de la table, aucune erreur. Un humain qui vise fera mieux : équilibrage à confirmer.
+- `tools/test_flipper.py` : 33/33 (borne, Jalal, titre, aide au premier lancement, vrais tirs vers les rampes, capture réelle, évolution, voyage, Friterie, boss et œuf, Laïka, bille sauvée, TILT, quota, fin et euros, sauvegarde, Lumidex, rejouer, 2 parties de robot, quitter, œufs chez Jalal).
+- Vrai rendu (`tools/vrai3d.py flipper`) : borne, titre, aide, partie, capture (silhouette puis Lumon), évolution, boss, Liègenoir, Lumidex, fin, avec les vraies images 3D des Lumons ; aucune erreur.
+- Batterie : test_flipper 33/33, test_v53 25/25, test_v52 11/11, test_v25 40/40 (après correction ci-dessous), test_audit 3/3, test_noms 1/1, test_confort sans erreur, test_combats 11/11, test_ponts 6/6, test_histoire 20/20, test_fin 36/36, test_bavard 11/11, test.py 7/7.
+- Trouvé par test_v25 : la page des notes de mise à jour dépassait l'écran (un onglet par version, une soixantaine). Corrigé : 8 onglets à la fois, ‹ › pour les plus anciennes.
+- Pas vérifié : le toucher réel (moitiés d'écran, lanceur), le son et la musique, la difficulté pour un humain, la fluidité sur un vieux téléphone.
+
 ## v5.3 (Retours de partie) — 17 décembre 2026
 
 Ted a fait jouer Claude à Lumons dans le navigateur intégré ; ses retours sont dans `docs/RETOURS-PARTIE-CLAUDE.md`. Cette version applique la liste « À modifier pour la suite ».

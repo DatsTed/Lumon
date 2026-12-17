@@ -1,6 +1,6 @@
 """Captures en VRAI rendu 3D (Three.js depuis le CDN, WebGL logiciel SwiftShader).
 Usage : python tools/vrai3d.py <scenario> [dossier_sortie]
-Scénarios : duo (combat 2 contre 2), interieur (maison la nuit), fusions (galerie de fusions), attaques (une capture par technique), liege (Liègenoir), ranch (Ranch du Pays de Herve), flipper (flipper du Smile and Eat), tour (toutes les villes et routes), ch67 (chapitres 6 et 7), couveuses, fin (chapitres 8 à 10)."""
+Scénarios : duo (combat 2 contre 2), interieur (maison la nuit), fusions (galerie de fusions), attaques (une capture par technique), liege (Liègenoir), ranch (Ranch du Pays de Herve), flipper (Flipper Lumidex du Smile and Eat), tour (toutes les villes et routes), ch67 (chapitres 6 et 7), couveuses, fin (chapitres 8 à 10)."""
 import time, os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.stdout.reconfigure(encoding='utf-8')
 import test as T
 from playwright.sync_api import sync_playwright
@@ -176,24 +176,9 @@ def v49(g, out):
     g.js('()=>{window.__danseBot=true;window.__auto=true;window.__choix=[0];runScript(pnJade)}')
     for k in range(3): g.p.clock.run_for(3500); snap(g, out + '/v49_show_%d.png' % k)
 
-def flip50(g, out):
-    """v5.0 : les 9 plateaux du flipper aux couleurs d'Ardenval (décors, flèches CAPTURE / ÉVOLUTION, anneau du Lumidex, bandeau)."""
-    g.js('()=>{Object.assign(F(),{brux:1,ch3:1,jalal:1});S.clock=13*60;S.bag.lumisphere=9;runScript(async()=>{await goMap(SMILE,8,3,"up");await flipBorne()})}')
-    fr = None
-    for _ in range(400):
-        g.p.clock.run_for(150)
-        g.js("()=>{const d=document.getElementById('dlg');if(d&&d.style.display==='block')d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}")
-        fr = next((f for f in g.p.frames if '/flipper/' in f.url), None)
-        if fr and fr.evaluate('()=>typeof PINBALL!=="undefined"&&typeof THREE!=="undefined"&&!!document.querySelector("#arcov [data-a=arcstart]")'): break
-    fr.evaluate('()=>{PINBALL.setLevel(18);document.querySelector("#arcov [data-a=arcstart]").click()}')
-    g.p.clock.run_for(2500)
-    for i in range(9):
-        fr.evaluate('(i)=>{const P=window.__pin;P.part.on=false;P.loadTable(i);P.balls.forEach(b=>{b.st="dead"})}', i)
-        snap(g, out + '/flip50_%d.png' % i, 1400)
-    print('erreurs iframe :', fr.evaluate('()=>(window.__errs||[]).slice(0,3)'))
-
 def flipper(g, out):
-    """Flipper du Smile and Eat : la borne dans le snack, puis le flipper (iframe) : accueil, partie, Lumon, œuf, tour, Légendaire."""
+    """v5.4 : Flipper Lumidex du Smile and Eat : la borne, Jalal, puis le flipper (iframe) avec les vraies images des Lumons :
+    titre, « Comment jouer », partie, CAPTURE (silhouette puis Lumon sur la table), ÉVOLUTION, BOSS, région Liègenoir, Lumidex, fin."""
     g.js('()=>{Object.assign(F(),{brux:1,ch3:1,jalal:1});S.clock=13*60;S.bag.lumisphere=9;S.party.length=0;S.party.push(mkMon("charbonnet",24));refreshFollower();runScript(async()=>{await goMap(SMILE,8,3,"up")})}')
     g.p.clock.run_for(1800); g.js('()=>updateEnv()'); snap(g, out + '/flip_borne.png', 900)
     g.js('()=>{runScript(async()=>{await flipBorne()})}')
@@ -202,21 +187,25 @@ def flipper(g, out):
         g.p.clock.run_for(150)
         g.js("()=>{const d=document.getElementById('dlg');if(d&&d.style.display==='block')d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}")
         fr = next((f for f in g.p.frames if '/flipper/' in f.url), None)
-        if fr and fr.evaluate('()=>typeof PINBALL!=="undefined"&&typeof THREE!=="undefined"&&!!document.querySelector("#arcov [data-a=arcstart]")'): break
-    snap(g, out + '/flip_accueil.png', 600)
-    fr.evaluate('()=>{PINBALL.setLevel(18);document.querySelector("#arcov [data-a=arcstart]").click()}')
-    snap(g, out + '/flip_partie.png', 2500)
-    fr.evaluate('()=>{const P=window.__pin;let k=0;do{P.startChasse();k++}while(P.part.lum.egg&&k<60)}')
-    snap(g, out + '/flip_lumon.png', 1500)
-    fr.evaluate('()=>{const P=window.__pin;let k=0;do{P.startChasse();k++}while(!P.part.lum.egg&&k<80)}')
-    snap(g, out + '/flip_oeuf.png', 1500)
-    fr.evaluate('()=>{const P=window.__pin;P.part.on=false;P.loadTable(8)}')
-    snap(g, out + '/flip_tour.png', 1500)
-    fr.evaluate('()=>{const P=window.__pin;P.towerEnter();P.towerEnter();P.towerEnter()}')
-    snap(g, out + '/flip_legendaire.png', 1800)
-    fr.evaluate('()=>{const P=window.__pin,b=P.balls[0];b.st="play";b.x=180;b.y=330;b.vx=60;b.vy=-40}')
-    snap(g, out + '/flip_bille.png', 120)
-    print('erreurs du flipper :', fr.evaluate('()=>window.__ferr||[]'))
+        try:
+            if fr and fr.evaluate('()=>typeof UI!=="undefined"&&UI.ecran==="titre"'): break
+        except Exception:
+            pass
+    fr.evaluate('()=>{for(const k of ["scorion","bintjou","patatras","rouillosaure","laikamobile","ratoir","smogule","terrilou","gaufrelin"])icone(k)}')
+    snap(g, out + '/flip_titre.png', 800)
+    fr.evaluate('()=>document.getElementById("bJouer").click()'); snap(g, out + '/flip_aide.png', 600)
+    fr.evaluate('()=>document.getElementById("aOk").click()'); snap(g, out + '/flip_partie.png', 1500)
+    etats = [('capture_ombre', 'debutCapture();J.capt.sp="scorion";J.capt.rev=4;J.dmdQ=[]'),
+             ('capture_lumon', 'debutCapture();J.capt.sp="scorion";for(let i=0;i<6;i++)devoile();J.capt.coups=1;J.dmdQ=[]'),
+             ('evolution', 'DATA.dex.bintjou=1;J.evoL=3;debutEvo();J.evo.pris=1;J.evo.xp[0].pris=true;J.dmdQ=[]'),
+             ('boss', 'debutBoss();J.boss.pv=4;J.dmdQ=[]'),
+             ('liege', 'J.zone=3;peindreTable();J.capL=2;J.evoL=1;J.voyL=1;J.lanes=[1,0,1,0];J.sphere=2;J.laika=100;J.lum=[1,1,0];J.dmdQ=[]')]
+    for nom, js in etats:
+        fr.evaluate('()=>{PB.W.billes.length=0;J.lance=null;J.mode=null;J.capt=null;J.evo=null;J.boss=null;J.slot=null;TB.cibleC.on=false;J.zone=0;peindreTable();J.gel=0;%s;const b=PB.bille(196,430,0,0);b.tenue={};J.gel=99}' % js)
+        snap(g, out + '/flip_%s.png' % nom, 900)
+    fr.evaluate('()=>{DATA.dex=Object.assign(DATA.dex,{scorion:1,ratoir:1,smogule:1,terrilou:1,gaufrelin:1,patatras:2});UI.dex()}'); snap(g, out + '/flip_lumidex.png', 900)
+    fr.evaluate('()=>{J.st.captures=["Scorion N.19","Ratoir N.18"];J.st.evos=["Bintjou → Patatras"];J.score=612340;J.billes=1;PB.W.billes.length=0;J.lance=null;J.gel=0;J.mode=null;finPartie()}')
+    snap(g, out + '/flip_fin.png', 900)
 
 def tour(g, out):
     """Tour de toutes les cartes de la carte du monde (WMTP) en vrai 3D, de jour : une capture par lieu, erreurs relevées."""

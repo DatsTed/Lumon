@@ -118,7 +118,7 @@ def main():
         g.js('()=>{localStorage.removeItem("lumons_devlog");runScript(devlogScreen)}'); g.p.clock.run_for(500)
         verif('devlog : version actuelle en premier, sans défilement', g.js('()=>{const o=document.querySelector("#dlOv .panel");return new RegExp("Lumons v"+LUMONS_VER).test(o.textContent)&&o.scrollHeight<=o.clientHeight+2&&o.getBoundingClientRect().bottom<=innerHeight}'), str(g.js('()=>{const o=document.querySelector("#dlOv .panel"),r=o.getBoundingClientRect();return[o.scrollHeight,o.clientHeight,r.top,r.bottom,innerHeight]}')))
         g.js('()=>document.querySelector("#dlOv [data-v=\'1\']").click()')
-        verif('devlog : onglets des versions précédentes', g.js('()=>/Lumons v2.4|v2.4/.test(document.getElementById("dlOv").textContent)'))
+        verif('devlog : onglets des versions précédentes (8 à la fois, › pour remonter jusqu’à la v2.4)', g.js('()=>{const T=()=>document.querySelectorAll("#dlOv .pltabs [data-v]").length;if(T()>8)return false;for(let k=0;k<20;k++){if(/v2\\.4/.test(document.querySelector("#dlOv .pltabs").textContent))return true;const n=document.querySelector("#dlOv [data-w=\\"1\\"]");if(!n)return false;n.click()}return false}'))
         g.js('()=>document.getElementById("dlX").click()'); g.p.clock.run_for(300)
         verif('devlog : vu une fois → ne revient plus au lancement', g.js('()=>localStorage.getItem("lumons_devlog")===LUMONS_VER'))
 

@@ -33,6 +33,13 @@ async function tradeAnimSafe(mine,got,name){try{if(B)return;await tradeAnim(mine
 
 // ---------- devlog : notes de mise à jour
 const DEVLOG=[
+ {v:'5.4',d:'17 décembre 2026',t:"Flipper Lumidex",l:[
+  ['🕹️',"Un flipper tout neuf","Chez Jalal, refait de zéro : toute la table à l'écran, et le tableau du haut te dit quoi viser."],
+  ['🎯',"CAPTURE","Rampe gauche ×3, puis le Kot : un Lumon sauvage. Les Gaufrelins le dévoilent, frappe-le 3 fois : il est à toi."],
+  ['✨',"ÉVOLUTION","Rampe droite ×3 : ramasse 3 Speculoos, puis vise le Kot."],
+  ['🗺️',"VOYAGE","Boucles ×2 : la table part dans une autre région, avec ses Lumons."],
+  ['🍟',"Friterie et boss","Le Kot fait tourner la Friterie. Trois réussites : le Grand Kétosaure, un œuf rare à la clé."],
+  ['🐕',"Laïka","Elle renvoie la bille qui tombe sur le côté. WOUF !"]]},
  {v:'5.3',d:'17 décembre 2026',t:"Retours de partie",l:[
   ['🌉',"Le pont de l'éclusier","Le pont-levis de la Route 4 se traverse à nouveau dans les deux sens, même après avoir rechargé ta partie."],
   ['⏩',"« Passer » en mode test","Le bouton répond enfin au doigt, et il marche aussi dans les combats en 2 contre 2 (le duel compte comme gagné)."],
@@ -181,13 +188,14 @@ const DEVLOG=[
  {v:'2.1',d:'8 décembre 2026',t:'Confort',l:[['🤖','Combat auto',"Et vitesse ×1, ×2, ×3."],['🎒','Objets tenus',"Le Lumon s'en sert tout seul en combat."],['🗣','Voix parlées',"Les personnages parlent avec la voix de l'appareil."]]}];
 const DLK='lumons_devlog';
 function devlogScreen(){return new Promise(res=>{let ov=$('dlOv');if(!ov){ov=document.createElement('div');ov.id='dlOv';ov.className='ov';document.body.appendChild(ov)}
- let vi=0,pg=0,PER=4;
+ let vi=0,pg=0,PER=4,ws=0;const WT=8;   // 8 onglets de versions à la fois, ‹ › pour les plus anciennes (sinon la page défile)
  const draw=()=>{const e=DEVLOG[vi],np=Math.ceil(e.l.length/PER);pg=Math.min(pg,np-1);
   ov.innerHTML=`<div class="panel dl"><div class="dlh"><small>Journal de développement</small><b>Lumons v${e.v}</b><span>${e.t} · ${e.d}</span></div>
-  <div class="pltabs">${DEVLOG.map((x,i)=>`<span data-v="${i}" class="${i===vi?'on':''}">v${x.v}</span>`).join('')}</div>
+  <div class="pltabs">${ws>0?'<span data-w="-1">‹</span>':''}${DEVLOG.slice(ws,ws+WT).map((x,k)=>`<span data-v="${ws+k}" class="${ws+k===vi?'on':''}">v${x.v}</span>`).join('')}${ws+WT<DEVLOG.length?'<span data-w="1">›</span>':''}</div>
   <div class="dll">${e.l.slice(pg*PER,pg*PER+PER).map(([ic,t,d])=>`<div class="dlc"><span class="dli">${ic}</span><span><b>${t}</b><small>${d}</small></span></div>`).join('')}</div>
   ${np>1?`<div class="pgr"><button data-p="-1">‹</button><span>${pg+1} / ${np}</span><button data-p="1">›</button></div>`:''}<button class="btn" id="dlX">C'est parti !</button></div>`;
   ov.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vi=+b.dataset.v;pg=0;sfx(700,.04,'triangle',.05);draw()});
+  ov.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ws=Math.max(0,Math.min(DEVLOG.length-1,ws+ +b.dataset.w*WT));vi=ws;pg=0;sfx(700,.04,'triangle',.05);draw()});
   ov.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pg=(pg+ +b.dataset.p+np)%np;sfx(700,.04,'triangle',.05);draw()});
   $('dlX').onclick=()=>{try{localStorage.setItem(DLK,LUMONS_VER)}catch(e){}hide('dlOv');res()};
   const pn=ov.querySelector('.panel');if(pn&&PER>2&&pn.scrollHeight>pn.clientHeight+2){PER--;draw()}};

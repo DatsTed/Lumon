@@ -53,7 +53,7 @@ def flipper():
     """Le flipper du Smile and Eat (game/flipper/, ouvert dans une iframe) : aussi mis en cache pour jouer hors ligne."""
     d = os.path.join(GAME, 'flipper')
     if not os.path.isdir(d): return []
-    out = ['./flipper/index.html', './flipper/pinball.css']
+    out = ['./flipper/index.html'] + ['./flipper/' + f for f in sorted(os.listdir(d)) if f.endswith('.css')]
     out += ['./flipper/js/' + f for f in sorted(os.listdir(os.path.join(d, 'js'))) if f.endswith('.js')]
     return out
 

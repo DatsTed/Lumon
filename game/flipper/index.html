@@ -1,23 +1,31 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Flipper Lumons</title>
-<link rel="stylesheet" href="pinball.css">
-<style>html,body{overflow:hidden;touch-action:none;overscroll-behavior:none}</style>
+<title>Flipper Lumidex</title>
+<link rel="stylesheet" href="flipper.css">
 </head>
 <body>
-<!-- Flipper du Smile and Eat (repris de High & Rouillé). Ouvert dans une iframe par game/js/systemes/flipper.js ; seul, il tourne en démo. -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/00_shim.js"></script>
-<script src="js/01_arcade.js"></script>
-<script src="js/02_pinball.js"></script>
-<script src="js/03_musique.js"></script>
-<script src="js/04_sons.js"></script>
-<script src="js/05_flipper3d.js"></script>
-<script src="js/06_ecran_dmd.js"></script>
-<script src="js/07_xp.js"></script>
-<script src="js/08_lumons.js"></script>
-<script src="js/09_hooks.js"></script>
-<script src="js/10_ardenval.js"></script>
-<script>PINBALL.open(); try { HOST.ready && HOST.ready(window); } catch (e) {}</script>
+<!-- Flipper Lumidex, le flipper de Jalal au Smile and Eat. Ouvert dans une iframe par game/js/systemes/flipper.js ; seul, il tourne en démo. Voir LISEZMOI.md. -->
+<canvas id="cv"></canvas>
+<button id="bPause" class="rond" aria-label="Pause">⏸</button><button id="bSecoue" class="rond" aria-label="Secouer la table">⤒</button>
+<div id="titre" class="ov"><div class="carte">
+ <div class="logo"><span>FLIPPER</span><b>LUMIDEX</b><small>le flipper de Jalal · Smile and Eat</small></div>
+ <p id="tInfo"></p>
+ <button id="bJouer" class="gros">▶ JOUER</button>
+ <div class="ligne"><button id="bAideT">❓ Comment jouer</button><button id="bDex">📖 Lumidex</button></div>
+ <button id="bQuit" class="sec">✕ Quitter le flipper</button>
+</div></div>
+<div id="aide" class="ov"><div class="carte grande"><div id="aOng" class="onglets"></div><div id="aCorps"></div><button id="aOk" class="gros">Compris</button></div></div>
+<div id="dex" class="ov"><div class="carte grande"><h2 id="dTitre"></h2><div id="dGrille"></div><p id="dNom"></p><button id="dRet">Retour</button></div></div>
+<div id="pause" class="ov"><div class="carte"><h2>PAUSE</h2><button id="pRep" class="gros">▶ Reprendre</button><button id="pAide">❓ Comment jouer</button><button id="pAband" class="sec">Arrêter la partie</button></div></div>
+<div id="fin" class="ov"><div class="carte"><h2>PARTIE TERMINÉE</h2><div id="fScore" class="score"></div><p id="fBest"></p><ul id="fListe"></ul><p id="fEuros"></p><button id="fRejouer" class="gros"></button><button id="fQuit" class="sec">Quitter</button></div></div>
+<script src="js/donnees.js"></script>
+<script src="js/moteur.js"></script>
+<script src="js/table.js"></script>
+<script src="js/hote.js"></script>
+<script src="js/sons.js"></script>
+<script src="js/jeu.js"></script>
+<script src="js/dessin.js"></script>
+<script src="js/ui.js"></script>
+<script>demarre();</script>
 </body></html>
